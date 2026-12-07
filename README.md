@@ -9,6 +9,17 @@
 
 </div>
 
+## Problem statement
+
+Recruiters spend under a minute on a portfolio. A plain list of 60+ repositories hides the strongest work, and
+questions like "has he used LangGraph?" have no quick answer.
+
+## Solution
+
+A fast, prerendered site that walks visitors through my work like a tour (doors, a timeline and case studies),
+with role pages that each show five matching projects, and Moksh AI, a chat assistant that answers only from
+the site's own records.
+
 ## ✨ Highlights
 
 - Seven painted doors, each opening a part of my work, and a "back in time" timeline of my journey
@@ -88,6 +99,30 @@ Pushing to `main` deploys to Vercel. `vercel.json` sets clean URLs, the `/intern
 Set `GROQ_API_KEY` (for Moksh AI), `CONTACT_EMAIL_USER`, `CONTACT_EMAIL_PASS` and optionally `CONTACT_EMAIL_TO` in the Vercel project's environment
 variables. The contact function needs Node.js 20 or newer.
 
+## Architecture
+
+```
+src/data (projects, roles, experience) -> React pages -> build: Vite + SSR prerender -> static HTML per route
+src/data -> knowledge.gen.ts -> api/chat.ts (Vercel function) -> Groq models (fallback: quote matching records)
+Contact form -> api/contact.ts -> validation + honeypot -> Nodemailer
+```
+
+## Tech stack
+
+TypeScript, React 19, Vite 6, Tailwind CSS 4, React Router 7, Three.js, Express, Nodemailer, Groq, Vercel.
+
+## Results
+
+- Every route is static HTML with its own title, description, Open Graph tags and sitemap entry.
+- Moksh AI still answers when the model is down, by quoting the matching records.
+- Live at [mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app/).
+
+## Limitations and future work
+
+- Content updates need a rebuild and redeploy.
+- Add analytics on which doors and case studies visitors open.
+
+
 ## Contact
 
 - Email: sharman48520@gmail.com
@@ -97,3 +132,5 @@ variables. The contact function needs Node.js 20 or newer.
 ---
 
 <div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>
+
+<!-- 8-layer -->
