@@ -377,29 +377,30 @@ export const sheets: SheetSpec[] = [
 
   {
     slug: 'sensei-ai',
-    title: 'From prices to an explained signal',
-    caption: 'Drawn from src/ (ml, dl, rl, regimes, explainability, backtest) and api/.',
+    title: 'From the closing bell to a scored call',
+    caption: 'Drawn from src/forecast, src/acc, scripts/evening.py, .github/workflows/sensei.yml and frontend/.',
     main: [
-      { id: 'prices', label: 'Prices and features', sub: 'Nifty 50 stock', kind: 'io', what: 'Price history and features for the chosen stock.', source: 'src/data, src/etl' },
-      { id: 'models', label: 'Five model families', sub: 'RF, LSTM, TCN, PPO, HMM', kind: 'model', what: 'A random forest, an LSTM, a temporal CNN, a PPO reinforcement-learning agent and a hidden Markov regime detector.', why: 'The regime label (bull, bear or neutral) is one vote in the score, not an override.', source: 'src/ml, src/dl, src/rl, src/regimes' },
-      { id: 'vote', label: 'Scored vote', sub: '-5 to +5', kind: 'rule', what: 'Each model, the regime and news sentiment add or subtract a point. 2 or more is a buy, -2 or less a sell; confidence is the score out of 5.', why: 'Every contribution is written into the explanation, so a reader sees which models agreed.', source: 'src/pipeline/decision_engine.py' },
-      { id: 'setup', label: 'Trade setup', sub: 'support and resistance', kind: 'rule', what: 'Support, resistance and the trade setup for the signal.', source: 'src/domain (support_resistance.py, setup_engine.py)' },
-      { id: 'backtest', label: 'Backtest', sub: 'Sharpe, drawdown', kind: 'rule', what: 'Returns, Sharpe ratio and maximum drawdown for each signal.', source: 'src/backtest' },
+      { id: 'prices', label: 'Prices and features', sub: '58 NSE stocks', kind: 'io', what: 'Daily prices on a corrected trading calendar, checked against NSE bhavcopy files.', why: 'An independent audit found 19 sessions missing from the index series; the calendar fix went into the engine.', source: 'src/forecast/frame.py' },
+      { id: 'models', label: 'Touch models', sub: 'LightGBM per horizon and level', kind: 'model', what: 'One model per horizon (1 day to 6 months) and level estimates the chance that price touches each target.', why: 'Trained on purged, embargoed time folds, so no label leaks across a fold boundary.', source: 'src/forecast, scripts/train_live.py' },
+      { id: 'calib', label: 'Calibration', sub: 'isotonic, in-fold', kind: 'rule', what: 'Turns model scores into honest probabilities.', why: '36 of 45 models meet the pre-registered bar: ECE at most 0.03 and positive Brier skill.', source: 'src/forecast/calib.py' },
+      { id: 'labels', label: 'Labels and ladder', sub: 'Strong Bearish to Strong Bullish', kind: 'rule', what: 'A relative label, a target ladder with probabilities, an ATR stop and plain-English SHAP reasons.', why: 'Labels compare each stock with the other 57 on the same day.', source: 'src/forecast/labels.py, signals.py' },
+      { id: 'calls', label: 'Save and score', sub: 'every call, automatically', kind: 'store', what: 'Each evening’s calls are saved, and matured calls are scored into the track record.', source: 'src/forecast/calls.py, scripts/evening.py' },
+      { id: 'site', label: 'Forecast card and Scorecard', sub: 'Next.js', kind: 'io', what: 'The stock page shows the card; the Scorecard shows how past calls did.', source: 'frontend/src/app (stock, scorecard)' },
     ],
     side: [
-      { of: 'vote', dir: 'in', above: true, node: { id: 'news', label: 'News sentiment', sub: 'FinBERT on Google News', kind: 'model', what: 'Sentiment of recent headlines, one voice in the vote.', source: 'src/data/news.py' } },
-      { of: 'models', dir: 'in', node: { id: 'cache', label: 'Model cache', sub: 'popular stocks pre-warmed', kind: 'store', what: 'Loaded models stay in memory.', why: 'A cold analysis dropped from about 31 seconds to about 7, and popular stocks are pre-warmed so they never take the cold path.', source: 'api/cache.py' } },
+      { of: 'models', dir: 'in', above: true, node: { id: 'prereg', label: 'Pre-registration', sub: 'sealed holdout', kind: 'rule', what: 'Every experiment rule is committed before it runs, and a six-month holdout is locked in code.', source: 'brain/PREREG, src/acc/holdout_guard.py' } },
+      { of: 'calls', dir: 'in', node: { id: 'actions', label: 'GitHub Actions', sub: '16:45 IST daily', kind: 'store', what: 'A free evening run fetches, predicts, scores and publishes to a data branch; a Sunday job writes the weekly report.', source: '.github/workflows/sensei.yml' } },
     ],
     walkthroughs: [
       {
-        id: 'signal', title: '“Should I look at this stock?”', steps: [
-          { node: 'prices', say: 'Prices and features load for the stock.' },
-          { node: 'models', say: 'Five model families each lean buy, sell or hold.' },
-          { node: 'vote', say: 'Their points are added up.' },
-          { node: 'news', say: 'FinBERT reads recent headlines and adds its point.' },
-          { node: 'vote', say: 'The score decides the signal; confidence is its size out of 5.' },
-          { node: 'setup', say: 'Support, resistance and a trade setup are drawn.' },
-          { node: 'backtest', say: 'The backtest shows how the signal has performed.' },
+        id: 'evening', title: '“What does tonight’s call say?”', steps: [
+          { node: 'actions', say: 'After the close, the evening job starts on GitHub Actions.' },
+          { node: 'prices', say: 'Prices and features load for 58 stocks.' },
+          { node: 'models', say: 'Each touch model scores every target on the ladder.' },
+          { node: 'calib', say: 'Scores become calibrated probabilities.' },
+          { node: 'labels', say: 'Each stock gets a label, targets, a stop and its reasons.' },
+          { node: 'calls', say: 'The calls are saved; last week’s matured calls are scored.' },
+          { node: 'site', say: 'The forecast card and the Scorecard update.' },
         ],
       },
     ],

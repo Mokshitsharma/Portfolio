@@ -83,8 +83,8 @@ export const projects: Project[] = [
   },
   {
     id: 'P04', slug: 'voicedesk', name: 'VoiceDesk', category: 'voice', maturity: 'working', period: 'Sep 2026',
-    summary: 'A real-time voice receptionist for local businesses. It answers questions, books appointments from spoken dates and hands off to a person; callers can interrupt it mid-sentence.',
-    stack: ['Node.js', 'WebSocket', 'AudioWorklet', 'Deepgram', 'Groq', 'MongoDB'],
+    summary: 'A real-time voice receptionist for local businesses. It answers questions, books appointments from spoken dates and hands off to a person; callers can interrupt it mid-sentence. Its Bargain module adds a Hinglish wholesale negotiation agent.',
+    stack: ['Node.js', 'WebSocket', 'AudioWorklet', 'Deepgram', 'Groq', 'MongoDB', 'FastAPI'],
     links: [gh('VoiceDesk')], caseStudy: true,
   },
   {
@@ -112,9 +112,9 @@ export const projects: Project[] = [
     links: [gh('CricXAI')], tests: '71 pytest tests.', relation: 'Replaced cricket-strategy-ai, an earlier pipeline that scraped ball-by-ball commentary and extracted shot type and bowling intent with NLP rules.', caseStudy: true, featured: true,
   },
   {
-    id: 'P18', slug: 'sensei-ai', name: 'Sensei AI', category: 'ml', maturity: 'working', period: 'Feb-Sep 2026',
-    summary: 'Buy, sell or hold signals for Nifty 50 stocks from five model families, including an LSTM, a temporal CNN and a PPO agent, with FinBERT news sentiment, SHAP explanations and a backtester.',
-    stack: ['Python', 'PyTorch', 'Stable-Baselines3', 'hmmlearn', 'SHAP', 'FinBERT', 'FastAPI', 'Next.js'],
+    id: 'P18', slug: 'sensei-ai', name: 'Sensei AI', category: 'ml', maturity: 'working', period: 'Feb-Nov 2026',
+    summary: 'A calibrated price-target probability and stock-ranking engine for 58 NSE stocks. Every evening a free GitHub Actions run publishes labels, target ladders with probabilities from 1 day to 6 months and SHAP reasons, then scores every matured call automatically. Grew out of a five-model signal platform (LSTM, temporal CNN, PPO, HMM, FinBERT).',
+    stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'PyTorch', 'FinBERT', 'GitHub Actions', 'Next.js'],
     links: [gh('Sensei')], caseStudy: true,
   },
   {
@@ -232,6 +232,19 @@ export const projects: Project[] = [
     summary: 'Beginner-friendly tutorials on how apps like Uber, Netflix, IRCTC and Rapido could be designed: interactive workflow diagrams, failure views and capacity calculators, with every claim labelled Public, Inferred or Assumption.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Zod', 'Vitest', 'Playwright'],
     links: [gh('System-Design-Atlas'), { label: 'Live site', href: 'https://sdatlas.vercel.app/', kind: 'site' }],
+  },
+  {
+    id: 'P73', slug: 'voicedesk-bargain', name: 'VoiceDesk Bargain', category: 'voice', also: ['agents'], maturity: 'working', period: 'Dec 2026',
+    summary: 'A wholesale price-negotiation voice agent: "Riya" sells mobile accessories over a browser call, bargaining in English, Hindi or Hinglish, upselling bulk tiers and remembering returning buyers. Every price she says is chosen by deterministic Python; the language model only phrases it.',
+    stack: ['Python', 'FastAPI', 'WebSocket', 'Silero VAD', 'Groq Whisper', 'gpt-oss', 'edge-tts', 'SQLite', 'HTMX'], links: [],
+    tests: 'Unit, Hypothesis property and WebSocket end-to-end tests; the property test runs 400 random turn sequences and never sees a price below the floor.',
+  },
+  {
+    id: 'P74', slug: 'ai-brand-assistant', name: 'AI Brand Assistant', category: 'llm', maturity: 'deployed', period: 'Dec 2026',
+    summary: 'An AI brand strategist with a separate, persistent memory for every brand: it generates and refines a name, tagline and target audience, and a rolling summary keeps each brand’s context small. Brands survive reloads and redeploys in Postgres.',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Groq', 'Neon Postgres', 'Vercel'],
+    links: [gh('ai-brand-assistant'), { label: 'Live site', href: 'https://aibrandassistantms.vercel.app/', kind: 'site' }, { label: 'Video walkthrough', href: 'https://youtu.be/iWRPW5fnXOg', kind: 'demo' }],
+    tests: '36 pytest tests with the LLM mocked, plus 3 Postgres tests.',
   },
   {
     id: 'P10', slug: 'routecore', name: 'RouteCore', category: 'systems', maturity: 'working', period: 'Sep 2026',
