@@ -48,7 +48,7 @@ export const domains: Domain[] = [
   },
   {
     id: 'software',
-    title: 'Software and full-stack engineering',
+    title: 'Software engineering for AI products',
     line: 'Products with money, races and restarts handled in code, shipped to real users.',
     evidence: 'Movigo’s driver and retailer apps are live on Google Play and the App Store, on a backend I built alone.',
     projects: ['movigo', 'routecore', 'hyperlocal-marketplace', 'refera', 'settleai'],
@@ -56,8 +56,8 @@ export const domains: Domain[] = [
   },
 ];
 
-// Gallery order: the walk starts with agents and ends with shipped software.
-export const galleryOrder = ['agents', 'ml', 'data-analytics', 'data-engineering', 'software'];
+// Gallery order: the walk starts with machine learning and agents and ends with shipped software.
+export const galleryOrder = ['ml', 'agents', 'data-engineering', 'data-analytics', 'software'];
 
 const known = new Set(skillGroups.flatMap((g) => g.skills.map((x) => x.name)));
 /** A domain's skills, keeping only names the Skills page lists. */

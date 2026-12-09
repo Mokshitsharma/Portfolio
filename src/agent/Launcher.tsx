@@ -12,7 +12,7 @@ import NamanOrb from '../components/NamanOrb';
 const Assistant = lazy(() => import('./Assistant'));
 
 const SUGGEST: Record<string, string[]> = {
-  about: ['What kind of engineer is Mokshit?', 'What are his main technical interests?', 'What is his experience beyond full-stack development?'],
+  about: ['What kind of engineer is Mokshit?', 'What are his main technical interests?', 'Which AI/ML projects best show his work?'],
   projects: ['Which projects demonstrate agentic AI?', 'What AI/ML projects has he built?', 'Which projects demonstrate data engineering?'],
   experience: ['What did he build at Movigo?', 'What were his responsibilities at Movigo?', 'What did he do in his internships?'],
   certifications: ['Which certifications has he completed?', 'What is his education?'],
