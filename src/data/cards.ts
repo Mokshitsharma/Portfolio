@@ -48,8 +48,16 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
     detail: 'Every status change is a compare-and-set update; in-flight orders are reconciled on boot.',
   },
   'sensei-ai': {
-    pitch: 'Buy, sell or hold signals for Nifty 50 stocks from five model families, with the reasoning shown.',
-    detail: 'Each model adds or subtracts a point, and the explanation lists every vote.',
+    pitch: 'Calibrated probabilities that a stock touches each price target, published every evening and scored automatically.',
+    detail: '36 of 45 horizon-and-level models pass a pre-registered calibration bar (ECE at most 0.03).',
+  },
+  'voicedesk-bargain': {
+    pitch: 'A voice agent that haggles like a wholesaler, in Hinglish, without ever quoting below the floor.',
+    detail: 'A price guard checks every spoken sentence, Hindi number words included, before it reaches speech.',
+  },
+  'ai-brand-assistant': {
+    pitch: 'An AI brand strategist that remembers each brand separately and refines its name, tagline and audience.',
+    detail: 'Older turns fold into a rolling summary, so context stays small however long the chat runs.',
   },
   'ai-business-analytics': {
     pitch: 'Upload a CSV and get cleaned data, trained models, SHAP explanations and a written PDF report.',
