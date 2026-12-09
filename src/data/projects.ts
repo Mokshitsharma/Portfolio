@@ -26,7 +26,7 @@ export const maturityLabel: Record<Maturity, string> = {
   coursework: 'Coursework',
 };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   // Production
   {
     id: 'P06', slug: 'movigo', name: 'Movigo logistics platform', category: 'systems', also: ['ml', 'llm', 'voice'], maturity: 'production', period: 'Apr 2026 - present',
@@ -354,3 +354,15 @@ export const firstSentence = (text: string) => {
   const i = text.indexOf('. ');
   return i === -1 ? text : text.slice(0, i + 1);
 };
+
+// AI/ML work leads everywhere projects are listed; software and product work comes after it.
+const LEAD = ['sensei-ai', 'cricxai', 'naman', 'toolforge', 'settleai', 'dociq', 'voicedesk', 'voicedesk-bargain', 'ai-brand-assistant', 'ai-business-analytics', 'customer-churn-xai'];
+const AREA: Record<string, number> = { ml: 0, agents: 1, llm: 2, voice: 3, data: 4, learning: 5, systems: 6 };
+const rank = (x: Project) => {
+  const i = LEAD.indexOf(x.slug);
+  return i >= 0 ? i : 100 + AREA[x.category] * 100;
+};
+export const projects: Project[] = allProjects
+  .map((x, i) => ({ x, i }))
+  .sort((a, b) => rank(a.x) - rank(b.x) || a.i - b.i)
+  .map(({ x }) => x);

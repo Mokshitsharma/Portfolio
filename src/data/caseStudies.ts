@@ -3,7 +3,7 @@ import type { CaseStudy } from './types';
 // Long-form write-ups. Every figure here traces to code, a test file, an evaluation artefact or a public
 // listing recorded in the career-research evidence registry. Diagrams are drawn from the code, not from screenshots.
 
-export const caseStudies: CaseStudy[] = [
+const allCaseStudies: CaseStudy[] = [
   {
     slug: 'movigo',
     layout: 'production',
@@ -530,5 +530,9 @@ export const caseStudies: CaseStudy[] = [
     related: ['refera'],
   },
 ];
+
+const CASE_ORDER = ['sensei-ai', 'cricxai', 'naman', 'toolforge', 'settleai', 'dociq', 'voicedesk', 'ai-business-analytics', 'job-market-tracker', 'movigo', 'refera', 'routecore', 'hyperlocal-marketplace', 'fieldops-ai', 'dairy-collection-manager'];
+const caseRank = (slug: string) => { const i = CASE_ORDER.indexOf(slug); return i < 0 ? 99 : i; };
+export const caseStudies: CaseStudy[] = [...allCaseStudies].sort((a, b) => caseRank(a.slug) - caseRank(b.slug));
 
 export const caseStudyBySlug = (slug: string) => caseStudies.find((c) => c.slug === slug);
