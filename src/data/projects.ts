@@ -75,10 +75,10 @@ const allProjects: Project[] = [
     links: [gh('ToolForge')], tests: '24 pytest tests.', caseStudy: true, featured: true,
   },
   {
-    id: 'P03', slug: 'naman', name: 'Naman', category: 'agents', also: ['voice'], maturity: 'working', period: 'Sep-Nov 2026',
-    summary: 'A voice agent on my laptop and phone, plus a team of parallel agents that find jobs, score them, draft and send applications and read the replies. It waits for a yes before anything that changes data.',
+    id: 'P03', slug: 'naman', name: 'Naman', category: 'agents', also: ['voice'], maturity: 'working', period: 'Sep-Dec 2026',
+    summary: 'A voice agent on my laptop and phone, plus a team of parallel agents that find jobs, score them, apply on 12 job boards and company career pages by itself, send emails and read the replies. A supervisor agent checks every application before it goes out.',
     stack: ['Python', 'LangGraph', 'Groq', 'MCP', 'faster-whisper', 'Telegram', 'SQLite'],
-    links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '866 passing pytest tests.',
+    links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '1,367 pytest tests.',
     caseStudy: true, featured: true,
   },
   {
