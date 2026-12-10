@@ -50,9 +50,29 @@ const docTerms = knowledge.docs.map((d) => {
 const df = new Map<string, number>();
 for (const tf of docTerms) for (const w of tf.keys()) df.set(w, (df.get(w) ?? 0) + 1);
 
+// Visitors ask in everyday words; the records use the site's. Each question word also searches for these.
+const SYN: Record<string, string[]> = {
+  hobby: ["interests", "stock", "market"], hobbies: ["interests", "stock", "market"], interest: ["interests"], free: ["interests"],
+  learn: ["learns", "learning"], learning: ["learns"], study: ["learns", "education"], personality: ["approach", "learns"],
+  college: ["education", "university", "degree"], university: ["education", "degree"], degree: ["education"], cgpa: ["education"], gpa: ["education"],
+  school: ["education"], graduate: ["education", "expected"], graduation: ["education", "expected"],
+  job: ["experience", "role", "roles"], work: ["experience", "projects"], worked: ["experience"], company: ["experience", "movigo"], career: ["experience", "roles"],
+  intern: ["internship", "experience"], internships: ["internship", "experience"], background: ["experience", "education"],
+  hire: ["availability", "roles", "contact"], hiring: ["availability", "roles"], available: ["availability"], join: ["availability"], notice: ["availability"],
+  relocate: ["availability", "location", "on-site"], remote: ["availability", "remote"], location: ["location", "indore"], live: ["location", "indore"], where: ["location"],
+  contact: ["email", "contact", "linkedin"], email: ["email", "contact"], reach: ["email", "contact"], linkedin: ["linkedin"], github: ["github"],
+  certificate: ["certificates", "credentials"], certifications: ["certificates", "credentials"], award: ["achievements"], awards: ["achievements"], hackathon: ["hackathon", "paypal"],
+  strengths: ["roles", "skills", "approach"], strong: ["roles", "skills"], best: ["result", "roles"], why: ["approach", "roles"], fit: ["roles", "fit"],
+  ai: ["ai", "ml", "agentic"], ml: ["machine", "learning", "ml"], llm: ["llm", "rag", "agentic"], agents: ["agentic", "agent"], chatbot: ["rag", "assistant", "chat"],
+  data: ["data", "analyst", "sql"], analyst: ["analyst", "data", "power"], backend: ["backend", "fastapi", "node"], frontend: ["react", "typescript"],
+};
+const expand = (ws: string[]) => [...ws, ...ws.flatMap((w) => SYN[w] ?? [])];
+// "Tell me everything about him", "who is he", "introduce him": an overview question, answered from several records.
+export const OVERVIEW = /\b(who is|who's|tell me (?:all |everything )?about|about (?:him|mokshit|yourself)|introduce|summar|overview|everything|background|walk me through)/i;
+
 // BM25-style scoring over the records. The collection is small (about 60 documents), so no index service is needed.
 export function retrieve(question: string, context: ChatContext, k = 4) {
-  const q = words(question);
+  const q = expand(words(question));
   const N = knowledge.docs.length;
   const scored = knowledge.docs.map((d, i) => {
     const tf = docTerms[i];
@@ -72,7 +92,7 @@ export function retrieve(question: string, context: ChatContext, k = 4) {
 
 /* ---------------------------------------------------------------- prompt */
 
-function systemPrompt(context: ChatContext, docs: typeof knowledge.docs) {
+function systemPrompt(context: ChatContext, docs: typeof knowledge.docs, overview = false) {
   const here = [
     context.path && `The visitor is on ${context.path}.`,
     context.slug && `They are reading the ${context.slug} project page.`,
@@ -83,8 +103,10 @@ function systemPrompt(context: ChatContext, docs: typeof knowledge.docs) {
   // diagrams relevant to this question and a few trimmed records (the current page's gets more room).
   const ids = new Set([context.slug, ...docs.map((d) => d.id)]);
   const diagrams = knowledge.diagrams.split("\n").filter((l) => ids.has(l.split(":")[0])).join("\n");
-  // The page's own project and the best match get the most room; docs[0] is the profile, docs[1] the best match.
-  const records = docs.map((d, i) => `### ${d.title} (${d.url})\n${d.text.slice(0, d.id === context.slug ? 6000 : i === 1 ? 4500 : 2200)}`).join("\n\n");
+  // Room per record: the page's own project most, then the best search match (or, for an overview, his own words).
+  const best = docs.find((d) => !["profile", "about", "experience", "hiring"].includes(d.id))?.id;
+  const room = (d: (typeof docs)[number]) => (d.id === context.slug ? 6000 : d.id === best || (overview && d.id === "about") ? 4500 : 2200);
+  const records = docs.map((d) => `### ${d.title} (${d.url})\n${d.text.slice(0, room(d))}`).join("\n\n");
   return `You are the portfolio assistant on Mokshit Sharma's website. You speak about Mokshit in the third person, for recruiters and engineers.
 
 Rules:
@@ -93,7 +115,8 @@ Rules:
 - Do not discuss security internals, credentials, hosting set-up or private code. Movigo is employer code: describe it only as the records do, and when a record marks a result as reported, say it was reported by Movigo.
 - Mokshit is positioned as an applied AI / ML engineer; full-stack work is a supporting skill. Answer across all areas (ML, agentic AI, LLMs and RAG, voice AI, data engineering, systems), not only Movigo.
 - When you add an idea of your own (a possible improvement, for example), label it clearly as a suggestion, not something that was built.
-- Be concise: at most about 150 words unless asked for detail. Plain sentences; short lists only when listing projects.
+- Be concise: at most about 150 words unless asked for detail or for an overview of him ("who is he", "tell me everything"): then give up to about 280 words covering who he is, current work, strongest projects with results, skills, education, how he works and how to reach him.
+- Questions about him as a person (interests, how he learns or works, what he enjoys building) are answered from the "About ... in his own words" record; quote its substance, do not embellish. Plain sentences; short lists only when listing projects.
 - Every link must be Markdown with the exact path given: [Naman](/projects/naman). Never write a bare path. Link 1 to 4 pages that support the answer, and no URLs that are not in the records.
 - Describe a project only with what its record or index line says. Give examples only if the records name them.
 ${diagrams ? `- Interactive diagrams on this site: ${diagrams}
@@ -113,12 +136,14 @@ ${records}`;
 // The first sentence of a record, without the "Name (area; status; period)." heading a project record opens with.
 function gist(text: string) {
   const first = text.split("\n")[0].replace(/^[^(]{1,80}\([^)]*\)\.\s*/, "");
+  if (!first.trim()) return text.split("\n").slice(1).find((l) => l.trim())?.slice(0, 200) ?? "";
   const end = first.indexOf(". ");
   return end === -1 ? first : first.slice(0, end + 1);
 }
 
 function fallback(question: string, context: ChatContext) {
-  const hits = retrieve(question, context, 4).filter((d) => d.id !== "skills");
+  let hits = retrieve(question, context, 4).filter((d) => d.id !== "skills");
+  if (!hits.length && OVERVIEW.test(question)) hits = ["about", "experience", "hiring"].map((id) => knowledge.docs.find((d) => d.id === id)!).filter(Boolean);
   if (!hits.length) return `I could not find that in the portfolio. The [projects page](/projects) lists everything, or write to ${"sharman48520@gmail.com"}.`;
   return `The AI model is busy or unavailable right now, so here are the records that match your question. Ask again in a minute for a written answer.\n\n${hits
     .map((d) => `- [${d.title}](${d.url}): ${gist(d.text)}`)
@@ -145,7 +170,10 @@ export async function handleChat(body: unknown, clientKey: string, out: Out) {
   const question = messages[messages.length - 1].content;
   // Retrieve on the question plus the previous one, so follow-ups ("and its tests?") keep their subject.
   const previous = messages.filter((m) => m.role === "user").slice(-2, -1)[0]?.content ?? "";
-  const docs = [knowledge.docs.find((d) => d.id === "profile")!, ...retrieve(`${question} ${previous}`, context, 3)].filter((d, i, a) => a.indexOf(d) === i);
+  // Profile and his own words always; an overview question also gets experience and how to hire him.
+  const overview = OVERVIEW.test(question);
+  const base = ["profile", "about", ...(overview ? ["experience", "hiring"] : [])].map((id) => knowledge.docs.find((d) => d.id === id)!).filter(Boolean);
+  const docs = [...base, ...retrieve(`${question} ${previous}`, context, overview ? 2 : 3)].filter((d, i, a) => a.indexOf(d) === i);
 
   out.status(200);
   out.header("Content-Type", "text/plain; charset=utf-8");
@@ -171,7 +199,7 @@ export async function handleChat(body: unknown, clientKey: string, out: Out) {
           max_completion_tokens: 1500,
           reasoning_effort: "low",
           include_reasoning: false,
-          messages: [{ role: "system", content: systemPrompt(context, docs) }, ...messages],
+          messages: [{ role: "system", content: systemPrompt(context, docs, overview) }, ...messages],
         }),
         signal: AbortSignal.timeout(25000),
       });

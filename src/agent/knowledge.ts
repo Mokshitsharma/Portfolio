@@ -5,6 +5,9 @@ import { roles, formatRange } from '../data/experience';
 import { skillGroups } from '../data/skills';
 import { plaques } from '../data/achievements';
 import { architectures } from '../data/architecture';
+import { aboutRoles, enquiryTypes, personal, shelves, skillColumns, socials } from '../data/home';
+import { rolePages } from '../data/rolePages';
+import { domains } from '../data/domains';
 
 // The assistant's knowledge base, built from the same records the pages render, so it cannot say more than the
 // site does. scripts/prerender.mjs writes it to api/_lib/knowledge.gen.ts at build time, which keeps the serverless
@@ -34,6 +37,38 @@ export function buildKnowledge(): { docs: Doc[]; index: string; diagrams: string
       `Email: ${profile.email}. GitHub: ${profile.github}. LinkedIn: ${profile.linkedin}.${profile.resume ? ` Résumé: ${profile.resume}.` : ''}`,
       ...inProgress.map((i) => `${i.title}: ${i.detail}`),
       'Engineering principles: ' + principles.map((p) => `${p.title}. ${p.body}`).join(' '),
+    ),
+  });
+
+  // Who he is, in his own words (home.ts `personal`), and the roles his work maps to: answers "tell me about him",
+  // "what is he like", "how does he work", "what roles fit him".
+  docs.push({
+    id: 'about',
+    title: `About ${profile.name}: in his own words`,
+    url: '/about',
+    text: lines(
+      `Headline: ${profile.headline}. Based in ${profile.location}.`,
+      `Interests: ${personal.interests}`,
+      `How he learns: ${personal.learning}`,
+      `What he likes building: ${personal.building}`,
+      `How he approaches a product: ${personal.approach}`,
+      'Roles his work covers: ' + aboutRoles.map((r) => `${r.title}: ${r.body} (projects: ${r.projects.join(', ')})`).join(' '),
+      'Ways to read his work: ' + shelves.map((x) => `${x.title}: ${x.line}`).join(' '),
+      'Skills at a glance: ' + skillColumns.map((c) => `${c.title}: ${c.items.join(', ')}`).join('; '),
+    ),
+  });
+
+  docs.push({
+    id: 'hiring',
+    title: `Hiring ${profile.name}: availability, contact, roles`,
+    url: '/contact',
+    text: lines(
+      `Availability: ${profile.availability}.`,
+      `Location: ${profile.location}. Education: ${education.degree}, ${education.school}, ${education.years}, ${education.grade}.`,
+      `Contact: email ${profile.email}; ` + socials.map((x) => `${x.label} ${x.href}`).join('; ') + '. The contact page has a form.',
+      `Enquiries he takes: ${enquiryTypes.join(', ')}.`,
+      'Role pages for recruiters: ' + rolePages.map((r) => `${r.title} (/roles/${r.slug}): ${r.fit} Projects: ${r.projects.map((x) => x.slug).join(', ')}.`).join(' '),
+      'Engineering domains: ' + domains.map((d) => `${d.title}: ${d.line} Evidence: ${d.evidence}. Projects: ${d.projects.join(', ')}.`).join(' '),
     ),
   });
 
