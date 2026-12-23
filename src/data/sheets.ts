@@ -120,7 +120,7 @@ export const sheets: SheetSpec[] = [
           { node: 'test', say: 'The tester chains live calls.' },
           { node: 'api', say: '8 of 8 live calls pass against PokeAPI.' },
           { node: 'test', say: 'The results are recorded.' },
-          { node: 'audit', say: 'Security scores 100 out of 100.' },
+          { node: 'audit', say: 'Security scores 97 out of 100.' },
         ],
       },
       {
@@ -128,7 +128,7 @@ export const sheets: SheetSpec[] = [
           { node: 'validate', say: 'The first design validates.' },
           { node: 'test', say: 'Live calls expose design bugs.' },
           { node: 'design', say: 'The tester sends them back; the designer fixes them on the second round.' },
-          { node: 'audit', say: 'The final build scores 84 out of 100 for security.' },
+          { node: 'audit', say: 'The final build scores 81 out of 100 for security.' },
         ],
       },
     ],
@@ -136,32 +136,32 @@ export const sheets: SheetSpec[] = [
 
   {
     slug: 'voicedesk',
-    title: 'One turn of a phone call',
-    caption: 'Drawn from backend/src: the WebSocket call handler, speech providers, dialogue manager and booking flow.',
+    title: 'One turn of a bargaining call',
+    caption: 'Drawn from backend/src: the call handler, speech services, negotiation engine and guard. The model only phrases what the engine decided.',
     main: [
-      { id: 'mic', label: 'Caller’s audio', sub: 'AudioWorklet, WebSocket', kind: 'io', what: 'The browser microphone streams audio to the server over a WebSocket.', source: 'frontend/recorder-worklet.js, backend/src/ws/audio.js' },
-      { id: 'stt', label: 'Speech to text', sub: 'Deepgram, streaming', kind: 'external', what: 'Streaming transcription with interim and final results.', why: 'Speech-to-text, text-to-speech, dialogue and booking each sit behind an interface, so offline engines can replace hosted ones without touching the call pipeline.', source: 'services/stt' },
-      { id: 'fast', label: 'Fast paths', sub: 'escalation, FAQ, booking', kind: 'rule', what: 'Escalation words, FAQ matches and the booking flow are handled before the model is asked anything.', why: 'It keeps latency and cost down and makes hand-off to a person predictable.', source: 'services/dialogue/DialogueManager.js' },
-      { id: 'dialogue', label: 'Dialogue model', sub: 'Groq', kind: 'model', what: 'Answers what the fast paths do not cover.', source: 'services/dialogue/GroqDialogueProvider.js' },
-      { id: 'booking', label: 'Booking', sub: 'slot-filling', kind: 'rule', what: 'Collects name, phone, day and time from speech and checks them against business hours.', source: 'services/booking (bookingFlow.js, dates.js)' },
-      { id: 'tts', label: 'Speech', sub: 'Deepgram Aura, streaming', kind: 'external', what: 'Speaks the reply as it streams, and stops when the caller starts talking.', why: 'Callers can talk over it, as they would with a person.', source: 'services/tts' },
+      { id: 'mic', label: 'Caller’s audio', sub: 'WebSocket', kind: 'io', what: 'The browser microphone streams 16 kHz audio to the server, which detects when the caller stops.', source: 'backend/src/ws/callHandler.js, ws/call' },
+      { id: 'stt', label: 'Speech to text', sub: 'Groq Whisper', kind: 'external', what: 'One request per utterance returns the transcript.', source: 'backend/src/services/stt' },
+      { id: 'parse', label: 'Rule parser', sub: 'product, quantity, offer', kind: 'rule', what: 'Works out what the caller wants from the transcript.', why: 'A model is asked only when the rules cannot tell, which keeps replies fast and predictable.', source: 'backend/src/services/dialogue/DialogueManager.js' },
+      { id: 'engine', label: 'Negotiation engine', sub: 'action and exact price', kind: 'rule', what: 'Answers each offer with one action and one price: quote, counter, hold, accept, final offer or walk away.', why: 'It never goes below the seller’s floor: 0 times in 1,000,000 simulated negotiations.', source: 'backend/src/services/negotiation/NegotiationEngine.js' },
+      { id: 'reply', label: 'Reply model', sub: 'phrases it, streamed', kind: 'model', what: 'Turns the decision into one or two natural sentences. Quotes and greetings use no model at all.', source: 'backend/src/services/groq' },
+      { id: 'guard', label: 'Sentence guard', sub: 'before speech', kind: 'rule', what: 'Checks each sentence for a wrong price, a promise or an off-limits topic, and swaps a failing one for a safe template.', source: 'backend/src/services/negotiation/guard.js' },
+      { id: 'speech', label: 'Speech', sub: 'sentence by sentence', kind: 'external', what: 'Speaks the reply and stops when the caller starts talking.', why: 'If the hosted voice is late or fails, the caller’s own browser speaks the sentence.', source: 'frontend/src/voice.ts' },
     ],
     side: [
-      { of: 'fast', dir: 'in', above: true, node: { id: 'client', label: 'Business settings', sub: 'from the admin console', kind: 'store', what: 'Each business’s greeting, hours, FAQs and escalation words.', source: 'models/Client.js, frontend/admin.js' } },
-      { of: 'booking', dir: 'out', node: { id: 'mongo', label: 'MongoDB', sub: 'bookings, call sessions', kind: 'store', what: 'Bookings and call sessions.', source: 'models/Booking.js, CallSession.js' } },
+      { of: 'engine', dir: 'in', above: true, node: { id: 'catalog', label: 'Catalogue and floors', sub: 'set by the seller', kind: 'store', what: 'Prices, bulk tiers and the lowest price the seller accepts. Visitors can change a price in the middle of a call.', source: 'backend/src/demo/shops.js, models/Client.js' } },
+      { of: 'parse', dir: 'out', node: { id: 'mongo', label: 'MongoDB', sub: 'customers, orders, calls', kind: 'store', what: 'Remembers returning callers and their open orders.', source: 'backend/src/models, services/customers.js' } },
     ],
     walkthroughs: [
       {
-        id: 'book', title: '“Can I come in Friday at five?”', steps: [
-          { node: 'mic', say: 'The caller speaks; audio streams over the WebSocket.' },
-          { node: 'stt', say: 'Deepgram returns the transcript as it is spoken.' },
-          { node: 'client', say: 'The business’s hours and FAQs are loaded.' },
-          { node: 'fast', say: 'It is a booking request, so the booking fast path takes it.' },
-          { node: 'dialogue', say: 'The dialogue model phrases the questions it still needs to ask.' },
-          { node: 'booking', say: 'Friday at five is checked against business hours; name and phone are filled.' },
-          { node: 'mongo', say: 'The appointment is saved.' },
-          { node: 'booking', say: 'The confirmation is ready.' },
-          { node: 'tts', say: 'It is spoken back, and stops if the caller interrupts.' },
+        id: 'haggle', title: '“Can you do it for less?”', steps: [
+          { node: 'mic', say: 'The caller makes an offer.' },
+          { node: 'stt', say: 'Whisper returns the words.' },
+          { node: 'parse', say: 'Rules find the product, the quantity and the offer.' },
+          { node: 'catalog', say: 'The seller’s price, bulk tiers and floor are loaded.' },
+          { node: 'engine', say: 'The engine picks a counter-offer above the floor.' },
+          { node: 'reply', say: 'The model phrases that price in a sentence.' },
+          { node: 'guard', say: 'The guard confirms it names only the approved price.' },
+          { node: 'speech', say: 'It is spoken, and stops if the caller interrupts.' },
         ],
       },
     ],
@@ -174,7 +174,7 @@ export const sheets: SheetSpec[] = [
     main: [
       { id: 'upload', label: 'Upload', sub: 'PDF or DOCX', kind: 'io', what: 'Contracts, invoices or compliance documents are uploaded to a workspace.', source: 'routes/documents.js, services/ingestion/fileGuard.js' },
       { id: 'ingest', label: 'Parse, chunk, embed', kind: 'rule', what: 'Text is parsed, split into chunks and embedded.', why: 'With Redis it runs on a BullMQ queue; without it, it ingests inline, so the demo runs on a laptop.', source: 'services/ingestion, queues/ingestionQueue.js' },
-      { id: 'search', label: 'Hybrid search', sub: 'BM25 plus vectors', kind: 'rule', what: 'Finds the passages for a question with BM25 keyword search and vector search together.', source: 'services/retrieval (bm25.js, retriever.js)' },
+      { id: 'search', label: 'Search', sub: 'BM25, vectors or both', kind: 'rule', what: 'Finds the passages for a question. BM25 keyword search is the default; vector search, hybrid and rank fusion are options.', source: 'services/retrieval (bm25.js, retriever.js)' },
       { id: 'answer', label: 'Answer with citations', sub: 'Gemini or Groq', kind: 'model', what: 'Writes the answer and cites the passage each part came from.', why: 'The evaluation also checks that it declines when the documents do not contain the answer: a confident wrong answer about a contract is worse than none.', source: 'services/query/answerer.js, services/llm' },
     ],
     side: [
@@ -189,7 +189,7 @@ export const sheets: SheetSpec[] = [
           { node: 'ingest', say: 'It is parsed, chunked and embedded.' },
           { node: 'chroma', say: 'The vectors are stored.' },
           { node: 'ingest', say: 'The document is ready to search.' },
-          { node: 'search', say: 'Keyword and vector search find the termination clause.' },
+          { node: 'search', say: 'Search finds the termination clause.' },
           { node: 'answer', say: 'The answer cites the passage it came from.' },
         ],
       },
@@ -384,12 +384,12 @@ export const sheets: SheetSpec[] = [
       { id: 'models', label: 'Touch models', sub: 'LightGBM per horizon and level', kind: 'model', what: 'One model per horizon (1 day to 6 months) and level estimates the chance that price touches each target.', why: 'Trained on purged, embargoed time folds, so no label leaks across a fold boundary.', source: 'src/forecast, scripts/train_live.py' },
       { id: 'calib', label: 'Calibration', sub: 'isotonic, in-fold', kind: 'rule', what: 'Turns model scores into honest probabilities.', why: '36 of 45 models meet the pre-registered bar: ECE at most 0.03 and positive Brier skill.', source: 'src/forecast/calib.py' },
       { id: 'labels', label: 'Labels and ladder', sub: 'Strong Bearish to Strong Bullish', kind: 'rule', what: 'A relative label, a target ladder with probabilities, an ATR stop and plain-English SHAP reasons.', why: 'Labels compare each stock with the other 57 on the same day.', source: 'src/forecast/labels.py, signals.py' },
-      { id: 'calls', label: 'Save and score', sub: 'every call, automatically', kind: 'store', what: 'Each evening’s calls are saved, and matured calls are scored into the track record.', source: 'src/forecast/calls.py, scripts/evening.py' },
+      { id: 'calls', label: 'Save and score', sub: 'every call, automatically', kind: 'store', what: 'Each evening’s calls are saved, and matured calls are scored into the track record.', why: 'A call that was not public before 09:15 IST on its first trading day is void: still shown, never counted.', source: 'src/forecast/calls.py, publication.py, scripts/evening.py' },
       { id: 'site', label: 'Forecast card and Scorecard', sub: 'Next.js', kind: 'io', what: 'The stock page shows the card; the Scorecard shows how past calls did.', source: 'frontend/src/app (stock, scorecard)' },
     ],
     side: [
       { of: 'models', dir: 'in', above: true, node: { id: 'prereg', label: 'Pre-registration', sub: 'sealed holdout', kind: 'rule', what: 'Every experiment rule is committed before it runs, and a six-month holdout is locked in code.', source: 'brain/PREREG, src/acc/holdout_guard.py' } },
-      { of: 'calls', dir: 'in', node: { id: 'actions', label: 'GitHub Actions', sub: '16:45 IST daily', kind: 'store', what: 'A free evening run fetches, predicts, scores and publishes to a data branch; a Sunday job writes the weekly report.', source: '.github/workflows/sensei.yml' } },
+      { of: 'calls', dir: 'in', node: { id: 'actions', label: 'GitHub Actions', sub: 'weekday evenings', kind: 'store', what: 'Several free evening runs are scheduled; the first to finish fetches, predicts, scores and publishes to a data branch; a Sunday job writes the weekly report.', source: '.github/workflows/sensei.yml' } },
     ],
     walkthroughs: [
       {

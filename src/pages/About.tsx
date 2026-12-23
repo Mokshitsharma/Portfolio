@@ -54,7 +54,7 @@ export default function About() {
             <p className="mt-3">{education.school}</p>
             <p className="ui mt-1 text-slate">{education.years}. {education.grade}.</p>
             <div className="mt-10 border-l-2 border-brass pl-5">
-              <p className="label text-slate">In progress</p>
+              <p className="label text-slate">Hackathon</p>
               {inProgress.map((i) => (
                 <p key={i.title} className="ui mt-2"><span className="font-semibold">{i.title}</span>. {i.detail}</p>
               ))}

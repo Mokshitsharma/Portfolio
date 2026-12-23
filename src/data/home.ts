@@ -69,7 +69,7 @@ export const shelves: Shelf[] = [
 // Each entry is a skill backed by the named projects or role (skills.ts holds the full evidence).
 export const skillColumns: { title: string; items: string[] }[] = [
   { title: 'Machine learning', items: ['Gradient boosting: LightGBM, XGBoost, CatBoost', 'scikit-learn pipelines', 'Leakage-safe features, grouped cross-validation, calibration', 'SHAP explanations', 'PyTorch sequence models, reinforcement learning', 'NLP: FinBERT, TF-IDF; OpenCV'] },
-  { title: 'Agentic AI and LLM engineering', items: ['LangGraph state machines and interrupts', 'Model Context Protocol servers and clients', 'Tool calling with human approval', 'RAG: BM25, vector and hybrid retrieval with citations', 'Retrieval and refusal evaluation', 'Real-time voice: Deepgram, Whisper'] },
+  { title: 'Agentic AI and LLM engineering', items: ['LangGraph state machines and interrupts', 'Model Context Protocol servers and clients', 'Tool calling with human approval', 'RAG: BM25, vector and hybrid retrieval with citations', 'Retrieval and refusal evaluation', 'Real-time voice: Whisper, streamed and interruptible speech'] },
   { title: 'Programming and data', items: ['Python', 'TypeScript and JavaScript', 'SQL: joins, CTEs, window functions', 'Java', 'R with tidyverse', 'pandas and NumPy'] },
   { title: 'Analytics and visualisation', items: ['Power BI', 'DuckDB and dbt', 'Streamlit dashboards', 'Bootstrap intervals, Kaplan-Meier', 'KPI trees and cohort retention', 'Excel'] },
   { title: 'MLOps, cloud and testing', items: ['Docker and GitHub Actions', 'Vercel and serverless functions', 'AWS (Movigo’s move from a VPS, reported)', 'Codemagic, Play Store and App Store releases', 'pytest, Vitest, JUnit, Playwright', 'MLflow experiment tracking'] },
