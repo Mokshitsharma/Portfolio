@@ -128,7 +128,7 @@ export const sheets: SheetSpec[] = [
           { node: 'validate', say: 'The first design validates.' },
           { node: 'test', say: 'Live calls expose design bugs.' },
           { node: 'design', say: 'The tester sends them back; the designer fixes them on the second round.' },
-          { node: 'audit', say: 'The final build scores 81 out of 100 for security.' },
+          { node: 'audit', say: 'The security audit runs on the final build.' },
         ],
       },
     ],
@@ -280,7 +280,7 @@ export const sheets: SheetSpec[] = [
     main: [
       { id: 'data', label: 'Cricsheet ODI data', sub: '1,362,629 deliveries', kind: 'io', what: 'Ball-by-ball data for one-day internationals.', why: 'Kept in Parquet: about 15 times smaller than the CSV and about 10 times faster to load.', source: 'app/ml/storage.py' },
       { id: 'features', label: 'Leakage-safe features', kind: 'rule', what: 'Only what is known before the ball is bowled; player history excludes the row’s own match.', why: 'Dedicated tests fail if leakage creeps back in.', source: 'scripts/build_features.py, app/ml/integrity.py' },
-      { id: 'models', label: 'Three LightGBM models', sub: 'grouped by match', kind: 'model', what: 'Dismissal probability, dismissal type and expected runs.', why: 'Folds are grouped by match, so no game sits on both sides of a split. Dismissal: ROC-AUC 0.749, Brier 0.0260; expected runs: MAE 0.867.', source: 'scripts/train.py' },
+      { id: 'models', label: 'Three LightGBM models', sub: 'grouped by match', kind: 'model', what: 'Dismissal probability, dismissal type and expected runs.', why: 'Folds are grouped by match, so no game sits on both sides of a split.', source: 'scripts/train.py' },
       { id: 'calibrate', label: 'Calibration', sub: 'isotonic', kind: 'rule', what: 'Makes the dismissal probability mean what it says.', source: 'scripts/train.py' },
       { id: 'grid', label: 'Grid scoring', sub: 'phase-weighted', kind: 'rule', what: 'Scores every delivery the bowling side could bowl and ranks them.', source: 'app/engine (candidates.py, recommend.py)' },
       { id: 'api', label: 'API with reasons', sub: 'SHAP', kind: 'io', what: 'Returns the ranked recommendation with the reasons behind each number.', source: 'app/api, app/ml/explain.py' },
@@ -382,7 +382,7 @@ export const sheets: SheetSpec[] = [
     main: [
       { id: 'prices', label: 'Prices and features', sub: '58 NSE stocks', kind: 'io', what: 'Daily prices on a corrected trading calendar, checked against NSE bhavcopy files.', why: 'An independent audit found 19 sessions missing from the index series; the calendar fix went into the engine.', source: 'src/forecast/frame.py' },
       { id: 'models', label: 'Touch models', sub: 'LightGBM per horizon and level', kind: 'model', what: 'One model per horizon (1 day to 6 months) and level estimates the chance that price touches each target.', why: 'Trained on purged, embargoed time folds, so no label leaks across a fold boundary.', source: 'src/forecast, scripts/train_live.py' },
-      { id: 'calib', label: 'Calibration', sub: 'isotonic, in-fold', kind: 'rule', what: 'Turns model scores into honest probabilities.', why: '36 of 45 models meet the pre-registered bar: ECE at most 0.03 and positive Brier skill.', source: 'src/forecast/calib.py' },
+      { id: 'calib', label: 'Calibration', sub: 'isotonic, in-fold', kind: 'rule', what: 'Turns model scores into honest probabilities.', why: 'A probability is useful only if it matches how often the event happens.', source: 'src/forecast/calib.py' },
       { id: 'labels', label: 'Labels and ladder', sub: 'Strong Bearish to Strong Bullish', kind: 'rule', what: 'A relative label, a target ladder with probabilities, an ATR stop and plain-English SHAP reasons.', why: 'Labels compare each stock with the other 57 on the same day.', source: 'src/forecast/labels.py, signals.py' },
       { id: 'calls', label: 'Save and score', sub: 'every call, automatically', kind: 'store', what: 'Each evening’s calls are saved, and matured calls are scored into the track record.', why: 'A call that was not public before 09:15 IST on its first trading day is void: still shown, never counted.', source: 'src/forecast/calls.py, publication.py, scripts/evening.py' },
       { id: 'site', label: 'Forecast card and Scorecard', sub: 'Next.js', kind: 'io', what: 'The stock page shows the card; the Scorecard shows how past calls did.', source: 'frontend/src/app (stock, scorecard)' },

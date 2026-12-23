@@ -17,7 +17,7 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
   },
   naman: {
     pitch: 'A voice agent for my laptop and phone that waits for a yes before changing anything.',
-    detail: 'It has sent 1,000+ job emails; about 40 people and companies replied.',
+    detail: 'A code check, not a model, holds any automatic job email with an unsupported claim.',
   },
   voicedesk: {
     pitch: 'Call a shop from your browser and haggle over the price. Fixed rules decide every rupee; the model only says it.',
@@ -37,7 +37,7 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
   },
   cricxai: {
     pitch: 'Recommends what to bowl next in a one-day international, with the reasons behind each number.',
-    detail: 'Trained on 1.36 million real deliveries; dismissal ROC-AUC 0.749.',
+    detail: 'Trained on 1.36 million real deliveries, with SHAP reasons for each prediction.',
   },
   'fieldops-ai': {
     pitch: 'Attendance, onboarding and performance tracking for a field team of about twenty.',

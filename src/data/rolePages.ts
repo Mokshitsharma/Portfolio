@@ -37,7 +37,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'data-scientist',
     title: 'Data Scientist',
-    fit: 'I build models that are evaluated on data they have not seen and explained in plain terms. CricXAI predicts dismissals with ROC-AUC 0.749 on 1.36 million real deliveries, validated by match, and every prediction comes with its SHAP reasons.',
+    fit: 'I build models that are evaluated on data they have not seen and explained in plain terms. CricXAI is trained on 1.36 million real deliveries and validated by match, and every prediction comes with its SHAP reasons.',
     resume: resume('Data_Scientist', 'Data Scientist résumé'),
     projects: [{ slug: 'cricxai' }, { slug: 'sensei-ai' }, { slug: 'customer-churn-xai' }, { slug: 'ai-business-analytics' }, { slug: 'credit-card-default' }],
     experience: ['E03', 'E05', 'E13', 'E14', 'E07'],
