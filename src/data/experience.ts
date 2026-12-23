@@ -35,7 +35,7 @@ export const roles: Role[] = [
     ],
     tech: ['Node.js', 'Express', 'MongoDB', 'Flutter', 'Pusher', 'Razorpay', 'Firebase Cloud Messaging', 'OSRM', 'Codemagic'],
     workAreas: ['Applied ML', 'Results', 'Voice AI and RAG', 'Document verification', 'Platform', 'Operations and cloud'],
-    projects: ['movigo', 'fieldops-ai', 'movigo-broadcast'],
+    projects: ['movigo', 'fieldops-ai'],
   },
   {
     id: 'E03', org: 'Kangaroo Software Pvt. Ltd.', place: 'Indore', title: 'Data Science Intern',

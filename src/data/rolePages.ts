@@ -109,7 +109,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'python-developer',
     title: 'Python Developer',
-    fit: 'Most of my agent and machine learning work is Python: LangGraph agents, FastAPI services, data pipelines and their test suites. Naman has 1,473 passing pytest tests, ToolForge 275 and CricXAI 71.',
+    fit: 'Most of my agent and machine learning work is Python: LangGraph agents, FastAPI services, data pipelines and their test suites. Naman has 1,650 passing pytest tests, ToolForge 327 and CricXAI 79.',
     resume: resume('AIML_Engineer', 'Python résumé'),
     projects: [{ slug: 'naman' }, { slug: 'toolforge' }, { slug: 'cricxai' }, { slug: 'sensei-ai' }, { slug: 'ai-business-analytics' }],
     experience: ['E08', 'E07', 'E03'],

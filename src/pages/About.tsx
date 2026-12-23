@@ -52,7 +52,7 @@ export default function About() {
             <p className="label text-slate">Education</p>
             <h2 id="edu" className="headline mt-3 text-[clamp(2rem,3.5vw,2.75rem)]">{education.degree}</h2>
             <p className="mt-3">{education.school}</p>
-            <p className="ui mt-1 text-slate">{education.years}. {education.grade}.</p>
+            <p className="ui mt-1 text-slate">{education.years}. {education.current}. {education.grade}.</p>
             <div className="mt-10 border-l-2 border-brass pl-5">
               <p className="label text-slate">Hackathon</p>
               {inProgress.map((i) => (

@@ -48,7 +48,7 @@ export function Certifications() {
           <div className="brass-plate">
             <p className="fine text-slate">Education</p>
             <h3 className="font-sans text-[1.25rem] font-semibold text-charcoal">{education.degree}</h3>
-            <p className="ui mt-1 text-slate">{education.school}. {education.years}, {education.grade}.</p>
+            <p className="ui mt-1 text-slate">{education.school}. {education.years}. {education.current}. {education.grade}.</p>
           </div>
           {inProgress.map((i) => (
             <div key={i.title} className="brass-plate">

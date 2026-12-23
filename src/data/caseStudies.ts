@@ -129,8 +129,8 @@ const allCaseStudies: CaseStudy[] = [
       { heading: 'Agents', points: ['Scoping agent: turns a plain-language job into milestones with machine-checkable criteria; never invents amounts.', 'Verification agent: judges photo and text criteria that rules cannot settle.', 'Arbiter agent: proposes a dispute split and fault class; code enforces that release plus refund equals the disputed amount.', 'Every output is schema-validated, retried once with the error, then handed to a person.'] },
     ],
     quality: [
-      '532 unit and integration tests and 13 browser tests, including double-submit tests for every money action, property tests for the ledger and a 50-way concurrency test that never overspends.',
-      'Evaluation on scripted scenarios with stand-ins for PayPal and the model: 30 of 30 scenarios passed; 0 of 6 bad proofs paid; 0 of 10 out-of-mandate agent requests allowed; 50 of 50 single-field changes to a receipt caught.',
+      '551 unit and integration tests and 13 browser tests, including double-submit tests for every money action, property tests for the ledger and a 50-way concurrency test that never overspends.',
+      'Evaluation on scripted scenarios with stand-ins for PayPal and the model: 30 of 30 scenarios passed; 0 of 10 out-of-mandate agent requests allowed; 50 of 50 single-field changes to a receipt caught.',
       'An evaluation harness with scripted scenarios and an accessibility pass with axe-core.',
     ],
     figures: [
@@ -174,7 +174,7 @@ const allCaseStudies: CaseStudy[] = [
       { label: 'Swagger Petstore', value: 'The tester sent design bugs back to the designer, which fixed them on the second round', source: 'examples/petstore/scorecard.json' },
       { label: 'xkcd', value: '2 tools, 2 of 2 live calls passed', source: 'examples/xkcd/scorecard.json' },
     ],
-    quality: ['All 18 real OpenAPI specs in the benchmark parse and produce a valid server, Stripe included: 1,887 endpoints in total.', 'The security auditor folds constants, decodes base64 and hex, and follows aliases without ever running the code.', '275 pytest tests on Linux and Windows, with linting and type checks in CI.', 'Every build writes a scorecard, the full call log and per-step timings.', 'A 102-endpoint spec fits a 16,000-character prompt budget, so builds run on free-tier models.'],
+    quality: ['All 18 real OpenAPI specs in the benchmark parse and produce a valid server, Stripe included: 1,887 endpoints in total.', 'The security auditor folds constants, decodes base64 and hex, and follows aliases without ever running the code.', '327 passing pytest tests on Linux and Windows, with linting and type checks in CI.', 'Every build writes a scorecard, the full call log and per-step timings.', 'A 102-endpoint spec fits a 16,000-character prompt budget, so builds run on free-tier models.'],
     related: ['settleai', 'naman'],
   },
 
@@ -211,7 +211,7 @@ const allCaseStudies: CaseStudy[] = [
       { heading: 'Control center and form filling', body: ['A local control center shows the agents, jobs, emails, a mailbox ledger of every job email in both inboxes, the pipeline and tasks. A Chrome extension fills application forms from my profile and saved answers in one click, learns new answers as I type them, and never submits on its own.'] },
       { heading: 'What it can do', points: ['Apps, windows, browser tabs, volume, brightness, screenshots, lock and shutdown', 'Spotify and YouTube playback, checked through Windows UI Automation', 'Reminders, routines, tasks and a weekly timetable', 'Job search with a fit score and reasons, tracked applications', 'Starting coding builds in a folder and showing the reports', 'Memory of facts and preferences, forgotten on request', 'Anything connected MCP servers provide'] },
     ],
-    quality: ['1,473 passing pytest tests across voice, skills, MCP, the hub, memory, job outreach, the agents and the browser agent.', 'Answers are spoken sentence by sentence while the next sentence is synthesised, and the wake word runs on an offline Whisper model.', 'State lives in SQLite: memories and tasks, plus LangGraph checkpoints for conversations.'],
+    quality: ['1,650 passing pytest tests across voice, skills, MCP, the hub, memory, job outreach, the agents and the browser agent.', 'Answers are spoken sentence by sentence while the next sentence is synthesised, and the wake word runs on an offline Whisper model.', 'State lives in SQLite: memories and tasks, plus LangGraph checkpoints for conversations.'],
     related: ['toolforge', 'voicedesk'],
   },
 
@@ -251,7 +251,7 @@ const allCaseStudies: CaseStudy[] = [
       { label: 'End of speech detected to first sentence sent', value: 'Median 0.80 s', source: '29 turns with a recorded machine voice through live Groq services; excludes the 0.7 s silence wait and audio start' },
       { label: 'Calls handled at once', value: '20, with no errors', source: 'Load test with stand-in AI services' },
     ],
-    quality: ['149 backend tests with 94% line coverage; a 3,000-negotiation floor check runs with every test run.'],
+    quality: ['171 backend tests; a 3,000-negotiation floor check runs with every test run.'],
     related: ['naman', 'dociq'],
   },
 
@@ -363,9 +363,9 @@ const allCaseStudies: CaseStudy[] = [
     facts: [
       { label: 'Training data', value: '1,362,629 deliveries from 2,569 men’s ODIs', source: 'Cricsheet, 2002 to 2026' },
       { label: 'Data store', value: 'Parquet, about 15 times smaller than the CSV and about 10 times faster to load', source: 'Measured on the project’s own data' },
-      { label: 'Tests', value: '71 pytest tests, leakage checks included', source: 'Project test suite' },
+      { label: 'Tests', value: '79 passing pytest tests, leakage checks included', source: 'Project test suite' },
     ],
-    quality: ['71 pytest tests, including leakage checks.', 'CI on GitHub Actions trains on a mock dataset with the same schema in about a minute.'],
+    quality: ['79 passing pytest tests, including leakage checks.', 'CI on GitHub Actions trains on a mock dataset with the same schema in about a minute.'],
     related: ['sensei-ai', 'routecore'],
   },
 

@@ -48,15 +48,15 @@ const allProjects: Project[] = [
     links: [gh('FieldOps-AI')], linkNote: 'Built for Movigo; company code.', caseStudy: true,
   },
   {
-    id: 'P08', slug: 'movigo-broadcast', name: 'Movigo Broadcast', category: 'systems', maturity: 'working', period: 'Sep 2026',
+    id: 'P08', slug: 'whatsapp-bulk-sender', name: 'WhatsApp Bulk Sender', category: 'systems', maturity: 'working', period: 'Sep 2026',
     summary: 'Campaign tool for sending one message with an image to a contact list: upload CSV or XLSX, map the phone and name columns, send.',
-    stack: ['Node.js', 'Express', 'JavaScript'], links: [], linkNote: 'Built for Movigo; company code.',
+    stack: ['Node.js', 'Express', 'JavaScript'], links: [gh('WhatsApp-Bulk-Sender')],
   },
   {
     id: 'P09', slug: 'hyperlocal-marketplace', name: 'Hyperlocal Marketplace', category: 'systems', maturity: 'working', period: 'Sep 2026',
     summary: 'Customers order from local Indore shops and riders deliver in about 30 minutes. The order state machine survives races, payment webhooks and server restarts.',
     stack: ['Node.js', 'Express', 'PostgreSQL', 'Drizzle', 'Socket.io', 'React', 'Next.js', 'TypeScript'],
-    links: [gh('Hyperlocal-Marketplace')], linkNote: 'Built for Movigo; company code.', tests: '52 backend tests, all passing.', caseStudy: true,
+    links: [gh('Hyperlocal-Marketplace')], tests: '52 backend tests, all passing.', caseStudy: true,
   },
 
   // Agents
@@ -65,27 +65,27 @@ const allProjects: Project[] = [
     summary: 'Escrow for work that AI agents hire people to do. Agents scope the job, judge photo proof and propose dispute splits; a deterministic guard approves every payout, and every step becomes a signed receipt anyone can verify offline.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle', 'MCP', 'PayPal APIs', 'Zod', 'Playwright'],
     links: [gh('settleai'), { label: 'Live demo', href: 'https://settleai-07ue.onrender.com', kind: 'demo' }], linkNote: 'Entry for the PayPal AI Hackathon 2026.',
-    tests: '532 unit and integration tests and 13 browser tests.',
+    tests: '551 unit and integration tests and 13 browser tests.',
     caseStudy: true, featured: true,
   },
   {
     id: 'P02', slug: 'toolforge', name: 'ToolForge', category: 'agents', maturity: 'working', period: 'Sep-Dec 2026',
     summary: 'Point it at an OpenAPI spec and agents design an MCP server, test it against the live API and audit it for security problems, with a person approving the tool plan.',
     stack: ['Python', 'LangGraph', 'MCP', 'Pydantic', 'Typer', 'pytest'],
-    links: [gh('ToolForge')], tests: '275 pytest tests, run on Linux and Windows.', caseStudy: true, featured: true,
+    links: [gh('ToolForge')], tests: '327 passing pytest tests, run on Linux and Windows.', caseStudy: true, featured: true,
   },
   {
     id: 'P03', slug: 'naman', name: 'Naman', category: 'agents', also: ['voice'], maturity: 'working', period: 'Sep-Dec 2026',
     summary: 'A voice agent on my laptop and phone, plus a team of parallel agents that find jobs, score them, apply on 12 job boards and company career pages by itself, send emails and read the replies. A supervisor agent checks every application before it goes out.',
     stack: ['Python', 'LangGraph', 'Groq', 'MCP', 'faster-whisper', 'Telegram', 'SQLite'],
-    links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '1,473 passing pytest tests.',
+    links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '1,650 passing pytest tests.',
     caseStudy: true, featured: true,
   },
   {
     id: 'P04', slug: 'voicedesk', name: 'VoiceDesk', category: 'voice', also: ['agents'], maturity: 'deployed', period: 'Sep-Dec 2026',
     summary: 'A voice agent that bargains like a shopkeeper. Call T-Mart, a fictional store, from your browser and haggle in English: a deterministic engine picks every price, never below the seller’s floor, the language model only phrases it, and a guard checks every sentence before it is spoken.',
     stack: ['Node.js', 'Express', 'WebSocket', 'Groq Whisper', 'gpt-oss', 'MongoDB', 'TypeScript', 'Vite'],
-    links: [gh('VoiceDesk'), { label: 'Live demo', href: 'https://voicedesk-vv03.onrender.com', kind: 'demo' }], tests: '149 backend tests, 94% line coverage.', caseStudy: true,
+    links: [gh('VoiceDesk'), { label: 'Live demo', href: 'https://voicedesk-vv03.onrender.com', kind: 'demo' }], tests: '171 backend tests.', caseStudy: true,
   },
   {
     id: 'P05', slug: 'dociq', name: 'docIQ', category: 'llm', maturity: 'deployed', period: 'Sep-Dec 2026',
@@ -109,7 +109,7 @@ const allProjects: Project[] = [
     id: 'P17', slug: 'cricxai', name: 'CricXAI', category: 'ml', maturity: 'deployed', period: 'Aug-Dec 2026',
     summary: 'Recommends what to bowl next in an ODI, with dismissal probability, likely dismissal type, expected runs and SHAP reasons. Trained on 1.36 million real deliveries with leakage-safe features.',
     stack: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'Parquet', 'Docker', 'GitHub Actions'],
-    links: [gh('CricXAI'), { label: 'Live demo', href: 'https://cricxai.streamlit.app', kind: 'demo' }], tests: '71 pytest tests.', relation: 'Replaced cricket-strategy-ai, an earlier pipeline that scraped ball-by-ball commentary and extracted shot type and bowling intent with NLP rules.', caseStudy: true, featured: true,
+    links: [gh('CricXAI'), { label: 'Live demo', href: 'https://cricxai.streamlit.app', kind: 'demo' }], tests: '79 passing pytest tests.', relation: 'Replaced cricket-strategy-ai, an earlier pipeline that scraped ball-by-ball commentary and extracted shot type and bowling intent with NLP rules.', caseStudy: true, featured: true,
   },
   {
     id: 'P18', slug: 'sensei-ai', name: 'Sensei AI', category: 'ml', maturity: 'deployed', period: 'Feb-Dec 2026',
@@ -221,7 +221,7 @@ const allProjects: Project[] = [
     stack: ['React', 'TypeScript', 'Firebase'], links: [gh('SeedSphere')],
   },
   {
-    id: 'P15', slug: 'portfolio', name: 'This website', category: 'systems', maturity: 'deployed', period: 'Mar-Oct 2026',
+    id: 'P15', slug: 'portfolio', name: 'This website', category: 'systems', maturity: 'deployed', period: 'Mar-Dec 2026',
     summary: 'Prerendered React site with a project archive, case studies and a contact form backed by a serverless function.',
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vercel'], links: [gh('Portfolio')],
   },
@@ -245,6 +245,16 @@ const allProjects: Project[] = [
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Groq', 'Neon Postgres', 'Vercel'],
     links: [gh('ai-brand-assistant'), { label: 'Live site', href: 'https://aibrandassistantms.vercel.app/', kind: 'site' }, { label: 'Video walkthrough', href: 'https://youtu.be/iWRPW5fnXOg', kind: 'demo' }],
     tests: '36 pytest tests with the LLM mocked, plus 3 Postgres tests.',
+  },
+  {
+    id: 'P75', slug: 'leadscout', name: 'LeadScout', category: 'llm', also: ['agents'], maturity: 'working', period: 'Dec 2026',
+    summary: 'Finds local businesses from a chat request such as "find 20 cafes near Vijay Nagar Indore", scores each lead with its reasons and writes a first pitch. Follow-up questions become read-only SQL over the saved leads, with an Excel download.',
+    stack: ['Python', 'OpenStreetMap', 'BeautifulSoup', 'Gemini', 'SQL'], links: [gh('leadscout')],
+  },
+  {
+    id: 'P76', slug: 'ganitguru-exam', name: 'GanitGuru Exam', category: 'llm', maturity: 'working', period: 'Dec 2026',
+    summary: 'An AI maths teacher for CBSE classes 6 to 8. It solves a question step by step, finds the first wrong step in the student’s working and explains it in English or Hindi. Teacher mode gives step marks and sends copies to a review queue.',
+    stack: ['Python', 'FastAPI', 'OCR', 'pytest'], links: [gh('Ganitguru')], tests: '801 passing pytest tests.',
   },
   {
     id: 'P10', slug: 'routecore', name: 'RouteCore', category: 'systems', maturity: 'working', period: 'Sep 2026',
