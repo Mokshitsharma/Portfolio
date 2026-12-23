@@ -27,6 +27,7 @@ export const education = {
   school: 'School of Data Science and Forecasting, Devi Ahilya Vishwavidyalaya, Indore',
   years: '2023 - 2028 (expected)',
   grade: 'CGPA 8.2',
+  current: 'Year 4 of 5, 8th semester (December 2026)',
 };
 
 // Only credentials Mokshit has verified (31 Oct 2026): Google Data Analytics, the Freedom of AI course, HackerRank

@@ -123,6 +123,7 @@ export function EducationFrame() {
         <dl className="ui grid grid-cols-[8rem_1fr] gap-x-6 gap-y-3">
           <dt className="text-slate">School</dt><dd className="text-charcoal">{education.school}</dd>
           <dt className="text-slate">Years</dt><dd className="text-charcoal">{education.years}</dd>
+          <dt className="text-slate">Now</dt><dd className="text-charcoal">{education.current}</dd>
           <dt className="text-slate">Grade</dt><dd className="text-charcoal">{education.grade}</dd>
         </dl>
         <p className="ui mt-5 text-slate">

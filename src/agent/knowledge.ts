@@ -32,7 +32,7 @@ export function buildKnowledge(): { docs: Doc[]; index: string; diagrams: string
     text: lines(
       `${profile.name}. ${profile.currentRole} at ${profile.currentOrg} (${profile.location}).`,
       profile.intro,
-      `Education: ${education.degree}, ${education.school}, ${education.years}, ${education.grade}.`,
+      `Education: ${education.degree}, ${education.school}, ${education.years}, ${education.current}, ${education.grade}.`,
       `Availability: ${profile.availability}.`,
       `Email: ${profile.email}. GitHub: ${profile.github}. LinkedIn: ${profile.linkedin}.${profile.resume ? ` Résumé: ${profile.resume}.` : ''}`,
       ...inProgress.map((i) => `${i.title}: ${i.detail}`),
@@ -64,7 +64,7 @@ export function buildKnowledge(): { docs: Doc[]; index: string; diagrams: string
     url: '/contact',
     text: lines(
       `Availability: ${profile.availability}.`,
-      `Location: ${profile.location}. Education: ${education.degree}, ${education.school}, ${education.years}, ${education.grade}.`,
+      `Location: ${profile.location}. Education: ${education.degree}, ${education.school}, ${education.years}, ${education.current}, ${education.grade}.`,
       `Contact: email ${profile.email}; ` + socials.map((x) => `${x.label} ${x.href}`).join('; ') + '. The contact page has a form.',
       `Enquiries he takes: ${enquiryTypes.join(', ')}.`,
       'Role pages for recruiters: ' + rolePages.map((r) => `${r.title} (/roles/${r.slug}): ${r.fit} Projects: ${r.projects.map((x) => x.slug).join(', ')}.`).join(' '),
