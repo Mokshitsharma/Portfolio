@@ -9,23 +9,23 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
   },
   settleai: {
     pitch: 'Escrow for real-world jobs that AI agents hire people to do. Deterministic code approves every payout.',
-    detail: 'Every step becomes a signed receipt that verifies offline.',
+    detail: 'Every payout and refund claims its record before PayPal is called, so simultaneous requests pay once.',
   },
   toolforge: {
     pitch: 'Turns an OpenAPI spec into an MCP server, then tests it against the live API and audits it.',
-    detail: 'Pass or fail comes from recorded API calls, not the model’s opinion.',
+    detail: 'Parses all 18 real OpenAPI specs in its benchmark, 1,887 endpoints in total.',
   },
   naman: {
     pitch: 'A voice agent for my laptop and phone that waits for a yes before changing anything.',
-    detail: 'Approval is its own LangGraph node, so tools run exactly once after a pause.',
+    detail: 'It has sent 1,000+ job emails; about 40 people and companies replied.',
   },
   voicedesk: {
-    pitch: 'A phone receptionist for small businesses that answers questions, books appointments and hands off to a person.',
-    detail: 'Speech stops as soon as the caller starts talking.',
+    pitch: 'Call a shop from your browser and haggle over the price. Fixed rules decide every rupee; the model only says it.',
+    detail: 'No price below the floor in 1,000,000 simulated negotiations.',
   },
   dociq: {
     pitch: 'Ask questions of contracts and invoices and get answers that cite the passage they came from.',
-    detail: 'Its evaluation checks that it refuses when the documents do not hold the answer.',
+    detail: 'Each cited sentence is checked against its passage, and an uncited answer is labelled as one.',
   },
   refera: {
     pitch: 'Referral commissions for loans and cards, paid into a ledger that cannot be edited.',
@@ -49,10 +49,10 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
   },
   'sensei-ai': {
     pitch: 'Calibrated probabilities that a stock touches each price target, published every evening and scored automatically.',
-    detail: '36 of 45 horizon-and-level models pass a pre-registered calibration bar (ECE at most 0.03).',
+    detail: 'Only calls published before the market opens count towards its live score.',
   },
   'voicedesk-bargain': {
-    pitch: 'A voice agent that haggles like a wholesaler, in Hinglish, without ever quoting below the floor.',
+    pitch: 'The first Python prototype of the price-negotiating voice agent, speaking English, Hindi and Hinglish.',
     detail: 'A price guard checks every spoken sentence, Hindi number words included, before it reaches speech.',
   },
   'ai-brand-assistant': {

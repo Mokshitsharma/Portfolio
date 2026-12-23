@@ -19,7 +19,7 @@ export default function Achievements() {
 
       <section aria-labelledby="plaques" className="shell py-16 md:py-20">
         <h2 id="plaques" className="headline text-[clamp(2rem,4vw,3rem)]">Plaques</h2>
-        <p className="lede mt-3 max-w-2xl text-slate">{inProgress[0].title} is under way; the others are complete.</p>
+        <p className="lede mt-3 max-w-2xl text-slate">{inProgress[0].title}: SettleAI was my entry.</p>
         <div className="mt-10"><PlaqueWall items={plaques} /></div>
       </section>
 

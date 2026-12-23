@@ -90,15 +90,16 @@ export const miniFlows: Record<string, { label: string; kind: 'model' | 'rule' |
   ],
   voicedesk: [
     { label: 'Speech to text', kind: 'io' },
-    { label: 'Fast paths', kind: 'rule' },
-    { label: 'Dialogue model', kind: 'model' },
-    { label: 'Booking', kind: 'rule' },
+    { label: 'Rules set the price', kind: 'rule' },
+    { label: 'Model phrases it', kind: 'model' },
+    { label: 'Sentence guard', kind: 'rule' },
     { label: 'Speech, interruptible', kind: 'io' },
   ],
   dociq: [
     { label: 'Parse and embed', kind: 'rule' },
     { label: 'Retrieve', kind: 'rule' },
     { label: 'Cited answer', kind: 'model' },
+    { label: 'Check citations', kind: 'rule' },
     { label: 'Extractive fallback', kind: 'rule' },
   ],
 };

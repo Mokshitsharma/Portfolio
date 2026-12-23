@@ -406,7 +406,7 @@
   .cs-facts > div { background: var(--color-white); padding: 1.25rem 1.4rem; border-top: 3px solid var(--tint); }
   .cs-facts dd { @apply font-sans text-charcoal; margin-top: 0.4rem; font-stretch: 108%; font-weight: 420; font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.15; letter-spacing: -0.02em; }
   .cs-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .cs-toc a { @apply font-sans text-charcoal no-underline; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.85rem; border: 1px solid var(--color-seam); background: rgb(255 255 255 / 0.7); font-size: 0.875rem; transition: border-color 160ms ease; }
+  .cs-toc a { @apply font-sans text-charcoal no-underline; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.85rem; border: 1px solid var(--color-seam); background: var(--color-limestone); font-size: 0.875rem; transition: border-color 160ms ease; }
   .cs-toc a:hover { border-color: var(--tint); }
   .cs-toc a span { color: var(--tint); font-weight: 650; }
   .cs-parts { display: grid; gap: 1.4rem; align-content: start; }

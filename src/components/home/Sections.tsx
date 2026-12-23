@@ -52,7 +52,7 @@ export function Certifications() {
           </div>
           {inProgress.map((i) => (
             <div key={i.title} className="brass-plate">
-              <p className="fine text-slate">Under way</p>
+              <p className="fine text-slate">Hackathon</p>
               <h3 className="font-sans text-[1.25rem] font-semibold text-charcoal">{i.title}</h3>
               <p className="ui mt-1 text-slate">{i.detail}</p>
             </div>

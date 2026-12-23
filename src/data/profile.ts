@@ -56,7 +56,7 @@ export const credentials: Credential[] = [
 ];
 
 export const inProgress = [
-  { title: 'PayPal AI Hackathon 2026', detail: 'SettleAI entry; submissions close 12 November 2026, judging in December.' },
+  { title: 'PayPal AI Hackathon 2026', detail: 'Entry: SettleAI. Judging ran from 1 to 15 December 2026.' },
 ];
 
 // The engineering rules behind the agent work, each tied to where it shows up in code.
@@ -69,7 +69,7 @@ export const principles = [
   {
     title: 'Exact checks run before the model',
     body: 'Photo timestamps, GPS distance, duplicate-image hashes and schema validation of a tool plan are cheap and certain, so they run first. The model only sees what rules cannot settle, and when the two disagree, the rule wins.',
-    where: [{ label: 'SettleAI proof checks', slug: 'settleai' }, { label: 'VoiceDesk fast paths', slug: 'voicedesk' }],
+    where: [{ label: 'SettleAI proof checks', slug: 'settleai' }, { label: 'VoiceDesk price engine', slug: 'voicedesk' }],
   },
   {
     title: 'A person approves the risky step',

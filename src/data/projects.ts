@@ -61,37 +61,37 @@ const allProjects: Project[] = [
 
   // Agents
   {
-    id: 'P01', slug: 'settleai', name: 'SettleAI', category: 'agents', maturity: 'in-progress', period: 'Oct 2026',
+    id: 'P01', slug: 'settleai', name: 'SettleAI', category: 'agents', maturity: 'deployed', period: 'Oct-Dec 2026',
     summary: 'Escrow for work that AI agents hire people to do. Agents scope the job, judge photo proof and propose dispute splits; a deterministic guard approves every payout, and every step becomes a signed receipt anyone can verify offline.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle', 'MCP', 'PayPal APIs', 'Zod', 'Playwright'],
     links: [gh('settleai'), { label: 'Live demo', href: 'https://settleai-07ue.onrender.com', kind: 'demo' }], linkNote: 'Entry for the PayPal AI Hackathon 2026.',
-    tests: '146 unit, integration and end-to-end tests.',
+    tests: '532 unit and integration tests and 13 browser tests.',
     caseStudy: true, featured: true,
   },
   {
-    id: 'P02', slug: 'toolforge', name: 'ToolForge', category: 'agents', maturity: 'working', period: 'Sep 2026',
+    id: 'P02', slug: 'toolforge', name: 'ToolForge', category: 'agents', maturity: 'working', period: 'Sep-Dec 2026',
     summary: 'Point it at an OpenAPI spec and agents design an MCP server, test it against the live API and audit it for security problems, with a person approving the tool plan.',
     stack: ['Python', 'LangGraph', 'MCP', 'Pydantic', 'Typer', 'pytest'],
-    links: [gh('ToolForge')], tests: '24 pytest tests.', caseStudy: true, featured: true,
+    links: [gh('ToolForge')], tests: '275 pytest tests, run on Linux and Windows.', caseStudy: true, featured: true,
   },
   {
     id: 'P03', slug: 'naman', name: 'Naman', category: 'agents', also: ['voice'], maturity: 'working', period: 'Sep-Dec 2026',
     summary: 'A voice agent on my laptop and phone, plus a team of parallel agents that find jobs, score them, apply on 12 job boards and company career pages by itself, send emails and read the replies. A supervisor agent checks every application before it goes out.',
     stack: ['Python', 'LangGraph', 'Groq', 'MCP', 'faster-whisper', 'Telegram', 'SQLite'],
-    links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '1,367 pytest tests.',
+    links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '1,473 passing pytest tests.',
     caseStudy: true, featured: true,
   },
   {
-    id: 'P04', slug: 'voicedesk', name: 'VoiceDesk', category: 'voice', maturity: 'working', period: 'Sep 2026',
-    summary: 'A real-time voice receptionist for local businesses. It answers questions, books appointments from spoken dates and hands off to a person; callers can interrupt it mid-sentence. Its Bargain module adds a Hinglish wholesale negotiation agent.',
-    stack: ['Node.js', 'WebSocket', 'AudioWorklet', 'Deepgram', 'Groq', 'MongoDB', 'FastAPI'],
-    links: [gh('VoiceDesk')], caseStudy: true,
+    id: 'P04', slug: 'voicedesk', name: 'VoiceDesk', category: 'voice', also: ['agents'], maturity: 'deployed', period: 'Sep-Dec 2026',
+    summary: 'A voice agent that bargains like a shopkeeper. Call T-Mart, a fictional store, from your browser and haggle in English: a deterministic engine picks every price, never below the seller’s floor, the language model only phrases it, and a guard checks every sentence before it is spoken.',
+    stack: ['Node.js', 'Express', 'WebSocket', 'Groq Whisper', 'gpt-oss', 'MongoDB', 'TypeScript', 'Vite'],
+    links: [gh('VoiceDesk'), { label: 'Live demo', href: 'https://voicedesk-vv03.onrender.com', kind: 'demo' }], tests: '149 backend tests, 94% line coverage.', caseStudy: true,
   },
   {
-    id: 'P05', slug: 'dociq', name: 'docIQ', category: 'llm', maturity: 'working', period: 'Sep 2026',
+    id: 'P05', slug: 'dociq', name: 'docIQ', category: 'llm', maturity: 'deployed', period: 'Sep-Dec 2026',
     summary: 'Ask questions of contracts and invoices and get answers that cite the passage. A risk scan flags clauses; with no API key it quotes passages instead of failing.',
     stack: ['Node.js', 'Express', 'MongoDB', 'Chroma', 'BullMQ', 'Next.js', 'Gemini', 'Groq'],
-    links: [gh('docIQ')], tests: 'A 16-check end-to-end script and unit tests for the chunker.', caseStudy: true,
+    links: [gh('docIQ'), { label: 'Live demo', href: 'https://doc-iq-rose.vercel.app', kind: 'demo' }], tests: '90 backend tests and a 16-check end-to-end script.', caseStudy: true,
   },
   {
     id: 'P23', slug: 'disaster-response-agent', name: 'Disaster Response Agent', category: 'llm', maturity: 'prototype', period: 'Dec 2025',
@@ -106,16 +106,16 @@ const allProjects: Project[] = [
 
   // Applied ML
   {
-    id: 'P17', slug: 'cricxai', name: 'CricXAI', category: 'ml', maturity: 'working', period: 'Aug 2026',
+    id: 'P17', slug: 'cricxai', name: 'CricXAI', category: 'ml', maturity: 'deployed', period: 'Aug-Dec 2026',
     summary: 'Recommends what to bowl next in an ODI, with dismissal probability, likely dismissal type, expected runs and SHAP reasons. Trained on 1.36 million real deliveries with leakage-safe features.',
     stack: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'Parquet', 'Docker', 'GitHub Actions'],
-    links: [gh('CricXAI')], tests: '71 pytest tests.', relation: 'Replaced cricket-strategy-ai, an earlier pipeline that scraped ball-by-ball commentary and extracted shot type and bowling intent with NLP rules.', caseStudy: true, featured: true,
+    links: [gh('CricXAI'), { label: 'Live demo', href: 'https://cricxai.streamlit.app', kind: 'demo' }], tests: '71 pytest tests.', relation: 'Replaced cricket-strategy-ai, an earlier pipeline that scraped ball-by-ball commentary and extracted shot type and bowling intent with NLP rules.', caseStudy: true, featured: true,
   },
   {
-    id: 'P18', slug: 'sensei-ai', name: 'Sensei AI', category: 'ml', maturity: 'working', period: 'Feb-Nov 2026',
+    id: 'P18', slug: 'sensei-ai', name: 'Sensei AI', category: 'ml', maturity: 'deployed', period: 'Feb-Dec 2026',
     summary: 'A calibrated price-target probability and stock-ranking engine for 58 NSE stocks. Every evening a free GitHub Actions run publishes labels, target ladders with probabilities from 1 day to 6 months and SHAP reasons, then scores every matured call automatically. Grew out of a five-model signal platform (LSTM, temporal CNN, PPO, HMM, FinBERT).',
     stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'PyTorch', 'FinBERT', 'GitHub Actions', 'Next.js'],
-    links: [gh('Sensei')], caseStudy: true,
+    links: [gh('Sensei'), { label: 'Live site', href: 'https://sensei-1.vercel.app', kind: 'site' }], tests: '262 pytest tests.', caseStudy: true,
   },
   {
     id: 'P19', slug: 'ai-business-analytics', name: 'AI Business Analytics', category: 'ml', maturity: 'working', period: 'Aug 2026',
@@ -234,8 +234,8 @@ const allProjects: Project[] = [
     links: [gh('System-Design-Atlas'), { label: 'Live site', href: 'https://sdatlas.vercel.app/', kind: 'site' }],
   },
   {
-    id: 'P73', slug: 'voicedesk-bargain', name: 'VoiceDesk Bargain', category: 'voice', also: ['agents'], maturity: 'working', period: 'Dec 2026',
-    summary: 'A wholesale price-negotiation voice agent: "Riya" sells mobile accessories over a browser call, bargaining in English, Hindi or Hinglish, upselling bulk tiers and remembering returning buyers. Every price she says is chosen by deterministic Python; the language model only phrases it.',
+    id: 'P73', slug: 'voicedesk-bargain', name: 'VoiceDesk Bargain (Python prototype)', category: 'voice', also: ['agents'], maturity: 'prototype', period: 'Dec 2026',
+    summary: 'The first version of VoiceDesk’s price negotiation, in Python: "Riya" sells mobile accessories over a browser call, bargaining in English, Hindi or Hinglish, upselling bulk tiers and remembering returning buyers. Every price she says is chosen by deterministic Python; the language model only phrases it.',
     stack: ['Python', 'FastAPI', 'WebSocket', 'Silero VAD', 'Groq Whisper', 'gpt-oss', 'edge-tts', 'SQLite', 'HTMX'], links: [],
     tests: 'Unit, Hypothesis property and WebSocket end-to-end tests; the property test runs 400 random turn sequences and never sees a price below the floor.',
   },
