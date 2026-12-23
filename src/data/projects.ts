@@ -146,7 +146,7 @@ const allProjects: Project[] = [
   },
   {
     id: 'P28', slug: 'credit-card-default', name: 'Credit card default', category: 'ml', maturity: 'notebook', period: 'Oct 2025',
-    summary: 'Default prediction on 30,000 UCI credit-card clients, comparing logistic regression, random forest and XGBoost (about 81% accuracy, ROC-AUC 0.72 to 0.76).',
+    summary: 'Default prediction on 30,000 UCI credit-card clients, comparing logistic regression, random forest and XGBoost.',
     stack: ['Python', 'scikit-learn', 'XGBoost'], links: [gh('Credit-Card-Default')],
   },
   {

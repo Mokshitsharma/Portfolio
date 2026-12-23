@@ -34,7 +34,7 @@ export const domains: Domain[] = [
     id: 'ml',
     title: 'Machine learning',
     line: 'Models evaluated on held-out data, with explanations a non-specialist can read.',
-    evidence: 'CricXAI predicts dismissals with ROC-AUC 0.749, validated by match so no game leaks into its own test.',
+    evidence: 'CricXAI trains on 1.36 million real deliveries and is validated by match, so no game leaks into its own test.',
     projects: ['cricxai', 'sensei-ai', 'customer-churn-xai', 'ai-business-analytics', 'credit-card-default'],
     skills: ['Gradient boosting: LightGBM, XGBoost, CatBoost', 'SHAP explanations', 'Leakage-safe features, grouped cross-validation, calibration', 'PyTorch sequence models (LSTM, temporal CNN)', 'Reinforcement learning with Stable-Baselines3', 'NLP: FinBERT, TF-IDF, VADER'],
   },
