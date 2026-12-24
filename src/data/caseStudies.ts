@@ -9,11 +9,11 @@ const allCaseStudies: CaseStudy[] = [
     layout: 'production',
     title: 'Movigo: a live marketplace, and the AI layer that runs it',
     lede:
-      'Movigo connects retailers and customers in Indore with drivers on two-, three- and four-wheelers. As its only engineer I built the product from zero, then added the data and AI layer on top: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
+      'Movigo connects retailers and customers in Indore with drivers on two-, three- and four-wheelers. As its founding engineer I built the product from zero, then added the data and AI layer on top: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
     context:
       'Retailers book a delivery, nearby drivers get a ringing offer, one driver wins it, and the booking is tracked live until a PIN confirms delivery. The operations team needs to change prices, zones and commission without waiting for an app release, and drivers work on low-end Android phones that kill background apps.',
     role:
-      'Founding Engineer & Tech Lead since June 2026. I joined in April 2026 as App Developer and was promoted to Lead App Developer in May. I own the backend, the Flutter driver and retailer apps, the admin console, store releases and production support.',
+      'Founding Engineer (AI/ML), April to November 2026. I joined as App Developer, became Lead App Developer in May and Founding Engineer in June. I built the backend, the Flutter driver and retailer apps, the admin console, store releases and production support, and later reviewed the work of two junior engineers.',
     status: 'In production. Driver and retailer apps on Google Play (1K+ installs each in October 2026); retailer app on the App Store. The code is the company’s and private; the AI results here are as reported by Movigo for September and October 2026.',
     map: {
       title: 'System map',
@@ -374,9 +374,9 @@ const allCaseStudies: CaseStudy[] = [
     layout: 'production',
     title: 'FieldOps: attendance and performance for a field team',
     lede: 'A three-part workforce platform for a field team of about twenty: a Flutter app for staff, a Next.js dashboard for managers and a TypeScript API behind both.',
-    context: 'Built for Movigo’s field staff, who onboard drivers and retailers, log calls and collect payments across the city.',
+    context: 'My own project: a platform for field staff who onboard drivers and retailers, log calls and collect payments across the city.',
     role: 'Designed and built alone.',
-    status: 'Pilot build for Movigo’s field team: GPS attendance, background location and onboarding work end to end.',
+    status: 'Pilot build: GPS attendance, background location and onboarding work end to end.',
     map: {
       title: 'Platform map',
       caption: 'Explanatory diagram drawn from the repository.',

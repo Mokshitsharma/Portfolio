@@ -35,7 +35,7 @@ export const aboutRoles: AboutRole[] = [
   },
   {
     id: 'systems', title: 'ML Systems Engineer',
-    body: 'Puts models into production: APIs, scheduled pipelines, evaluation and monitoring, and the backend behind intelligent products, including Movigo’s, built from zero as its only engineer.',
+    body: 'Puts models into production: APIs, scheduled pipelines, evaluation and monitoring, and the backend behind intelligent products, including Movigo’s, built from zero as its founding engineer.',
     projects: ['movigo', 'sensei-ai', 'cricxai', 'refera'], region: { x: 0.5, y: 0.83, r: 0.17 }, tint: '#36495e',
   },
 ];

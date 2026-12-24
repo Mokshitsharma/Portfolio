@@ -28,7 +28,7 @@ const fixed: PageMeta[] = [
   {
     path: '/experience',
     title: `Experience, ${suffix}`,
-    description: `${profile.currentRole} at Movigo Innovations since April 2026, and internships in data science, AI and software development from 2024.`,
+    description: `Founding Engineer (AI/ML) at Movigo Innovations from April to November 2026, and internships in data science, AI and software development from 2024.`,
   },
   {
     path: '/skills',
@@ -93,8 +93,7 @@ export function personJsonLd() {
         '@type': 'Person',
         '@id': `${site.url}/#person`,
         name: profile.name,
-        jobTitle: profile.currentRole,
-        worksFor: { '@type': 'Organization', name: profile.currentOrg },
+        jobTitle: profile.headline,
         address: { '@type': 'PostalAddress', addressLocality: 'Indore', addressCountry: 'IN' },
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'Devi Ahilya Vishwavidyalaya' },
         url: site.url,

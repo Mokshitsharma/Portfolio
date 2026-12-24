@@ -29,8 +29,8 @@ export const maturityLabel: Record<Maturity, string> = {
 const allProjects: Project[] = [
   // Production
   {
-    id: 'P06', slug: 'movigo', name: 'Movigo logistics platform', category: 'systems', also: ['ml', 'llm', 'voice'], maturity: 'production', period: 'Apr 2026 - present',
-    summary: 'A live delivery marketplace in Indore, built end to end as its only engineer, with a data and AI layer on top: demand forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
+    id: 'P06', slug: 'movigo', name: 'Movigo logistics platform', category: 'systems', also: ['ml', 'llm', 'voice'], maturity: 'production', period: 'Apr - Nov 2026',
+    summary: 'A live delivery marketplace in Indore, built end to end as its founding engineer, with a data and AI layer on top: demand forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
     stack: ['Node.js', 'Express', 'MongoDB', 'Flutter', 'Pusher', 'Razorpay', 'Firebase Cloud Messaging', 'OSRM'],
     links: [
       { label: 'Movigo Driver on Google Play', href: 'https://play.google.com/store/apps/details?id=com.app.movigodriver', kind: 'store' },
@@ -45,7 +45,7 @@ const allProjects: Project[] = [
     id: 'P07', slug: 'fieldops-ai', name: 'FieldOps', category: 'systems', maturity: 'prototype', period: 'May 2026',
     summary: 'Workforce platform for a field team of about 20: GPS attendance from an Android foreground service, driver and retailer onboarding, call logs, HR records and a points engine whose weights live in the database.',
     stack: ['TypeScript', 'Express', 'Sequelize', 'MariaDB', 'Socket.io', 'Next.js', 'Flutter'],
-    links: [gh('FieldOps-AI')], linkNote: 'Built for Movigo; company code.', caseStudy: true,
+    links: [gh('FieldOps-AI')], caseStudy: true,
   },
   {
     id: 'P08', slug: 'whatsapp-bulk-sender', name: 'WhatsApp Bulk Sender', category: 'systems', maturity: 'working', period: 'Sep 2026',

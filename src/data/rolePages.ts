@@ -119,7 +119,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'full-stack-developer',
     title: 'Full-Stack Developer',
-    fit: 'I build complete products: the backend, the apps and the console that runs them. At Movigo I am the only engineer behind a live marketplace whose driver and retailer apps are on Google Play and the App Store.',
+    fit: 'I build complete products: the backend, the apps and the console that runs them. At Movigo I was the founding engineer behind a live marketplace whose driver and retailer apps are on Google Play and the App Store.',
     resume: resume('FullStack_Developer', 'Full-Stack Developer résumé'),
     projects: [{ slug: 'movigo' }, { slug: 'refera' }, { slug: 'hyperlocal-marketplace' }, { slug: 'dairy-collection-manager' }, { slug: 'settleai' }],
     experience: ['E09'],

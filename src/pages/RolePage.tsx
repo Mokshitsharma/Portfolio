@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowUpRight, Download } from 'lucide-react';
 import { rolePageBySlug, type RoleProject } from '../data/rolePages';
 import { cardFor } from '../data/cards';
-import { currentRole, formatRange, roles } from '../data/experience';
+import { formatRange, mainRole, roles } from '../data/experience';
 import { maturityLabel, projectBySlug } from '../data/projects';
 import { profile } from '../data/profile';
 import { lineHex } from '../data/visuals';
@@ -71,10 +71,10 @@ export default function RolePage() {
             <h2 id="exp" className="headline text-[clamp(2rem,4vw,3rem)]">Experience</h2>
             <ul className="mt-8 divide-y divide-seam border-y border-seam">
               <li className="py-5">
-                <p className="fine text-brass">{formatRange(currentRole.start, currentRole.end)}</p>
-                <h3 className="headline mt-1 text-[1.5rem]">{currentRole.title}</h3>
-                <p className="ui font-semibold">{currentRole.org}</p>
-                <p className="ui mt-2 max-w-xl text-slate">{currentRole.summary}</p>
+                <p className="fine text-brass">{formatRange(mainRole.start, mainRole.end)}</p>
+                <h3 className="headline mt-1 text-[1.5rem]">{mainRole.title}</h3>
+                <p className="ui font-semibold">{mainRole.org}</p>
+                <p className="ui mt-2 max-w-xl text-slate">{mainRole.summary}</p>
               </li>
               {experience.map((x) => (
                 <li key={x.id} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[1fr_auto]">

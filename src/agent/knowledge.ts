@@ -30,7 +30,7 @@ export function buildKnowledge(): { docs: Doc[]; index: string; diagrams: string
     title: `${profile.name}: profile`,
     url: '/about',
     text: lines(
-      `${profile.name}. ${profile.currentRole} at ${profile.currentOrg} (${profile.location}).`,
+      `${profile.name}. ${profile.headline} (${profile.location}).`,
       profile.intro,
       `Education: ${education.degree}, ${education.school}, ${education.years}, ${education.current}, ${education.grade}.`,
       `Availability: ${profile.availability}.`,
