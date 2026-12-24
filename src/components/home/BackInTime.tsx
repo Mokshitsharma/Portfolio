@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formatRange, internships, mainRole } from '../../data/experience';
+import { currentRole, formatRange, internships, mainRole } from '../../data/experience';
 import { education } from '../../data/profile';
 
 // "Let's go back in time": the job, the internships and the degree, newest first. A large year on the left counts
@@ -9,6 +9,10 @@ import { education } from '../../data/profile';
 interface Stop { key: string; year: string; when: string; title: string; org: string; points: string[]; href?: string }
 
 const stops: Stop[] = [
+  {
+    key: currentRole.id, year: currentRole.start.slice(0, 4), when: formatRange(currentRole.start, currentRole.end),
+    title: currentRole.title, org: `${currentRole.org}, ${currentRole.place}`, points: currentRole.work ?? [],
+  },
   {
     key: mainRole.id, year: mainRole.start.slice(0, 4), when: formatRange(mainRole.start, mainRole.end),
     title: mainRole.title, org: `${mainRole.org}, ${mainRole.place}`, points: mainRole.work ?? [], href: '/projects/movigo',

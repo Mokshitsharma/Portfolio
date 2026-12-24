@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { projects } from '../../data/projects';
 import { caseStudies } from '../../data/caseStudies';
 import { credentials, education, inProgress } from '../../data/profile';
-import { internships, mainRole } from '../../data/experience';
+import { currentRole, internships, mainRole } from '../../data/experience';
 import { skillColumns } from '../../data/home';
 import { useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
 
@@ -23,7 +23,7 @@ const ROOMS: Room[] = [
   { id: 'projects', name: 'Projects', to: '/projects', paint: '#2f4f86',
     inside: [`${projects.length} projects in six areas`, `${caseStudies.length} case studies with their architecture`, 'An interactive map from area to project', 'Architecture you can play, step by step'] },
   { id: 'experience', name: 'Experience', to: '/experience', paint: '#5d5582',
-    inside: [`${mainRole.title}, ${mainRole.org.replace(' Pvt. Ltd.', '')}, ${mainRole.start.slice(0, 4)}`, `${internships.length} internships`, 'The work by area: ML, voice and RAG, platform'] },
+    inside: [`${currentRole.title}, ${currentRole.org}, ${currentRole.start.slice(0, 4)}`, `${mainRole.title}, ${mainRole.org.replace(' Pvt. Ltd.', '')}, ${mainRole.start.slice(0, 4)}`, `${internships.length} internships`, 'The work by area: ML, voice and RAG, platform'] },
   { id: 'education', name: 'Education', to: '/about', paint: '#7a9a83',
     inside: [education.degree, education.school.replace(', Indore', ''), `${education.years}, ${education.grade}`] },
   { id: 'skills', name: 'Skills', to: '/skills', paint: '#b4562f',

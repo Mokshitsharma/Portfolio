@@ -11,6 +11,21 @@ const drive = (id: string, label = 'Internship document'): { label: string; href
 
 export const roles: Role[] = [
   {
+    id: 'E18',
+    org: 'Astrapse Labs LLP',
+    place: 'Remote Internship',
+    title: 'AI/ML Engineer',
+    start: '2026-12',
+    end: 'present',
+    type: 'Internship',
+    work: [
+      'Rebuilt a hotel procurement platform from a basic prototype. Its ML pipeline turns a 50-page brochure into structured requirements in about 1 second.',
+      'Built an LLM assistant that reads the brochure, flags quantity gaps (18 items listed for 20 rooms), asks why and corrects the order.',
+      'Built a price engine that combines past prices with live market prices.',
+      'Built a multi-agent system that finds potential clients across several platforms.',
+    ],
+  },
+  {
     id: 'E01',
     org: 'Movigo Innovations Pvt. Ltd.',
     place: 'Indore',
@@ -113,7 +128,7 @@ export const roles: Role[] = [
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function formatMonth(ym: string) {
-  if (ym === 'present') return 'present';
+  if (ym === 'present') return 'Present';
   const [y, m] = ym.split('-');
   return `${months[Number(m) - 1]} ${y}`;
 }
@@ -126,5 +141,6 @@ export function formatRange(start: string, end: string) {
   return `${formatMonth(start)} - ${formatMonth(end)}`;
 }
 
+export const currentRole = roles.find((r) => r.id === 'E18')!;
 export const mainRole = roles.find((r) => r.id === 'E01')!; // Movigo, the main engineering job
-export const internships = roles.filter((r) => r.type !== 'Employment');
+export const internships = roles.filter((r) => r.type !== 'Employment' && r !== currentRole); // earlier internships

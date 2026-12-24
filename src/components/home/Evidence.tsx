@@ -163,7 +163,7 @@ export function Timeline({ roles, now = '2026-12' }: { roles: Role[]; now?: stri
           })}
         </ol>
       </div>
-      <figcaption className="fine mt-4 text-slate">Each bar runs from the start to the end month on the offer letter or certificate.</figcaption>
+      <figcaption className="fine mt-4 text-slate">Each bar runs from the start to the end month on the offer letter or certificate; the current role runs to today.</figcaption>
     </figure>
   );
 }

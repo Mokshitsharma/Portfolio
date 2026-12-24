@@ -28,7 +28,7 @@ const fixed: PageMeta[] = [
   {
     path: '/experience',
     title: `Experience, ${suffix}`,
-    description: `Founding Engineer (AI/ML) at Movigo Innovations from April to November 2026, and internships in data science, AI and software development from 2024.`,
+    description: `AI/ML Engineer at Astrapse Labs since December 2026, Founding Engineer (AI/ML) at Movigo Innovations from April to November 2026, and internships in data science, AI and software development from 2024.`,
   },
   {
     path: '/skills',

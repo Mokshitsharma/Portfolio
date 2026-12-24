@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { formatMonth, formatRange, internships, mainRole, roles } from '../data/experience';
+import { currentRole, formatMonth, formatRange, internships, mainRole, roles } from '../data/experience';
 import { projectBySlug } from '../data/projects';
 import type { Role } from '../data/types';
 import { Links, PageHeader } from '../components/ui';
@@ -51,9 +51,25 @@ export default function Experience() {
     <>
       <PageHeader title="Experience" sign="The study" line="route">
         <p>
-          Eight months as Founding Engineer at Movigo, after two years of internships in data science, analytics, AI and software development. Dates follow each offer letter or certificate.
+          AI/ML Engineer at Astrapse Labs since December 2026. Before that, eight months as Founding Engineer at Movigo, after two years of internships in data science, analytics, AI and software development. Dates for earlier roles follow each offer letter or certificate.
         </p>
       </PageHeader>
+
+      <section aria-labelledby="current-role" className="plate border-b border-seam">
+        <div className="shell grid gap-14 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div>
+            <p className="label text-brass">{formatRange(currentRole.start, currentRole.end)}</p>
+            <h2 id="current-role" className="display mt-4 text-[clamp(2.75rem,6vw,5rem)]">{currentRole.title}</h2>
+            <p className="headline mt-3 text-2xl text-slate">{currentRole.org}, {currentRole.place}</p>
+          </div>
+          <div>
+            <h3 className="label text-slate">What I built</h3>
+            <ul className="mt-4 divide-y divide-seam border-y border-seam">
+              {currentRole.work!.map((w) => <li key={w} className="ui py-3 text-[1.0625rem] text-charcoal">{w}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <section aria-labelledby="main-role" className="plate">
         <div className="shell grid gap-14 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
