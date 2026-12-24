@@ -127,7 +127,7 @@ const monthIndex = (ym: string) => {
 };
 
 /** Every documented role on one time axis, oldest at the bottom like the engine's layers. */
-export function Timeline({ roles, now = '2026-10' }: { roles: Role[]; now?: string }) {
+export function Timeline({ roles, now = '2026-12' }: { roles: Role[]; now?: string }) {
   const start = monthIndex('2024-06');
   const end = monthIndex(now) + 1;
   const span = end - start;

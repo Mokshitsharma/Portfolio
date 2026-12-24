@@ -27,7 +27,7 @@ the site's own records.
 - Live at [mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app/)
 
 <!-- body -->
-Personal site of Mokshit Sharma, Founding Engineer & Tech Lead at Movigo, working across applied AI, machine
+Personal site of Mokshit Sharma, AI/ML engineer and former Founding Engineer (AI/ML) at Movigo, working across applied AI, machine
 learning and full-stack software. Live at **[mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app)**.
 
 The home page is a dark, cinematic tour: a hero with flip-card roles and an annotated portrait, seven painted

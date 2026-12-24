@@ -76,7 +76,7 @@ function suggestions(slug: string | undefined, node: string | undefined): string
     ];
   }
   if (p) return [`Explain ${p.name} briefly`, `What decisions shaped ${p.name}?`, 'Which related projects should I look at?'];
-  return ['Which projects show agentic AI?', 'What does Mokshit do at Movigo?', 'Show me how Naman processes a request', 'Which projects use Docker or cloud deployment?'];
+  return ['Which projects show agentic AI?', 'What did Mokshit build at Movigo?', 'Show me how Naman processes a request', 'Which projects use Docker or cloud deployment?'];
 }
 
 export default function Assistant({ initial, onClose }: { initial: string; onClose: () => void }) {

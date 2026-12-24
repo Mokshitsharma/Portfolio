@@ -14,66 +14,82 @@ export const roles: Role[] = [
     id: 'E01',
     org: 'Movigo Innovations Pvt. Ltd.',
     place: 'Indore',
-    title: 'Founding Engineer & Tech Lead',
+    title: 'Founding Engineer (AI/ML)',
     titles: [
       { title: 'App Developer (part-time)', from: '2026-04' },
-      { title: 'Lead App Developer', from: '2026-05' },
-      { title: 'Founding Engineer & Tech Lead', from: '2026-06' },
+      { title: 'Lead App Developer (full-time)', from: '2026-05' },
+      { title: 'Founding Engineer (AI/ML)', from: '2026-06' },
     ],
     start: '2026-04',
-    end: 'present',
+    end: '2026-11',
     type: 'Employment',
     summary:
-      'The company’s only engineer. I built the product from zero and launched it, then added the data and AI layer that runs it: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
+      'I built the product from zero and launched it, then added the data and AI layer that ran it: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification. Later I also reviewed the work of two junior engineers.',
     work: [
-      'Applied ML in production: demand forecasting, cancellation-risk scoring, smart dispatch ranking, supply-aware surge pricing, fraud and churn detection and ETA correction, tracked with MLflow and drift monitoring (reported).',
+      'Applied ML, live in production when I left: demand forecasting, cancellation-risk scoring, smart dispatch ranking, supply-aware surge pricing, fraud and churn detection and ETA correction, tracked with MLflow and drift monitoring (reported).',
       'Cancellations fell from 40% to 12% while daily bookings grew from about 140 to about 400 in September and October 2026 (reported by Movigo).',
-      'A voice calling agent that has handled 1,200+ calls and resolves 81% without a person, and a RAG support copilot for driver and retailer policy questions, both with human escalation (reported).',
+      'A voice calling agent that handled 1,200+ calls and resolved 81% without a person, and a RAG support copilot for driver and retailer policy questions, both with human escalation (reported).',
       'OCR document verification with checksum validation, face match and a human-review queue, keeping identity data masked (reported).',
       'The platform underneath: a Node.js and MongoDB backend with real-time dispatch, race-safe booking acceptance and signature-verified Razorpay payments; Flutter driver and retailer apps on Google Play and the App Store.',
       'Server-driven pricing, zones and dispatch radius that operations change without an app release; releases on Codemagic; a move from a VPS to AWS (reported).',
     ],
     tech: ['Node.js', 'Express', 'MongoDB', 'Flutter', 'Pusher', 'Razorpay', 'Firebase Cloud Messaging', 'OSRM', 'Codemagic'],
     workAreas: ['Applied ML', 'Results', 'Voice AI and RAG', 'Document verification', 'Platform', 'Operations and cloud'],
-    projects: ['movigo', 'fieldops-ai'],
+    projects: ['movigo'],
   },
   {
     id: 'E03', org: 'Kangaroo Software Pvt. Ltd.', place: 'Indore', title: 'Data Science Intern',
     start: '2025-10', end: '2026-01', type: 'Internship',
-    summary: 'Machine-learning models and chatbots for 12+ clients of a company that builds software for other businesses, from data preparation to delivery. Each client project lifted sales by more than 30%; on average profit rose 15% and expenses fell 10% (as reported).',
+    summary: 'Machine-learning models and chatbots for 12+ clients of a company that builds software for other businesses, from data preparation to delivery. On average client sales rose 18%, profit rose 15% and expenses fell 10% (as reported). Also a sales forecasting model with 79% accuracy, a chatbot designed around ethical AI and a speech-to-text solution.',
     proof: [drive('1ZPBgGkkDBb1CWGArpvjBl-zUiDwCzPo1')],
   },
   {
+    id: 'E16', org: 'SaiKet Systems', title: 'Data Science Intern', start: '2025-11', end: '2025-12', type: 'Internship',
+    terms: 'Remote, one month',
+    summary: 'All six stages of a telecom churn project: data preparation, exploratory analysis, segmentation, churn models, evaluation with ROC-AUC and retention recommendations.',
+  },
+  {
+    id: 'E17', org: 'Code Alpha', title: 'Data Science Intern', start: '2025-11', end: '2025-12', type: 'Virtual internship',
+    terms: 'One month',
+    summary: 'A Random Forest model for car prices, a linear regression that predicts sales from ad spend, and an analysis of Indian unemployment by region and month.',
+  },
+  {
     id: 'E06', org: 'SaiKet Systems', title: 'Power BI Intern', start: '2025-09', end: '2025-10', type: 'Virtual internship',
-    summary: 'Data analysis and visualisation in Power BI.',
+    summary: 'A customer churn dashboard in Power BI, by demographics, tenure, contract type, payment method and internet service.',
     proof: [drive('1L1smoZpG5rqaDuqyiiRZ7F5xrCGrUrFU')],
   },
   {
     id: 'E07', org: 'CODEXINTERN', title: 'AI/ML Intern', start: '2025-08', end: '2025-08', type: 'Virtual internship',
     terms: 'One month',
+    summary: 'A spam detector, a Flask sentiment app, a voice assistant, a Gemini chatbot and a speech-to-image generator.',
     proof: [drive('13TDYLf6l5M-fISFdyKeCpK9THZ8sjfgl', 'Completion certificate')],
   },
   {
     id: 'E08', org: 'CODEXINTERN', title: 'Python Development Intern', start: '2025-08', end: '2025-08', type: 'Virtual internship',
-    terms: 'One month, unpaid',
+    terms: 'One month',
+    summary: 'A CSV analysis tool, a house price model and a NumPy matrix calculator.',
   },
   {
     id: 'E09', org: 'Bluestock Fintech', title: 'Software Developer Intern', start: '2025-04', end: '2025-05', type: 'Internship',
-    terms: 'Part-time, remote, unpaid',
+    terms: 'Part-time, remote',
+    summary: 'Full-stack applications, with AI chatbots added through APIs.',
     proof: [drive('1fRrLmzs8o4JA1FHBOWhm6W_OEsr9Cp1L')],
   },
   {
     id: 'E10', org: 'Afame Technologies', title: 'Data Analyst Intern', start: '2025-02', end: '2025-03', type: 'Internship',
+    summary: 'Analysis of sales data to support sales decisions.',
     proof: [drive('1S_TLmbYtnc6IfMLME0pW3wFo5Z7WhAJx')],
   },
   {
     id: 'E11', org: 'TechnoHacks Solutions Pvt. Ltd.', title: 'C and C++ Programming Intern', start: '2024-11', end: '2024-12', type: 'Internship',
     terms: 'One month',
+    summary: 'Three programming tasks in C and three in C++.',
     proof: [drive('1rMo4I9OJaZHzQVMW6GyDfd_jXPuqJ3B8')],
   },
   {
     id: 'E04', org: 'CodSoft', title: 'C++ Programming Intern', start: '2024-11', end: '2024-12', type: 'Virtual internship',
     terms: 'Four weeks',
+    summary: 'Five C++ programs, including tic-tac-toe, a to-do list and a student grading system.',
     proof: [drive('17C14sTkWIYQkFV2SpCI5Cz2dcgO5Rs66')],
   },
   {
@@ -110,5 +126,5 @@ export function formatRange(start: string, end: string) {
   return `${formatMonth(start)} - ${formatMonth(end)}`;
 }
 
-export const currentRole = roles[0];
+export const mainRole = roles.find((r) => r.id === 'E01')!; // Movigo, the main engineering job
 export const internships = roles.filter((r) => r.type !== 'Employment');

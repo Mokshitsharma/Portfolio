@@ -17,7 +17,7 @@ export default function SiteFooter() {
             {profile.email}
           </a>
           <p className="ui mt-5 text-slate">
-            {profile.currentRole}, {profile.currentOrgShort}. {profile.location}.
+            {profile.headline}. {profile.location}.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-x-10 gap-y-2 self-end">
