@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { heroPhoto, profile } from '../../data/profile';
+import { heroPhoto } from '../../data/profile';
 import { aboutRoles } from '../../data/home';
 import { mix, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
 import { openAssistant } from '../../agent/bus';
@@ -66,23 +66,22 @@ export default function CinemaStory() {
   const introBlock = (
     <>
       <div className="cine-head">
-        <p className="label text-brass">{profile.location}</p>
         <h1 id="hero-title" className="cine-name">Hi, I’m <span>Mokshit.</span></h1>
-        <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
-        <p className="cine-line">I build AI agents and machine learning systems, and test them on data they have never seen.</p>
         <div className="cine-acts">
-          <a href="#doors" className="pill pill-solid">Explore my work</a>
-          <button type="button" className="pill" onClick={() => openAssistant()}>Ask my AI</button>
+          <button type="button" className="pill pill-solid" onClick={() => openAssistant()}>Ask my AI</button>
         </div>
       </div>
-      <ul className="cine-notes">
-        {NOTES.map((n) => (
-          <li key={n.title}>
-            <span className="block font-sans text-[1rem] font-semibold text-charcoal">{n.title}</span>
-            <span className="mt-1 block font-sans text-[0.875rem] leading-[1.45] text-slate">{n.text}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="cine-right">
+        <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
+        <ul className="cine-notes">
+          {NOTES.map((n) => (
+            <li key={n.title}>
+              <span className="block font-sans text-[1rem] font-semibold text-charcoal">{n.title}</span>
+              <span className="mt-1 block font-sans text-[0.875rem] leading-[1.45] text-slate">{n.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   );
   const photo = <img src={heroPhoto.src} alt={heroPhoto.alt} width={heroPhoto.width} height={heroPhoto.height} fetchPriority="high" />;

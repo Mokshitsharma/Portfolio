@@ -558,11 +558,10 @@
   .cine-intro { position: absolute; inset: 0; z-index: 3; }
   .cine-head { position: absolute; left: var(--gut); top: 4rem; bottom: 0; width: min(27rem, 34vw); display: flex; flex-direction: column; justify-content: center; }
   .cine-name span { display: block; }
-  .cine-line { margin-top: 1.5rem; max-width: 25rem; font-size: 1.125rem; line-height: 1.6; color: color-mix(in srgb, var(--color-charcoal) 82%, transparent); text-wrap: pretty; }
   .cine-acts { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .cine-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; color: var(--color-charcoal); pointer-events: none; }
   .cine-name { margin-top: 0.75rem; font-family: var(--font-sans); font-stretch: 110%; font-weight: 400; letter-spacing: -0.035em; line-height: 0.95; font-size: clamp(2.9rem, min(6.6vw, 13svh), 6.5rem); color: var(--color-charcoal); }
-  .cine-iam { margin-top: 1.25rem; font-family: var(--font-sans); font-stretch: 110%; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(1.2rem, 1.9vw, 1.9rem); color: rgb(237 230 214 / 0.55); display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
+  .cine-iam { margin-top: 1.25rem; font-family: var(--font-sans); font-stretch: 110%; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(1.1rem, 1.75vw, 1.7rem); color: rgb(237 230 214 / 0.55); display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
   .flip { position: relative; display: inline-block; perspective: 600px; }
   .flip-rings { position: absolute; left: 0.6rem; right: 0.6rem; top: -0.45rem; height: 0.9rem; z-index: 2; background: radial-gradient(circle at 50% 50%, transparent 0 2.5px, #b9b3a5 2.6px 3.6px, transparent 3.7px) 0 0 / 1rem 0.9rem repeat-x; }
   .flip-card { display: inline-block; padding: 0.35rem 0.9rem 0.45rem; border-radius: 0.5rem; background: #f3eee2; color: #16201b; font-weight: 600; font-stretch: 100%; letter-spacing: -0.02em; box-shadow: 0 10px 0 -6px #d9d2c2, 0 18px 30px -18px rgb(0 0 0 / 0.8); transform-origin: 50% 0; }
@@ -570,25 +569,28 @@
   .cine-me { position: absolute; inset: auto 0 0; z-index: 2; display: flex; justify-content: center; pointer-events: none; transform-origin: 50% 100%; will-change: transform, opacity; }
   .cine-me img { display: block; height: min(76svh, 40vw); width: auto; max-width: none; }
   .cine-pop { transform-origin: 50% 100%; }
-  .cine-notes { position: absolute; right: var(--gut); bottom: 9svh; width: min(16rem, 21vw); display: grid; gap: 1.5rem; }
+  .cine-right { position: absolute; right: var(--gut); top: 4rem; bottom: 0; width: min(20rem, 23vw); display: flex; flex-direction: column; justify-content: center; gap: 2.25rem; }
+  .cine-right .cine-iam { margin-top: 0; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+  .cine-notes { display: grid; gap: 1.5rem; }
   .cine-cap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; z-index: 3; pointer-events: none; }
   .cine-cap a { pointer-events: auto; }
   .cine-cap-big { max-width: 26rem; font-family: var(--font-sans); font-stretch: 108%; font-weight: 380; letter-spacing: -0.03em; line-height: 1.02; font-size: clamp(2.2rem, 4.6vw, 3.8rem); color: var(--color-charcoal); }
   @media (max-width: 899px) {
     /* Phones: one column, the photo below the buttons. On short screens it is cropped at the bottom, never squeezed. */
     .cine-stage { display: flex; flex-direction: column; }
-    .cine-intro { position: relative; inset: auto; }
-    .cine-head { position: static; width: auto; padding-top: 5.5rem; }
+    .cine-intro { position: relative; inset: auto; display: flex; flex-direction: column; align-items: flex-start; padding-top: 5.5rem; }
+    .cine-head { display: contents; }
+    .cine-right { position: static; width: auto; margin-top: 1rem; }
+    .cine-right .cine-iam { flex-direction: row; align-items: center; gap: 0.6rem; }
+    .cine-acts { order: 1; }
     .cine-name span { display: inline; }
     .cine-iam { font-size: clamp(1.25rem, 5.6vw, 1.75rem); }
-    .cine-line { margin-top: 1.25rem; }
     .cine-acts { margin-top: 1.5rem; }
     .cine-notes { display: none; }
     .cine-me { position: relative; inset: auto; margin-top: auto; padding-top: 1rem; }
     .cine-me img { height: auto; width: min(84vw, 24rem); }
     @media (max-height: 760px) {
-      .cine-head { padding-top: 4.75rem; }
-      .cine-line { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.5; }
+      .cine-intro { padding-top: 4.75rem; }
       .cine-acts { margin-top: 1rem; }
     }
       .cine-cap { justify-content: flex-start; padding-top: 6.5rem; }
