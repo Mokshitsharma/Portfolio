@@ -113,7 +113,7 @@ export const knowledge = {
    "id": "customer-churn-eda",
    "title": "Customer churn analysis",
    "url": "/projects?q=Customer%20churn%20analysis",
-   "text": "Customer churn analysis (Applied machine learning; Notebook or script; Oct 2025). Exploratory analysis of the Telco customer churn dataset.\nStack: Python, pandas, Jupyter.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Customer-Churn-Prediction.\nFirst version of the churn project."
+   "text": "Customer churn analysis (Applied machine learning; Notebook or script; Oct 2025). Exploratory analysis of the Telco customer churn dataset.\nStack: Python, pandas, Jupyter.\nFirst version of the churn project."
   },
   {
    "id": "finsight",
@@ -125,13 +125,13 @@ export const knowledge = {
    "id": "credit-card-default",
    "title": "Credit card default",
    "url": "/projects?q=Credit%20card%20default",
-   "text": "Credit card default (Applied machine learning; Notebook or script; Oct 2025). Default prediction on 30,000 UCI credit-card clients, comparing logistic regression, random forest and XGBoost.\nStack: Python, scikit-learn, XGBoost.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Credit-Card-Default."
+   "text": "Credit card default (Applied machine learning; Notebook or script; Oct 2025). Default prediction on 30,000 UCI credit-card clients, comparing logistic regression, random forest and XGBoost.\nStack: Python, scikit-learn, XGBoost."
   },
   {
    "id": "credit-card-fraud",
    "title": "Credit card fraud detection",
    "url": "/projects?q=Credit%20card%20fraud%20detection",
-   "text": "Credit card fraud detection (Applied machine learning; Notebook or script; Oct 2025). Fraud detection on a heavily imbalanced dataset with SMOTE and a random forest, judged on precision-recall rather than accuracy.\nStack: Python, scikit-learn, imbalanced-learn.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Credit-Card-Fraud-Detection."
+   "text": "Credit card fraud detection (Applied machine learning; Notebook or script; Oct 2025). Fraud detection on a heavily imbalanced dataset with SMOTE and a random forest, judged on precision-recall rather than accuracy.\nStack: Python, scikit-learn, imbalanced-learn."
   },
   {
    "id": "kaggle-student-scores",
@@ -149,37 +149,37 @@ export const knowledge = {
    "id": "product-recommender",
    "title": "Product recommender",
    "url": "/projects?q=Product%20recommender",
-   "text": "Product recommender (Applied machine learning; Notebook or script; Oct 2025). Content-based recommendations for Amazon India products using TF-IDF and cosine similarity.\nStack: Python, scikit-learn.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Product-Recommendation-System."
+   "text": "Product recommender (Applied machine learning; Notebook or script; Oct 2025). Content-based recommendations for Amazon India products using TF-IDF and cosine similarity.\nStack: Python, scikit-learn."
   },
   {
    "id": "house-price-regressor",
    "title": "Tabular regressor",
    "url": "/projects?q=Tabular%20regressor",
-   "text": "Tabular regressor (Applied machine learning; Notebook or script; Aug 2025). A reusable scikit-learn pipeline that compares linear regression with a random forest, keeps the lower-RMSE model and saves it.\nStack: Python, scikit-learn.\nLinks: Source on GitHub https://github.com/Mokshitsharma/House-Price-Regression."
+   "text": "Tabular regressor (Applied machine learning; Notebook or script; Aug 2025). A reusable scikit-learn pipeline that compares linear regression with a random forest, keeps the lower-RMSE model and saves it.\nStack: Python, scikit-learn."
   },
   {
    "id": "spam-detector",
    "title": "Spam mail detector",
    "url": "/projects?q=Spam%20mail%20detector",
-   "text": "Spam mail detector (Applied machine learning; Notebook or script; Aug 2025). TF-IDF text classifier comparing multinomial naive Bayes with a linear SVM, with column auto-detection and demo data.\nStack: Python, scikit-learn.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Spam-Mail-Detector."
+   "text": "Spam mail detector (Applied machine learning; Notebook or script; Aug 2025). TF-IDF text classifier comparing multinomial naive Bayes with a linear SVM, with column auto-detection and demo data.\nStack: Python, scikit-learn."
   },
   {
    "id": "sentiment-web-app",
    "title": "Sentiment web app",
    "url": "/projects?q=Sentiment%20web%20app",
-   "text": "Sentiment web app (Applied machine learning; Notebook or script; Oct 2025). Paste any text and get its polarity, subjectivity and a label. A single-file Flask app on TextBlob.\nStack: Python, Flask, TextBlob.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Reddit-Sentiment-Analysis."
+   "text": "Sentiment web app (Applied machine learning; Notebook or script; Oct 2025). Paste any text and get its polarity, subjectivity and a label. A single-file Flask app on TextBlob.\nStack: Python, Flask, TextBlob."
   },
   {
    "id": "moodmate",
    "title": "MoodMate",
    "url": "/projects?q=MoodMate",
-   "text": "MoodMate (Applied machine learning; Prototype; Jul 2025). Facial emotion detection from a webcam or an uploaded image in a Streamlit app.\nStack: Python, OpenCV, cvlib, Streamlit.\nLinks: Source on GitHub https://github.com/Mokshitsharma/MoodMate."
+   "text": "MoodMate (Applied machine learning; Prototype; Jul 2025). Facial emotion detection from a webcam or an uploaded image in a Streamlit app.\nStack: Python, OpenCV, cvlib, Streamlit."
   },
   {
    "id": "face-attendance",
    "title": "Face attendance",
    "url": "/projects?q=Face%20attendance",
-   "text": "Face attendance (Applied machine learning; Working; Aug 2025). Register faces from a webcam, recognise them live, log attendance to SQLite and export reports by date range.\nStack: Python, face_recognition, OpenCV, SQLite.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Face-Attendance."
+   "text": "Face attendance (Applied machine learning; Working; Aug 2025). Register faces from a webcam, recognise them live, log attendance to SQLite and export reports by date range.\nStack: Python, face_recognition, OpenCV, SQLite."
   },
   {
    "id": "disaster-response-agent",
@@ -221,19 +221,19 @@ export const knowledge = {
    "id": "paytm-dashboard",
    "title": "Paytm stock dashboard",
    "url": "/projects?q=Paytm%20stock%20dashboard",
-   "text": "Paytm stock dashboard (Data science and engineering; Notebook or script; Sep 2025). Four-stage ETL lining up Paytm’s share price with competitors and market events, feeding two Power BI dashboards.\nStack: Python, yfinance, Power BI.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Paytm-stock-dashboard."
+   "text": "Paytm stock dashboard (Data science and engineering; Notebook or script; Sep 2025). Four-stage ETL lining up Paytm’s share price with competitors and market events, feeding two Power BI dashboards.\nStack: Python, yfinance, Power BI."
   },
   {
    "id": "nifty50-dashboard",
    "title": "NIFTY 50 dashboard",
    "url": "/projects?q=NIFTY%2050%20dashboard",
-   "text": "NIFTY 50 dashboard (Data science and engineering; Notebook or script; Sep 2025). Fundamentals and price history for all 50 constituents, modelled in Power BI.\nStack: Python, pandas, yfinance, Power BI.\nLinks: Source on GitHub https://github.com/Mokshitsharma/NIFTY50-Dashboard."
+   "text": "NIFTY 50 dashboard (Data science and engineering; Notebook or script; Sep 2025). Fundamentals and price history for all 50 constituents, modelled in Power BI.\nStack: Python, pandas, yfinance, Power BI."
   },
   {
    "id": "nifty50-live",
    "title": "NIFTY 50 live feed",
    "url": "/projects?q=NIFTY%2050%20live%20feed",
-   "text": "NIFTY 50 live feed (Data science and engineering; Notebook or script; Oct 2025). Polls prices and fundamentals for all 50 stocks every minute into sheets a dashboard can read.\nStack: Python, yfinance.\nLinks: Source on GitHub https://github.com/Mokshitsharma/NIFTY50-Live."
+   "text": "NIFTY 50 live feed (Data science and engineering; Notebook or script; Oct 2025). Polls prices and fundamentals for all 50 stocks every minute into sheets a dashboard can read.\nStack: Python, yfinance."
   },
   {
    "id": "zomato-sql",
@@ -245,19 +245,19 @@ export const knowledge = {
    "id": "bmw-sales",
    "title": "BMW sales analysis",
    "url": "/projects?q=BMW%20sales%20analysis",
-   "text": "BMW sales analysis (Data science and engineering; Notebook or script; Oct 2025). Exploratory analysis of worldwide BMW sales from 2010 to 2024 with a Power BI dashboard.\nStack: pandas, Power BI.\nLinks: Source on GitHub https://github.com/Mokshitsharma/BMW-sales-analysis."
+   "text": "BMW sales analysis (Data science and engineering; Notebook or script; Oct 2025). Exploratory analysis of worldwide BMW sales from 2010 to 2024 with a Power BI dashboard.\nStack: pandas, Power BI."
   },
   {
    "id": "lamborghini-sales",
    "title": "Lamborghini sales BI",
    "url": "/projects?q=Lamborghini%20sales%20BI",
-   "text": "Lamborghini sales BI (Data science and engineering; Notebook or script; Nov 2025). BI on simulated dealership data: customers, vehicles, dealers and marketing campaigns.\nStack: pandas, SQLite, Power BI.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Lamborghini-sales-analysis."
+   "text": "Lamborghini sales BI (Data science and engineering; Notebook or script; Nov 2025). BI on simulated dealership data: customers, vehicles, dealers and marketing campaigns.\nStack: pandas, SQLite, Power BI."
   },
   {
    "id": "zudio-eda",
    "title": "Zudio retail analysis",
    "url": "/projects?q=Zudio%20retail%20analysis",
-   "text": "Zudio retail analysis (Data science and engineering; Notebook or script; Feb 2026). Exploratory analysis of Zudio sales data.\nStack: pandas, Jupyter.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Zudio-Data-Analysis-EDA.\nAn R version also exists."
+   "text": "Zudio retail analysis (Data science and engineering; Notebook or script; Feb 2026). Exploratory analysis of Zudio sales data.\nStack: pandas, Jupyter.\nAn R version also exists."
   },
   {
    "id": "zudio-r",
@@ -269,31 +269,31 @@ export const knowledge = {
    "id": "quick-commerce-inventory",
    "title": "Quick-commerce inventory",
    "url": "/projects?q=Quick-commerce%20inventory",
-   "text": "Quick-commerce inventory (Data science and engineering; Notebook or script; Jan 2026). Cleans Zepto inventory data and reports items running low.\nStack: pandas.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Quick-Commerce-Inventory."
+   "text": "Quick-commerce inventory (Data science and engineering; Notebook or script; Jan 2026). Cleans Zepto inventory data and reports items running low.\nStack: pandas."
   },
   {
    "id": "eda-toolkit",
    "title": "EDA script",
    "url": "/projects?q=EDA%20script",
-   "text": "EDA script (Data science and engineering; Notebook or script; Oct 2025). Exploratory analysis for any CSV: summary statistics, bar and scatter charts and a correlation heatmap.\nStack: pandas, matplotlib.\nLinks: Source on GitHub https://github.com/Mokshitsharma/EDA-with-pandas."
+   "text": "EDA script (Data science and engineering; Notebook or script; Oct 2025). Exploratory analysis for any CSV: summary statistics, bar and scatter charts and a correlation heatmap.\nStack: pandas, matplotlib."
   },
   {
    "id": "face-detection",
    "title": "Face detection",
    "url": "/projects?q=Face%20detection",
-   "text": "Face detection (Learning and early projects; Notebook or script; Feb 2025). Real-time webcam face detection with Haar cascades.\nStack: Python, OpenCV.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Face-Detection."
+   "text": "Face detection (Learning and early projects; Notebook or script; Feb 2025). Real-time webcam face detection with Haar cascades.\nStack: Python, OpenCV."
   },
   {
    "id": "motion-detection",
    "title": "Motion detection",
    "url": "/projects?q=Motion%20detection",
-   "text": "Motion detection (Learning and early projects; Notebook or script; May 2025). Highlights moving objects with MOG2 background subtraction and contours.\nStack: Python, OpenCV.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Motion-Detection."
+   "text": "Motion detection (Learning and early projects; Notebook or script; May 2025). Highlights moving objects with MOG2 background subtraction and contours.\nStack: Python, OpenCV."
   },
   {
    "id": "digit-classifier",
    "title": "Handwritten digit classifier",
    "url": "/projects?q=Handwritten%20digit%20classifier",
-   "text": "Handwritten digit classifier (Learning and early projects; Notebook or script; Feb 2025). An SVM on scikit-learn’s digits dataset with visualised predictions.\nStack: Python, scikit-learn.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Handwritten-Digit-Classifier."
+   "text": "Handwritten digit classifier (Learning and early projects; Notebook or script; Feb 2025). An SVM on scikit-learn’s digits dataset with visualised predictions.\nStack: Python, scikit-learn."
   },
   {
    "id": "movigo",
@@ -371,25 +371,25 @@ export const knowledge = {
    "id": "stock-cli",
    "title": "Indian stock lookup (terminal)",
    "url": "/projects?q=Indian%20stock%20lookup%20(terminal)",
-   "text": "Indian stock lookup (terminal) (Systems and backend engineering; Notebook or script; Jan 2026). Look up any NSE stock with ticker autocomplete: live price, fundamentals and shareholding.\nStack: Python, yfinance, prompt_toolkit.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Stock-Price-CLI.\nA Flask version also exists."
+   "text": "Indian stock lookup (terminal) (Systems and backend engineering; Notebook or script; Jan 2026). Look up any NSE stock with ticker autocomplete: live price, fundamentals and shareholding.\nStack: Python, yfinance, prompt_toolkit.\nA Flask version also exists."
   },
   {
    "id": "stock-website",
    "title": "Indian stock lookup (web)",
    "url": "/projects?q=Indian%20stock%20lookup%20(web)",
-   "text": "Indian stock lookup (web) (Systems and backend engineering; Prototype; Jan 2025). Flask version of the NSE stock lookup.\nStack: Python, Flask, yfinance.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Indian-Stock-Lookup."
+   "text": "Indian stock lookup (web) (Systems and backend engineering; Prototype; Jan 2025). Flask version of the NSE stock lookup.\nStack: Python, Flask, yfinance."
   },
   {
    "id": "whatsapp-greetings",
    "title": "WhatsApp greetings",
    "url": "/projects?q=WhatsApp%20greetings",
-   "text": "WhatsApp greetings (Systems and backend engineering; Notebook or script; Aug 2025). Reads contacts from Excel and sends personalised messages through WhatsApp Web.\nStack: Python, pandas, pywhatkit.\nLinks: Source on GitHub https://github.com/Mokshitsharma/WhatsApp-Message-Automation."
+   "text": "WhatsApp greetings (Systems and backend engineering; Notebook or script; Aug 2025). Reads contacts from Excel and sends personalised messages through WhatsApp Web.\nStack: Python, pandas, pywhatkit."
   },
   {
    "id": "finance-tracker",
    "title": "Finance tracker",
    "url": "/projects?q=Finance%20tracker",
-   "text": "Finance tracker (Systems and backend engineering; Notebook or script; Mar 2025). Command-line income and expense log with a running summary, using only the standard library.\nStack: Python.\nLinks: Source on GitHub https://github.com/Mokshitsharma/Finance-tracker."
+   "text": "Finance tracker (Systems and backend engineering; Notebook or script; Mar 2025). Command-line income and expense log with a running summary, using only the standard library.\nStack: Python."
   }
  ],
  "index": "Sensei AI | /projects/sensei-ai | Applied machine learning | A calibrated price-target probability and stock-ranking engine for 58 NSE stocks.\nCricXAI | /projects/cricxai | Applied machine learning | Recommends what to bowl next in an ODI, with dismissal probability, likely dismissal type, expected runs and SHAP reasons.\nNaman | /projects/naman | Agentic AI and tool use | A voice agent on my laptop and phone, plus a team of parallel agents that find jobs, score them, apply on 12 job boards and company career pages by itself, send emails and read the replies.\nToolForge | /projects/toolforge | Agentic AI and tool use | Point it at an OpenAPI spec and agents design an MCP server, test it against the live API and audit it for security problems, with a person approving the tool plan.\nSettleAI | /projects/settleai | Agentic AI and tool use | Escrow for work that AI agents hire people to do.\ndocIQ | /projects/dociq | LLM engineering and RAG | Ask questions of contracts and invoices and get answers that cite the passage.\nVoiceDesk | /projects/voicedesk | Voice AI | A voice agent that bargains like a shopkeeper.\nVoiceDesk Bargain (Python prototype) | /projects?q=VoiceDesk%20Bargain%20(Python%20prototype) | Voice AI | The first version of VoiceDesk’s price negotiation, in Python: \"Riya\" sells mobile accessories over a browser call, bargaining in English, Hindi or Hinglish, upselling bulk tiers and remembering returning buyers.\nAI Brand Assistant | /projects?q=AI%20Brand%20Assistant | LLM engineering and RAG | An AI brand strategist with a separate, persistent memory for every brand: it generates and refines a name, tagline and target audience, and a rolling summary keeps each brand’s context small.\nAI Business Analytics | /projects/ai-business-analytics | Applied machine learning | Upload a CSV and get cleaning, exploratory analysis, trained models, SHAP explanations and an LLM-written summary, packaged as an HTML and PDF report.\nCustomer churn with explanations | /projects?q=Customer%20churn%20with%20explanations | Applied machine learning | Predicts which customers will leave and explains each prediction in plain English with a retention suggestion, using XGBoost and SHAP.\nCustomer churn SHAP prototype | /projects?q=Customer%20churn%20SHAP%20prototype | Applied machine learning | An explainer class comparing random forest and gradient boosting with SHAP, with a synthetic-data fallback.\nCustomer churn analysis | /projects?q=Customer%20churn%20analysis | Applied machine learning | Exploratory analysis of the Telco customer churn dataset.\nFinSight | /projects?q=FinSight | Applied machine learning | Measures how market events moved a stock: event-window returns, volatility and news sentiment on a dark Plotly dashboard.\nCredit card default | /projects?q=Credit%20card%20default | Applied machine learning | Default prediction on 30,000 UCI credit-card clients, comparing logistic regression, random forest and XGBoost.\nCredit card fraud detection | /projects?q=Credit%20card%20fraud%20detection | Applied machine learning | Fraud detection on a heavily imbalanced dataset with SMOTE and a random forest, judged on precision-recall rather than accuracy.\nKaggle Playground: student scores | /projects?q=Kaggle%20Playground%3A%20student%20scores | Applied machine learning | Regression with heavy feature engineering, K-fold validation and a stacked ensemble of HistGradientBoosting and XGBoost under a ridge meta-model.\nKaggle Playground: diabetes | /projects?q=Kaggle%20Playground%3A%20diabetes | Applied machine learning | Binary classification over 26 health features with a blended CatBoost and LightGBM model.\nProduct recommender | /projects?q=Product%20recommender | Applied machine learning | Content-based recommendations for Amazon India products using TF-IDF and cosine similarity.\nTabular regressor | /projects?q=Tabular%20regressor | Applied machine learning | A reusable scikit-learn pipeline that compares linear regression with a random forest, keeps the lower-RMSE model and saves it.\nSpam mail detector | /projects?q=Spam%20mail%20detector | Applied machine learning | TF-IDF text classifier comparing multinomial naive Bayes with a linear SVM, with column auto-detection and demo data.\nSentiment web app | /projects?q=Sentiment%20web%20app | Applied machine learning | Paste any text and get its polarity, subjectivity and a label.\nMoodMate | /projects?q=MoodMate | Applied machine learning | Facial emotion detection from a webcam or an uploaded image in a Streamlit app.\nFace attendance | /projects?q=Face%20attendance | Applied machine learning | Register faces from a webcam, recognise them live, log attendance to SQLite and export reports by date range.\nDisaster Response Agent | /projects?q=Disaster%20Response%20Agent | LLM engineering and RAG | A chat assistant for disaster safety that searches the web live through Claude tool use, gives evacuation guidance and keeps conversation memory.\nFounderLens AI | /projects?q=FounderLens%20AI | LLM engineering and RAG | A founder uploads business data and gets trends, anomalies and recommendations back as structured JSON from an LLM.\nLeadScout | /projects?q=LeadScout | LLM engineering and RAG | Finds local businesses from a chat request such as \"find 20 cafes near Vijay Nagar Indore\", scores each lead with its reasons and writes a first pitch.\nGanitGuru Exam | /projects?q=GanitGuru%20Exam | LLM engineering and RAG | An AI maths teacher for CBSE classes 6 to 8.\njob-market-tracker | /projects/job-market-tracker | Data science and engineering | A daily pipeline from the public Greenhouse, Lever and Ashby job APIs into Parquet, DuckDB and dbt, measuring which skills entry-level AI, data science and data engineering postings ask for, with company-cluster bootstrap intervals.\nolist-analytics | /projects?q=olist-analytics | Data science and engineering | An analyst case study on the Olist e-commerce marketplace: a PostgreSQL 16 and dbt star schema with data-quality tests, a KPI tree with cohort retention, delivery-delay models with seller-cluster bootstrap intervals, a seller scorecard and an executive memo.\nPaytm stock dashboard | /projects?q=Paytm%20stock%20dashboard | Data science and engineering | Four-stage ETL lining up Paytm’s share price with competitors and market events, feeding two Power BI dashboards.\nNIFTY 50 dashboard | /projects?q=NIFTY%2050%20dashboard | Data science and engineering | Fundamentals and price history for all 50 constituents, modelled in Power BI.\nNIFTY 50 live feed | /projects?q=NIFTY%2050%20live%20feed | Data science and engineering | Polls prices and fundamentals for all 50 stocks every minute into sheets a dashboard can read.\nZomato SQL analysis | /projects?q=Zomato%20SQL%20analysis | Data science and engineering | Loads 9,551 restaurants from 15 countries into SQLite and answers questions with joins, CTEs and window functions.\nBMW sales analysis | /projects?q=BMW%20sales%20analysis | Data science and engineering | Exploratory analysis of worldwide BMW sales from 2010 to 2024 with a Power BI dashboard.\nLamborghini sales BI | /projects?q=Lamborghini%20sales%20BI | Data science and engineering | BI on simulated dealership data: customers, vehicles, dealers and marketing campaigns.\nZudio retail analysis | /projects?q=Zudio%20retail%20analysis | Data science and engineering | Exploratory analysis of Zudio sales data.\nZudio sales analytics in R | /projects?q=Zudio%20sales%20analytics%20in%20R | Data science and engineering | A numbered R pipeline from loading and cleaning through feature engineering to model training and prediction.\nQuick-commerce inventory | /projects?q=Quick-commerce%20inventory | Data science and engineering | Cleans Zepto inventory data and reports items running low.\nEDA script | /projects?q=EDA%20script | Data science and engineering | Exploratory analysis for any CSV: summary statistics, bar and scatter charts and a correlation heatmap.\nFace detection | /projects?q=Face%20detection | Learning and early projects | Real-time webcam face detection with Haar cascades.\nMotion detection | /projects?q=Motion%20detection | Learning and early projects | Highlights moving objects with MOG2 background subtraction and contours.\nHandwritten digit classifier | /projects?q=Handwritten%20digit%20classifier | Learning and early projects | An SVM on scikit-learn’s digits dataset with visualised predictions.\nMovigo logistics platform | /projects/movigo | Systems and backend engineering | A live delivery marketplace in Indore, built end to end as its founding engineer, with a data and AI layer on top: demand forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.\nFieldOps | /projects/fieldops-ai | Systems and backend engineering | Workforce platform for a field team of about 20: GPS attendance from an Android foreground service, driver and retailer onboarding, call logs, HR records and a points engine whose weights live in the database.\nWhatsApp Bulk Sender | /projects?q=WhatsApp%20Bulk%20Sender | Systems and backend engineering | Campaign tool for sending one message with an image to a contact list: upload CSV or XLSX, map the phone and name columns, send.\nHyperlocal Marketplace | /projects/hyperlocal-marketplace | Systems and backend engineering | Customers order from local Indore shops and riders deliver in about 30 minutes.\nRefera | /projects/refera | Systems and backend engineering | Fintech referral platform: affiliates refer leads for loans and cards, conversions pay multi-level commissions into an append-only ledger, and KYC-verified affiliates withdraw earnings.\nDairy Collection Manager | /projects/dairy-collection-manager | Systems and backend engineering | Daily milk register for a collection centre: fat-based rate charts, supplier ledgers, advances repaid in instalments and one-transaction settlements.\nCommunity platform | /projects?q=Community%20platform | Systems and backend engineering | Member registry, events, matrimonial profiles, donations and an admin approval workflow for a community association.\nRide booking app | /projects?q=Ride%20booking%20app | Systems and backend engineering | Booking flow with a wallet, driver dashboard and admin panel on real-time Firestore listeners and transactions.\nSeedSphere | /projects?q=SeedSphere | Systems and backend engineering | Storefront for agricultural seeds with a catalogue, cart, wishlist and cart recommendations.\nThis website | /projects?q=This%20website | Systems and backend engineering | Prerendered React site with a project archive, case studies and a contact form backed by a serverless function.\nSystem Design Atlas | /projects?q=System%20Design%20Atlas | Systems and backend engineering | Beginner-friendly tutorials on how apps like Uber, Netflix, IRCTC and Rapido could be designed: interactive workflow diagrams, failure views and capacity calculators, with every claim labelled Public, Inferred or Assumption.\nRouteCore | /projects/routecore | Systems and backend engineering | Route-optimisation and fleet-scheduling engine with a hand-built hash map, min-heap and k-d tree, Dijkstra, A* and 2-opt.\nIndian stock lookup (terminal) | /projects?q=Indian%20stock%20lookup%20(terminal) | Systems and backend engineering | Look up any NSE stock with ticker autocomplete: live price, fundamentals and shareholding.\nIndian stock lookup (web) | /projects?q=Indian%20stock%20lookup%20(web) | Systems and backend engineering | Flask version of the NSE stock lookup.\nWhatsApp greetings | /projects?q=WhatsApp%20greetings | Systems and backend engineering | Reads contacts from Excel and sends personalised messages through WhatsApp Web.\nFinance tracker | /projects?q=Finance%20tracker | Systems and backend engineering | Command-line income and expense log with a running summary, using only the standard library.",
