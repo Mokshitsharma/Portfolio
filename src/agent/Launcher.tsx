@@ -44,12 +44,22 @@ function useFirstHint() {
     let seen = false;
     try { seen = sessionStorage.getItem(HINT_KEY) === '1'; } catch { /* storage blocked: show it */ }
     if (seen) return;
-    const show = window.setTimeout(() => {
-      setHint(true);
-      try { sessionStorage.setItem(HINT_KEY, '1'); } catch { /* fine */ }
-    }, 900);
-    const hide = window.setTimeout(() => setHint(false), 16000);
-    return () => { window.clearTimeout(show); window.clearTimeout(hide); };
+    let show = 0;
+    let hide = 0;
+    // On the home page the note waits until the visitor scrolls past the opening screen, so it never covers it.
+    const past = () => !document.getElementById('intro') || window.scrollY > window.innerHeight * 0.9;
+    const start = () => {
+      if (show || !past()) return;
+      window.removeEventListener('scroll', start);
+      show = window.setTimeout(() => {
+        setHint(true);
+        try { sessionStorage.setItem(HINT_KEY, '1'); } catch { /* fine */ }
+      }, 900);
+      hide = window.setTimeout(() => setHint(false), 16000);
+    };
+    window.addEventListener('scroll', start, { passive: true });
+    start();
+    return () => { window.removeEventListener('scroll', start); window.clearTimeout(show); window.clearTimeout(hide); };
   }, []);
   const dismiss = () => {
     setHint(false);

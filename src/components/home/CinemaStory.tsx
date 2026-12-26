@@ -1,23 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { portrait, profile } from '../../data/profile';
+import { heroPhoto, profile } from '../../data/profile';
 import { aboutRoles } from '../../data/home';
 import { mix, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
 import { openAssistant } from '../../agent/bus';
 
 // The opening, in one pinned scene driven by scroll:
-//   0.00-0.18  Name, a card that flips through my four roles, my portrait with three annotations.
-//   0.18-0.50  The name lifts away; the portrait steps back and dims.
+//   0.00-0.18  Name, a card that flips through my four roles, my photo standing at the bottom centre.
+//   0.18-0.50  The name lifts away; the photo steps back and dims.
 //   0.50-1.00  A line points the way to the doors below.
 // Styles are written straight to the elements each frame. With reduced motion the scene is laid out still.
 
 const ROLES = aboutRoles.map((r) => r.title);
 
-// Annotations: where each note sits and the point on the portrait (fractions of the portrait box) it joins.
+// What I work on, set beside the photo on wide screens.
 const NOTES = [
-  { title: 'Agentic AI', text: 'Tools over MCP and LangGraph, a person approving the risky step', at: [0.42, 0.07], side: 'l' as const, y: 0.1 },
-  { title: 'Machine learning', text: 'Evaluated on data the model has not seen', at: [0.25, 0.46], side: 'l' as const, y: 0.44 },
-  { title: 'Systems', text: 'Movigo’s backend, built from zero', at: [0.3, 0.93], side: 'l' as const, y: 0.78 },
+  { title: 'Agentic AI', text: 'Tools over MCP and LangGraph, a person approving the risky step' },
+  { title: 'Machine learning', text: 'Evaluated on data the model has not seen' },
+  { title: 'Systems', text: 'Movigo’s backend, built from zero' },
 ];
 
 function FlipRoles({ still }: { still: boolean }) {
@@ -44,19 +44,17 @@ export default function CinemaStory() {
   const section = useRef<HTMLElement>(null);
   const intro = useRef<HTMLDivElement>(null);
   const me = useRef<HTMLDivElement>(null);
-  const notes = useRef<HTMLDivElement>(null);
   const cap2 = useRef<HTMLDivElement>(null);
 
   useScrollScene(section, (p) => {
-    const wide = innerWidth >= 900;
     const set = (el: HTMLElement | null, css: Partial<CSSStyleDeclaration>) => { if (el) Object.assign(el.style, css); };
     const lift = seg(p, 0.14, 0.32);
     set(intro.current, { opacity: String(1 - lift), transform: `translateY(${-lift * 60}px)` });
-    set(notes.current, { opacity: String(1 - seg(p, 0.1, 0.22)) });
     const move = seg(p, 0.18, 0.48);
+    // Short phones start with the photo partly below the fold; it rises into view as the introduction lifts.
+    const below = me.current ? Math.max(0, me.current.offsetTop + me.current.offsetHeight - innerHeight) : 0;
     set(me.current, {
-      // Phones: the portrait starts low, below the buttons, and rises as the introduction lifts away.
-      transform: wide ? `translateX(${mix(0, 4, move)}vw) scale(${mix(1, 0.9, move)})` : `translateY(${mix(30, -4, seg(p, 0.08, 0.3))}vh) scale(${mix(1, 0.8, move)})`,
+      transform: `translateY(${-below * lift}px) scale(${mix(1, 0.9, move)})`,
       opacity: String(mix(1, 0.3, seg(p, 0.3, 0.55))),
       filter: `grayscale(${seg(p, 0.3, 0.5)})`,
     });
@@ -66,23 +64,37 @@ export default function CinemaStory() {
 
   const introBlock = (
     <>
-      <p className="label text-brass">{profile.location}</p>
-      <h1 id="hero-title" className="cine-name">Hi, I’m Mokshit.</h1>
-      <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
-      <p className="mt-6 max-w-[32rem] text-[1.125rem] leading-[1.6] text-charcoal/80">{profile.intro}</p>
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <a href="#doors" className="pill pill-solid">Explore my work</a>
-        <button type="button" className="pill" onClick={() => openAssistant()}>Ask my AI</button>
+      <div className="cine-head">
+        <p className="label text-brass">{profile.location}</p>
+        <h1 id="hero-title" className="cine-name">Hi, I’m Mokshit.</h1>
+        <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
       </div>
+      <div className="cine-side">
+        <p className="text-[1.125rem] leading-[1.6] text-charcoal/80">{profile.intro}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#doors" className="pill pill-solid">Explore my work</a>
+          <button type="button" className="pill" onClick={() => openAssistant()}>Ask my AI</button>
+        </div>
+      </div>
+      <ul className="cine-notes">
+        {NOTES.map((n) => (
+          <li key={n.title}>
+            <span className="block font-sans text-[1rem] font-semibold text-charcoal">{n.title}</span>
+            <span className="mt-1 block font-sans text-[0.875rem] leading-[1.45] text-slate">{n.text}</span>
+          </li>
+        ))}
+      </ul>
     </>
   );
+  const photo = <img src={heroPhoto.src} alt={heroPhoto.alt} width={heroPhoto.width} height={heroPhoto.height} fetchPriority="high" />;
 
   if (reduced) {
     return (
-      <section id="intro" data-section="about" aria-labelledby="hero-title" className="cine relative pb-20 pt-28">
-        <div className="shell grid gap-10 md:grid-cols-2 md:items-center">
-          <div>{introBlock}</div>
-          <img src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} className="mx-auto h-[28rem] w-auto" />
+      <section id="intro" data-section="about" aria-labelledby="hero-title" className="cine relative pb-20">
+        <div className="cine-stage relative min-h-[100svh] overflow-hidden">
+          <div className="cine-glow" aria-hidden />
+          <div className="cine-intro shell">{introBlock}</div>
+          <div className="cine-me">{photo}</div>
         </div>
         <p className="shell mt-16 text-[1.25rem] text-charcoal">Everything I have built is behind the doors below.</p>
       </section>
@@ -95,28 +107,7 @@ export default function CinemaStory() {
         <div className="cine-glow" aria-hidden />
         <div ref={intro} className="cine-intro shell">{introBlock}</div>
 
-        <div ref={me} className="cine-me">
-          <div className="cine-me-box">
-            <img src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} fetchPriority="high" />
-            <div ref={notes} className="cine-notes" aria-hidden>
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                {NOTES.map((n) => {
-                  const x0 = n.side === 'l' ? -18 : 118;
-                  return <path key={n.title} d={`M${x0} ${n.y * 100 + 3} H${n.side === 'l' ? -8 : 108} L${n.at[0] * 100} ${n.at[1] * 100}`} />;
-                })}
-              </svg>
-              {NOTES.map((n) => (
-                <span key={n.title} className="cine-pin" style={{ left: `${n.at[0] * 100}%`, top: `${n.at[1] * 100}%` }} />
-              ))}
-              {NOTES.map((n) => (
-                <p key={n.title} className={`cine-note cine-note-${n.side}`} style={{ top: `${n.y * 100}%` }}>
-                  <span className="block font-sans text-[0.9375rem] font-semibold text-charcoal">{n.title}</span>
-                  <span className="block font-sans text-[0.8125rem] text-slate">{n.text}</span>
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
+        <div ref={me} className="cine-me"><div className="cine-pop">{photo}</div></div>
 
         <div ref={cap2} className="cine-cap shell">
           <p className="cine-cap-big">Everything I have built is behind a door.</p>
