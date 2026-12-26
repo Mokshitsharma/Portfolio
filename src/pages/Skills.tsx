@@ -26,7 +26,7 @@ export default function Skills() {
         <p>Grouped by engineering domain. Each skill links to the projects where it is used. No ratings: the projects are the evidence.</p>
       </PageHeader>
 
-      <nav aria-label="Skill groups" className="sticky top-16 z-20 border-b border-seam bg-ivory/95 backdrop-blur-sm">
+      <nav aria-label="Skill groups" className="sticky top-16 z-20 lg:top-20 border-b border-seam bg-ivory/95 backdrop-blur-sm">
         <ul className="shell label flex gap-x-6 gap-y-2 overflow-x-auto py-4 whitespace-nowrap">
           {skillGroups.map((g) => <li key={g.id}><a href={`#${g.id}`} className="link text-charcoal">{g.title}</a></li>)}
         </ul>

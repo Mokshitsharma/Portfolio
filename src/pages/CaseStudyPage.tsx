@@ -223,7 +223,7 @@ function HowItWorks({ arch, tint, slug, wide, n }: { arch: Architecture; tint: s
         </Chapter>
       </div>
       <div>
-        <div className="cs-pinned sticky top-20">
+        <div className="cs-pinned sticky top-20 lg:top-24">
           <ArchitectureExplorer arch={arch} driven={driven} compact onNodeClick={toComponent} />
           <p className="ui mt-4 min-h-[3rem] text-charcoal" aria-live="polite">
             {driven.step != null && driven.step >= 0

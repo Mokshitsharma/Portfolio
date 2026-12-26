@@ -49,18 +49,18 @@ export default function Header() {
   }, [open]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `label relative py-2 no-underline transition-colors hover:text-paper ${isActive ? `text-paper after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[3px] ${home ? 'after:bg-brass' : 'after:bg-sodium'}` : 'text-mist'}`;
+    `label relative py-2 lg:text-[1.0625rem] no-underline transition-colors hover:text-paper ${isActive ? `text-paper after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[3px] ${home ? 'after:bg-brass' : 'after:bg-sodium'}` : 'text-mist'}`;
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b text-paper transition-colors duration-300 ${clear ? 'border-transparent bg-transparent' : home ? 'border-seam bg-ivory/90 backdrop-blur-sm' : 'border-night-rule bg-night/95 backdrop-blur-sm'}`}>
-      <div className="shell flex h-16 items-center justify-between gap-6">
+      <div className="shell flex h-16 items-center lg:h-20 justify-between gap-6">
         <Link to="/" className="group flex items-center gap-3 no-underline">
-          <span className={`inline-block h-3 w-3 transition-transform group-hover:rotate-45 ${home ? 'bg-brass' : 'bg-sodium'}`} aria-hidden />
-          <span className="font-sans text-lg font-bold tracking-tight" style={{ fontStretch: '78%' }}>{profile.name}</span>
+          <span className={`inline-block h-3 w-3 transition-transform lg:h-4 lg:w-4 group-hover:rotate-45 ${home ? 'bg-brass' : 'bg-sodium'}`} aria-hidden />
+          <span className="font-sans text-lg font-bold tracking-tight lg:text-2xl" style={{ fontStretch: '78%' }}>{profile.name}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-6 xl:gap-9">
             {nav.map((n) => (
               <li key={n.to}>
                 <NavLink to={n.to} className={linkClass}>
@@ -69,7 +69,7 @@ export default function Header() {
               </li>
             ))}
             <li>
-              <button type="button" onClick={() => openAssistant()} className="label relative py-2 text-mist hover:text-paper">{ASSISTANT.open}</button>
+              <button type="button" onClick={() => openAssistant()} className="label relative py-2 lg:text-[1.0625rem] text-mist hover:text-paper">{ASSISTANT.open}</button>
             </li>
             {profile.resume && (
               <li>

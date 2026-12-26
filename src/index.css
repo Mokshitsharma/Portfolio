@@ -56,7 +56,7 @@
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
     background: var(--color-ivory);
   }
@@ -557,11 +557,10 @@
   .cine-glow { position: absolute; inset: 0; background: radial-gradient(34% 52% at 50% 78%, rgb(201 164 92 / 0.34), transparent 72%), radial-gradient(50% 40% at 10% 90%, rgb(143 181 154 / 0.08), transparent 70%); pointer-events: none; }
   .cine-intro { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
   .cine-head { position: absolute; left: var(--gut); top: 4rem; bottom: 0; width: min(27rem, 34vw); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 5svh; }
-  .cine-intro .pill { pointer-events: auto; }
   .cine-name span { display: block; }
-  .cine-acts { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .cine-name .cine-hi { margin-bottom: 0.35em; font-size: 0.42em; font-weight: 300; line-height: 1; letter-spacing: -0.02em; color: color-mix(in srgb, var(--color-charcoal) 65%, transparent); }
   .cine-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; color: var(--color-charcoal); pointer-events: none; }
-  .cine-name { margin-top: 0.75rem; font-family: var(--font-sans); font-stretch: 110%; font-weight: 400; letter-spacing: -0.035em; line-height: 0.95; font-size: clamp(2.9rem, min(5.4vw, 11svh), 5.6rem); color: var(--color-charcoal); }
+  .cine-name { margin-top: 0.75rem; font-family: var(--font-sans); font-stretch: 110%; font-weight: 400; letter-spacing: -0.035em; line-height: 0.95; font-size: clamp(2.6rem, min(5.8vw, 12svh), 6rem); color: var(--color-charcoal); }
   .cine-iam { margin-top: 1.25rem; font-family: var(--font-sans); font-stretch: 110%; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(1.1rem, 1.75vw, 1.7rem); color: rgb(237 230 214 / 0.55); display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
   .flip { position: relative; display: inline-block; perspective: 600px; }
   .flip-rings { position: absolute; left: 0.6rem; right: 0.6rem; top: -0.45rem; height: 0.9rem; z-index: 2; background: radial-gradient(circle at 50% 50%, transparent 0 2.5px, #b9b3a5 2.6px 3.6px, transparent 3.7px) 0 0 / 1rem 0.9rem repeat-x; }
@@ -590,17 +589,16 @@
     .cine-head { display: contents; }
     .cine-right { position: static; width: auto; margin-top: 1rem; }
     .cine-right .cine-iam { flex-direction: row; align-items: center; gap: 0.6rem; }
-    .cine-acts { order: 1; }
+    .cine-name { font-size: min(10.8vw, 4.5rem); white-space: nowrap; }
     .cine-name span { display: inline; }
+    .cine-name .cine-hi { display: block; font-size: 0.6em; }
     .cine-iam { font-size: clamp(1.25rem, 5.6vw, 1.75rem); }
-    .cine-acts { margin-top: 1.5rem; }
     .cine-me { position: relative; inset: auto; margin-top: auto; padding-top: 1rem; }
     .cine-me img { height: auto; width: min(84vw, 24rem); }
     .cine-head, .cine-right { padding-bottom: 0; }
     .arc { --w: 52vw; --r: 260vw; --half: 61.6deg; top: 1rem; }
     @media (max-height: 760px) {
       .cine-intro { padding-top: 4.75rem; }
-      .cine-acts { margin-top: 1rem; }
     }
       .cine-cap { justify-content: flex-start; padding-top: 6.5rem; }
   }

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { heroPhoto } from '../../data/profile';
 import { aboutRoles } from '../../data/home';
 import { mix, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
-import { openAssistant } from '../../agent/bus';
 import CardArc from './CardArc';
 import Snow from './Snow';
 
@@ -63,10 +62,7 @@ export default function CinemaStory() {
   const introBlock = (
     <>
       <div className="cine-head">
-        <h1 id="hero-title" className="cine-name">Hi, I’m <span>Mokshit.</span></h1>
-        <div className="cine-acts">
-          <button type="button" className="pill pill-solid" onClick={() => openAssistant()}>Ask my AI</button>
-        </div>
+        <h1 id="hero-title" className="cine-name"><span className="cine-hi">Hi, I’m </span><span>Mokshit </span><span>Sharma.</span></h1>
       </div>
       <div className="cine-right">
         <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
