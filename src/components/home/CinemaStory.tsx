@@ -4,6 +4,7 @@ import { heroPhoto, profile } from '../../data/profile';
 import { aboutRoles } from '../../data/home';
 import { mix, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
 import { openAssistant } from '../../agent/bus';
+import Snow from './Snow';
 
 // The opening, in one pinned scene driven by scroll:
 //   0.00-0.18  Name, a card that flips through my four roles, my photo standing at the bottom centre.
@@ -66,12 +67,10 @@ export default function CinemaStory() {
     <>
       <div className="cine-head">
         <p className="label text-brass">{profile.location}</p>
-        <h1 id="hero-title" className="cine-name">Hi, I’m Mokshit.</h1>
+        <h1 id="hero-title" className="cine-name">Hi, I’m <span>Mokshit.</span></h1>
         <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
-      </div>
-      <div className="cine-side">
-        <p className="text-[1.125rem] leading-[1.6] text-charcoal/80">{profile.intro}</p>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <p className="cine-line">I build AI agents and machine learning systems, and test them on data they have never seen.</p>
+        <div className="cine-acts">
           <a href="#doors" className="pill pill-solid">Explore my work</a>
           <button type="button" className="pill" onClick={() => openAssistant()}>Ask my AI</button>
         </div>
@@ -93,6 +92,7 @@ export default function CinemaStory() {
       <section id="intro" data-section="about" aria-labelledby="hero-title" className="cine relative pb-20">
         <div className="cine-stage relative min-h-[100svh] overflow-hidden">
           <div className="cine-glow" aria-hidden />
+        <Snow still={reduced} />
           <div className="cine-intro shell">{introBlock}</div>
           <div className="cine-me">{photo}</div>
         </div>
@@ -105,6 +105,7 @@ export default function CinemaStory() {
     <section id="intro" ref={section} data-section="about" aria-labelledby="hero-title" className="cine relative h-[260vh]">
       <div className="cine-stage sticky top-0 h-[100svh] overflow-hidden">
         <div className="cine-glow" aria-hidden />
+        <Snow still={reduced} />
         <div ref={intro} className="cine-intro shell">{introBlock}</div>
 
         <div ref={me} className="cine-me"><div className="cine-pop">{photo}</div></div>
