@@ -6,12 +6,12 @@ import NamanOrb, { type OrbMode } from '../NamanOrb';
 // pointer, and opens the chat when pressed. The remarks are decoration, so screen readers get only the button.
 
 const SAYS: { mode: OrbMode; text: string }[] = [
-  { mode: 'speaking', text: 'Hi! I’m Naman, your guide here.' },
-  { mode: 'happy', text: 'See the cards behind him? Real projects. Open one!' },
-  { mode: 'working', text: 'He built Movigo from zero. Both apps are live.' },
-  { mode: 'thinking', text: 'Need an AI engineer? You just found one.' },
-  { mode: 'listening', text: 'Any questions? Tap me and ask.' },
-  { mode: 'speaking', text: 'Scroll down, his story starts there.' },
+  { mode: 'speaking', text: 'Hi! I’m Naman. I live here, rent free.' },
+  { mode: 'happy', text: 'Those cards behind him? Real projects. Catch one!' },
+  { mode: 'thinking', text: 'He built me, so be nice about the design.' },
+  { mode: 'working', text: 'He writes the code. I do the bouncing.' },
+  { mode: 'listening', text: 'Got a question? Tap me. I know his secrets.' },
+  { mode: 'speaking', text: 'Scroll down! I’ll race you.' },
 ];
 
 export default function HeroGuide({ still }: { still: boolean }) {

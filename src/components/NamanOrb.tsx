@@ -64,7 +64,7 @@ export default function NamanOrb({ mode = 'waiting', plan, done = 0, className =
             return happy ? (
               <path key={side} d={`M${x - w * 1.1} ${ey + h * 0.3} Q${x} ${ey - h * 0.9} ${x + w * 1.1} ${ey + h * 0.3}`} fill="none" stroke={INK} strokeWidth="4.2" strokeLinecap="round" />
             ) : (
-              <g key={side} className="orb-eye" style={{ transformOrigin: `${x}px ${ey}px` }}>
+              <g key={side} className="orb-eye">
                 <ellipse cx={x} cy={ey} rx={w} ry={h} fill={INK} />
                 <circle cx={x + w * 0.35} cy={ey - h * 0.35} r={w * 0.42} fill="#ffffff" />
               </g>
@@ -73,7 +73,7 @@ export default function NamanOrb({ mode = 'waiting', plan, done = 0, className =
           {[-1, 1].map((side) => <ellipse key={`c${side}`} cx={cx + side * R * 0.5} cy={cy + R * 0.12} rx={R * 0.11} ry={R * 0.06} fill="#f472b6" opacity="0.55" />)}
           {mode === 'listening' && <ellipse cx={cx} cy={cy + R * 0.2} rx={R * 0.05} ry={R * 0.06} fill={INK} />}
           {mode === 'thinking' && <path d={`M${cx + R * 0.02} ${cy + R * 0.22} h${R * 0.14}`} stroke={INK} strokeWidth="4.2" strokeLinecap="round" />}
-          {mode === 'speaking' && <ellipse className="orb-talk" cx={cx} cy={cy + R * 0.21} rx={R * 0.1} ry={R * 0.08} fill={INK} style={{ transformOrigin: `${cx}px ${cy + R * 0.21}px` }} />}
+          {mode === 'speaking' && <ellipse className="orb-talk" cx={cx} cy={cy + R * 0.21} rx={R * 0.1} ry={R * 0.08} fill={INK} />}
           {happy && <path d={`M${cx - R * 0.16} ${cy + R * 0.14} Q${cx} ${cy + R * 0.38} ${cx + R * 0.16} ${cy + R * 0.14} Z`} fill={INK} />}
           {(mode === 'waiting' || mode === 'working') && <path d={`M${cx - R * 0.13} ${cy + R * 0.16} Q${cx} ${cy + R * 0.28} ${cx + R * 0.13} ${cy + R * 0.16}`} fill="none" stroke={INK} strokeWidth="4.2" strokeLinecap="round" />}
         </g>

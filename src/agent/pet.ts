@@ -1,48 +1,48 @@
 import type { OrbMode } from '../components/NamanOrb';
 
-// What Naman says as it follows a visitor around the site. Days and saved changes are counted from each project's
-// git history (26 Dec 2026); the other figures are the ones on the project's own page.
+// What Naman says as it follows a visitor around the site: short jokes that keep the page lively. They are written
+// to be read as jokes. Any real figure in one is the figure on that project's own page.
 
 export interface Remark { mode: OrbMode; text: string }
 const say = (mode: OrbMode, text: string): Remark => ({ mode, text });
 
 // The home page, by section id.
 export const SECTION_SAYS: Record<string, Remark[]> = {
-  about: [say('happy', 'Made it down here! This is his story in one minute.'), say('listening', 'Want more detail? Tap me and ask.')],
-  doors: [say('thinking', 'Seven doors. I would start with Projects.'), say('happy', 'Knock knock! Pick any door.')],
-  projects: [say('working', 'He saved 326 changes on me alone, over 31 days.'), say('speaking', 'Pick an area, then a project. I will wait here.')],
-  experience: [say('working', 'April to November 2026: a whole marketplace, from zero.'), say('speaking', 'His voice agent took over 1,200 calls. I am a little jealous.')],
-  certifications: [say('happy', 'I dusted these frames myself.')],
-  skills: [say('thinking', 'He uses these every day. I am made of a few of them.')],
-  testimonials: [say('listening', 'Shh, let us read this one.')],
-  more: [say('speaking', 'Now you are getting to know the person.')],
-  contact: [say('happy', 'Go on, say hello. He would love to hear from you.')],
+  about: [say('happy', 'Phew, long jump! Okay, story time.'), say('listening', 'He wrote this himself. I only fixed the commas.')],
+  doors: [say('thinking', 'Seven doors, no keys. Very secure.'), say('happy', 'Knock knock! Who’s there? Projects.')],
+  projects: [say('working', 'He says each one is “almost done”. Classic.'), say('speaking', 'Psst, I’m in here too. Pick me!')],
+  experience: [say('working', 'He built a whole marketplace. I was the emotional support.'), say('thinking', 'So much work, so little chai.')],
+  certifications: [say('happy', 'I dust these frames every morning.')],
+  skills: [say('thinking', 'My best skill? Bouncing.')],
+  testimonials: [say('listening', 'Shh, someone is being nice about him.')],
+  more: [say('speaking', 'You’re still scrolling? I like you.')],
+  contact: [say('happy', 'Say hello! I’ll run and get him.'), say('listening', 'Don’t leave me alone with him. Hire him!')],
 };
 
 // Other pages, by path.
 export const PAGE_SAYS: Record<string, Remark[]> = {
-  '/projects': [say('happy', 'So many projects! The first few are his favourites.'), say('listening', 'Not sure which one? Tap me and ask.')],
-  '/experience': [say('working', 'Internships first, then founding engineer. Quite a climb.')],
-  '/skills': [say('thinking', 'Every skill here links to a project that uses it.')],
-  '/about': [say('speaking', 'This is the longer version of his story.')],
-  '/achievements': [say('happy', 'Proud pet moment!')],
-  '/roles': [say('thinking', 'Hiring for one of these? Open it, it was written for you.')],
-  '/contact': [say('happy', 'Write to him. I will carry the message.')],
+  '/projects': [say('happy', 'Welcome to the place where his sleep went.'), say('listening', 'Can’t choose? Close your eyes and click.')],
+  '/experience': [say('working', 'Look at him, being all professional.')],
+  '/skills': [say('thinking', 'He forgot to list “feeding Naman”.')],
+  '/about': [say('speaking', 'The long version. Get some chai.')],
+  '/achievements': [say('happy', 'Proud pet moment! Clap, please.')],
+  '/roles': [say('thinking', 'Pick a role. He comes with a free pet.')],
+  '/contact': [say('happy', 'Write to him! I’ll wag my imaginary tail.')],
 };
 
 export const PROJECT_SAYS: Record<string, Remark[]> = {
-  naman: [say('happy', 'Hey, this page is about me!'), say('working', '326 saved changes over 31 days, and 1,650 tests keep me honest.')],
-  settleai: [say('working', 'He worked on this on 11 different days and wrote 551 tests for it.'), say('thinking', 'The AI can suggest a payout. Only code can approve it.')],
-  'sensei-ai': [say('working', '176 saved changes over 27 days went into this one.'), say('speaking', 'It scores its own calls every trading day.')],
-  voicedesk: [say('working', '14 days of work and 99 saved changes, just to teach it to bargain.'), say('happy', 'A million practice bargains, and never below the floor price.')],
-  dociq: [say('working', 'He came back to this one on 13 different days.'), say('speaking', 'It shows you the page every answer came from.')],
-  cricxai: [say('working', '1.36 million real balls went into this. I counted. Slowly.'), say('thinking', 'Yorker or bouncer? It tells you why.')],
-  toolforge: [say('working', '327 tests for this one. He likes to be sure.'), say('speaking', 'It read all 18 real API specs he gave it.')],
-  movigo: [say('working', 'Backend, two apps and the AI on top, all built from zero.'), say('happy', 'Both apps are live. You can install them today.')],
+  naman: [say('happy', 'Hey, that’s me! Do I look good here?'), say('working', 'I apply for his jobs. He just drinks chai.')],
+  settleai: [say('working', 'I tried to steal the money. The code said no.'), say('thinking', 'Fake receipt? Don’t even try it.')],
+  'sensei-ai': [say('thinking', 'I asked it for tomorrow’s lottery number. No luck.'), say('speaking', 'Stocks go up, stocks go down. I just go up and down.')],
+  voicedesk: [say('happy', 'I asked for 90% off. It hung up on me.'), say('speaking', 'It bargains better than your aunty. Almost.')],
+  dociq: [say('thinking', 'It reads contracts so you don’t have to. Hero.'), say('happy', 'Finally, someone who reads the terms and conditions.')],
+  cricxai: [say('happy', 'Howzat! Sorry, I get excited.'), say('thinking', 'Yorker or bouncer? I always duck.')],
+  toolforge: [say('working', 'It builds tools for robots. My cousins love it.')],
+  movigo: [say('working', 'Beep beep! Delivery coming through.'), say('happy', 'I asked for a ride. They said I’m not a parcel.')],
 };
 
-const ANY_PROJECT = [say('speaking', 'Want the short version of this project? Tap me.')];
-const ANY_PAGE = [say('listening', 'I am right here if you have a question.')];
+const ANY_PROJECT = [say('speaking', 'Too much to read? Tap me, I’ll tell you the short version.')];
+const ANY_PAGE = [say('listening', 'I’m not lost. I’m exploring.')];
 
 export function remarksFor(pathname: string, section: string): Remark[] {
   const slug = pathname.match(/^\/projects\/([a-z0-9-]+)/)?.[1];

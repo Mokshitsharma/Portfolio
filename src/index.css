@@ -632,6 +632,9 @@
     .arc li { animation: arc-run 114s linear infinite; animation-delay: calc(-114s * var(--i) / var(--n)); }
     .arc:hover li { animation-play-state: paused; }
     @keyframes arc-run { from { transform: rotate(calc(-1 * var(--half))); } to { transform: rotate(var(--half)); } }
+    /* The whole orb bounces as one piece, so its own breathing and hopping are off here. */
+    .guide .naman-orb .orb-body { animation: none; }
+    .guide .orb-shadow { display: none; }
     .guide-orb { animation: guide-bounce 1.5s infinite; transform-origin: 50% 100%; }
     .orb-dock[data-spot] .pet-says { transform-origin: 100% 100%; animation-delay: 700ms; animation-fill-mode: backwards; }
     .orb-dock[data-spot="bl"] .pet-says { transform-origin: 0 100%; }
