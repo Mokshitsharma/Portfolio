@@ -553,6 +553,9 @@
   .pill-solid:hover, .pill-solid:focus-visible { background: var(--color-brass); border-color: var(--color-brass); color: var(--color-ivory); }
 
   /* The opening scene */
+  .about-card { position: relative; max-width: 58rem; margin: 3.5rem auto 0; padding: clamp(1.75rem, 5vw, 4rem); border: 1px solid var(--color-seam); border-radius: 1.5rem; background: radial-gradient(22rem 18rem at 100% 0, rgb(201 164 92 / 0.12), transparent 75%), var(--color-ivory); }
+  .about-card strong { font-weight: 600; color: var(--color-charcoal); }
+  .about-lead { font-size: clamp(1.5rem, 3vw, 2.25rem); font-style: italic; line-height: 1.35; color: var(--color-charcoal); text-wrap: balance; }
   .cine-stage { --gut: 3rem; background: var(--color-ivory); }
   .cine-glow { position: absolute; inset: 0; background: radial-gradient(34% 52% at 50% 78%, rgb(201 164 92 / 0.34), transparent 72%), radial-gradient(50% 40% at 10% 90%, rgb(143 181 154 / 0.08), transparent 70%); pointer-events: none; }
   .cine-intro { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -566,7 +569,7 @@
   .flip-rings { position: absolute; left: 0.6rem; right: 0.6rem; top: -0.45rem; height: 0.9rem; z-index: 2; background: radial-gradient(circle at 50% 50%, transparent 0 2.5px, #b9b3a5 2.6px 3.6px, transparent 3.7px) 0 0 / 1rem 0.9rem repeat-x; }
   .flip-card { display: inline-block; padding: 0.35rem 0.9rem 0.45rem; border-radius: 0.5rem; background: #f3eee2; color: #16201b; font-weight: 600; font-stretch: 100%; letter-spacing: -0.02em; box-shadow: 0 10px 0 -6px #d9d2c2, 0 18px 30px -18px rgb(0 0 0 / 0.8); transform-origin: 50% 0; }
   /* The photo stands on the bottom edge, in the centre, and pops up from below once when the page opens. */
-  .cine-me { position: absolute; inset: auto 0 0; z-index: 2; display: flex; justify-content: center; pointer-events: none; transform-origin: 50% 100%; will-change: transform, opacity; }
+  .cine-me { position: absolute; inset: auto 0 0; z-index: 2; display: flex; justify-content: center; pointer-events: none; }
   .cine-me img { display: block; height: min(80svh, 42vw); width: auto; max-width: none; }
   .cine-pop { position: relative; transform-origin: 50% 100%; }
   /* Video-style cards on an arc: each one turns about a far point below the page, so together they form the curve.
@@ -579,9 +582,6 @@
   .arc-title { display: -webkit-box; margin-top: 0.6rem; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: var(--font-sans); font-weight: 600; font-size: clamp(0.8125rem, 1.02vw, 1.0625rem); line-height: 1.35; text-align: left; }
   .cine-right { position: absolute; right: var(--gut); top: 4rem; bottom: 0; width: min(20rem, 23vw); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 5svh; }
   .cine-right .cine-iam { margin-top: 0; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
-  .cine-cap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; z-index: 3; pointer-events: none; }
-  .cine-cap a { pointer-events: auto; }
-  .cine-cap-big { max-width: 26rem; font-family: var(--font-sans); font-stretch: 108%; font-weight: 380; letter-spacing: -0.03em; line-height: 1.02; font-size: clamp(2.2rem, 4.6vw, 3.8rem); color: var(--color-charcoal); }
   @media (max-width: 899px) {
     /* Phones: one column, the photo below the buttons. On short screens it is cropped at the bottom, never squeezed. */
     .cine-stage { display: flex; flex-direction: column; }
@@ -600,7 +600,6 @@
     @media (max-height: 760px) {
       .cine-intro { padding-top: 4.75rem; }
     }
-      .cine-cap { justify-content: flex-start; padding-top: 6.5rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .arc li { animation: arc-run 114s linear infinite; animation-delay: calc(-114s * var(--i) / var(--n)); }

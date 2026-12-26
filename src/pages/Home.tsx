@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import CinemaStory from '../components/home/CinemaStory';
+import AboutMe from '../components/home/AboutMe';
 import Doors from '../components/home/Doors';
 import ProjectMap from '../components/home/ProjectMap';
 import BackInTime from '../components/home/BackInTime';
@@ -7,7 +8,7 @@ import ProjectCall from '../components/home/ProjectCall';
 import { Certifications, KnowMore, Skills, Social, Testimonials } from '../components/home/Sections';
 import { projects } from '../data/projects';
 
-// The home page as a cinematic walk (docs/redesign/DESIGN.md): the introduction, the doors to each room of the portfolio, then the project ecosystem, experience and the rest. The assistant's orb sits on
+// The home page as a cinematic walk (docs/redesign/DESIGN.md): the introduction, about me, the doors to each room of the portfolio, then the project ecosystem, experience and the rest. The assistant's orb sits on
 // every page.
 
 function Ecosystem() {
@@ -33,6 +34,7 @@ export default function Home() {
   return (
     <div className="home relative overflow-x-clip">
       <CinemaStory />
+      <AboutMe />
       <Doors />
       <Ecosystem />
       <BackInTime />

@@ -1,17 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { heroPhoto } from '../../data/profile';
 import { aboutRoles } from '../../data/home';
-import { mix, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
+import { useReducedMotion } from '../../hooks/useScrollScene';
 import CardArc from './CardArc';
 import Snow from './Snow';
 
-// The opening, in one pinned scene driven by scroll:
-//   0.00-0.18  Name, a card that flips through my four roles, my photo standing at the bottom centre.
-//              Project cards travel in an arc behind the photo.
-//   0.18-0.50  The name lifts away; the photo steps back and dims.
-//   0.50-1.00  A line points the way to the doors below.
-// Styles are written straight to the elements each frame. With reduced motion the scene is laid out still.
+// The opening screen: my name on the left, a card that flips through my roles on the right, and my photo standing at
+// the bottom centre, where it pops up once on load. Project cards travel in an arc behind the photo.
 
 const ROLES = aboutRoles.map((r) => r.title);
 
@@ -36,70 +31,22 @@ function FlipRoles({ still }: { still: boolean }) {
 
 export default function CinemaStory() {
   const reduced = useReducedMotion();
-  const section = useRef<HTMLElement>(null);
-  const intro = useRef<HTMLDivElement>(null);
-  const me = useRef<HTMLDivElement>(null);
-  const arc = useRef<HTMLDivElement>(null);
-  const cap2 = useRef<HTMLDivElement>(null);
-
-  useScrollScene(section, (p) => {
-    const set = (el: HTMLElement | null, css: Partial<CSSStyleDeclaration>) => { if (el) Object.assign(el.style, css); };
-    const lift = seg(p, 0.14, 0.32);
-    set(intro.current, { opacity: String(1 - lift), transform: `translateY(${-lift * 60}px)` });
-    set(arc.current, { opacity: String(1 - lift), visibility: lift === 1 ? 'hidden' : 'visible' });
-    const move = seg(p, 0.18, 0.48);
-    // Short phones start with the photo partly below the fold; it rises into view as the introduction lifts.
-    const below = me.current ? Math.max(0, me.current.offsetTop + me.current.offsetHeight - innerHeight) : 0;
-    set(me.current, {
-      transform: `translateY(${-below * lift}px) scale(${mix(1, 0.9, move)})`,
-      opacity: String(mix(1, 0.3, seg(p, 0.3, 0.55))),
-      filter: p > 0.3 ? `grayscale(${seg(p, 0.3, 0.5)})` : 'none',
-    });
-    const c2 = seg(p, 0.5, 0.64);
-    set(cap2.current, { opacity: String(c2), transform: `translateY(${(1 - c2) * 16}px)` });
-  }, !reduced);
-
-  const introBlock = (
-    <>
-      <div className="cine-head">
-        <h1 id="hero-title" className="cine-name"><span className="cine-hi">Hi, I’m </span><span>Mokshit </span><span>Sharma.</span></h1>
-      </div>
-      <div className="cine-right">
-        <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
-      </div>
-    </>
-  );
-  const photo = <img src={heroPhoto.src} alt={heroPhoto.alt} width={heroPhoto.width} height={heroPhoto.height} fetchPriority="high" />;
-
-  if (reduced) {
-    return (
-      <section id="intro" data-section="about" aria-labelledby="hero-title" className="cine relative pb-20">
-        <div className="cine-stage relative min-h-[100svh] overflow-clip">
-          <div className="cine-glow" aria-hidden />
-        <Snow still={reduced} />
-          <div className="cine-intro shell">{introBlock}</div>
-          <div className="cine-me"><CardArc /><div className="cine-pop">{photo}</div></div>
-        </div>
-        <p className="shell mt-16 text-[1.25rem] text-charcoal">Everything I have built is behind the doors below.</p>
-      </section>
-    );
-  }
-
   return (
-    <section id="intro" ref={section} data-section="about" aria-labelledby="hero-title" className="cine relative h-[260vh]">
-      <div className="cine-stage sticky top-0 h-[100svh] overflow-clip">
-        <div className="cine-glow" aria-hidden />
-        <Snow still={reduced} />
-        <div ref={intro} className="cine-intro shell">{introBlock}</div>
-
-        <div ref={me} className="cine-me">
-          <div ref={arc}><CardArc /></div>
-          <div className="cine-pop">{photo}</div>
+    <section id="intro" data-section="about" aria-labelledby="hero-title" className="cine cine-stage relative h-[100svh] overflow-clip">
+      <div className="cine-glow" aria-hidden />
+      <Snow still={reduced} />
+      <div className="cine-intro shell">
+        <div className="cine-head">
+          <h1 id="hero-title" className="cine-name"><span className="cine-hi">Hi, I’m </span><span>Mokshit </span><span>Sharma.</span></h1>
         </div>
-
-        <div ref={cap2} className="cine-cap shell">
-          <p className="cine-cap-big">Everything I have built is behind a door.</p>
-          <p className="mt-3 max-w-[26rem] text-[1.0625rem] text-charcoal/75">Projects, experience, education, skills, certifications and achievements, one room each. <Link to="/projects" className="link text-brass">Or go straight to the projects.</Link></p>
+        <div className="cine-right">
+          <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
+        </div>
+      </div>
+      <div className="cine-me">
+        <CardArc />
+        <div className="cine-pop">
+          <img src={heroPhoto.src} alt={heroPhoto.alt} width={heroPhoto.width} height={heroPhoto.height} fetchPriority="high" />
         </div>
       </div>
     </section>
