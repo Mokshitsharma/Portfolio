@@ -4,7 +4,7 @@ import { PageHeader } from '../components/ui';
 export default function NotFound() {
   return (
     <>
-      <PageHeader title="Wrong turn" sign="No page here" line="route">
+      <PageHeader title="Wrong turn">
         <p>This page does not exist. The internships page is now part of Experience.</p>
       </PageHeader>
       <div className="shell py-16">

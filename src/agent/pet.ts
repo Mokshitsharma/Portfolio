@@ -14,7 +14,7 @@ export const SECTION_SAYS: Record<string, Remark[]> = {
   projects: [say('working', 'He says each one is “almost done”. Classic.'), say('thinking', 'Point at a name. Go on, it likes the attention.')],
   experience: [say('working', 'He built a whole marketplace. I was the emotional support.'), say('thinking', 'So much work, so little chai.')],
   certifications: [say('happy', 'I dust these frames every morning.')],
-  skills: [say('thinking', 'My best skill? Bouncing.')],
+  skills: [say('happy', 'Finally, some friends my shape!'), say('thinking', 'My best skill? Also bouncing.')],
   testimonials: [say('listening', 'Shh, someone is being nice about him.')],
   more: [say('speaking', 'You’re still scrolling? I like you.')],
   contact: [say('happy', 'Say hello! I’ll run and get him.'), say('listening', 'Don’t leave me alone with him. Hire him!')],

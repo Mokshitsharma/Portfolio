@@ -6,7 +6,7 @@ import { CredentialWall } from '../components/records';
 export default function About() {
   return (
     <>
-      <PageHeader title="About" sign="The entrance hall" line="signal">
+      <PageHeader title="About">
         <p>{profile.headline}, in the fourth year of an integrated degree in AI and data science, based in Indore.</p>
       </PageHeader>
 
@@ -62,7 +62,7 @@ export default function About() {
           </div>
           <div>
             <h2 className="label text-slate">Certificates</h2>
-            <p className="ui mt-1 text-slate">Select a frame to see its record and, where one is on file, the issuer’s copy.</p>
+            <p className="ui mt-1 text-slate">Select one for its record and, where there is one, the issuer’s copy.</p>
             <CredentialWall items={credentials} className="mt-5 sm:!grid-cols-2 xl:!grid-cols-2" />
           </div>
         </div>

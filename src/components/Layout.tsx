@@ -47,7 +47,8 @@ export default function Layout() {
   }, [pathname, hash]);
 
   return (
-    <>
+    // Every page but the opening one stands on the black stage (.stage-room in index.css).
+    <div className={pathname === '/' ? undefined : 'stage-room stage-page'}>
       <a href="#main" className="ui sr-only z-[60] bg-ink px-4 py-3 text-surface focus:not-sr-only focus:fixed focus:left-4 focus:top-3">
         Skip to content
       </a>
@@ -59,6 +60,6 @@ export default function Layout() {
       {pathname !== '/' && <SiteFooter />}
       {pathname !== '/' && <Link to="/" className="back-home">Back to home</Link>}
       <Launcher />
-    </>
+    </div>
   );
 }

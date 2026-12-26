@@ -6,11 +6,12 @@ import type { Category, Maturity, Project } from '../data/types';
 import { areaHex } from '../data/visuals';
 import { shelves } from '../data/home';
 import { cardFor } from '../data/cards';
-import { StatusMark } from '../components/ui';
+import { posterFor } from '../data/showcase';
+import { Framed, StatusMark } from '../components/ui';
 import ProjectCardImage from '../components/ProjectCardImage';
 
 // The Projects room. Case studies come first as a stack of large cards that settle on top of one another as you
-// scroll, each with its picture on a monitor. Below them, the rest of the archive as a searchable index. The
+// scroll, each with its picture in a metal frame. Below them, the rest of the archive as a searchable index. The
 // area, shelf, status and search filters live in the URL and apply to both.
 
 const maturities = Object.keys(maturityLabel) as Maturity[];
@@ -25,6 +26,7 @@ const linkLabel = (kind: string) => (kind === 'repo' ? 'Source' : kind === 'stor
 
 function StackCard({ p, i }: { p: Project; i: number }) {
   const area = categories.find((c) => c.id === p.category)!;
+  const poster = posterFor(p.slug);
   const link = p.links.find((l) => l.kind === 'repo' || l.kind === 'demo' || l.kind === 'store');
   return (
     <li className="stack-card" style={{ ['--i' as string]: i, ['--tint' as string]: areaHex[p.category] }}>
@@ -46,11 +48,9 @@ function StackCard({ p, i }: { p: Project; i: number }) {
             <StatusMark maturity={p.maturity} tone="dark" className="text-charcoal/80" />
           </div>
         </div>
-        <div className="monitor">
-          <div className="monitor-screen"><ProjectCardImage p={p} /></div>
-          <span className="monitor-neck" aria-hidden />
-          <span className="monitor-foot" aria-hidden />
-        </div>
+        <Framed>
+          {poster ? <img src={poster} alt="" width={1280} height={720} loading="lazy" decoding="async" /> : <div className="framed-art"><ProjectCardImage p={p} /></div>}
+        </Framed>
       </div>
     </li>
   );
@@ -119,7 +119,7 @@ export default function Projects() {
   return (
     <div className="room">
       <header className="shell pb-10 pt-28 md:pt-36">
-        <h1 className="cine-name !text-[clamp(3rem,8vw,6.5rem)]">Projects</h1>
+        <h1 className="stage-title">Projects</h1>
         <p className="mt-5 max-w-[40rem] text-[1.125rem] leading-[1.6] text-charcoal/75">
           {projects.length} projects, each labelled by how far it got. The {caseCount} with a full case study come first, with
           their architecture drawn out; the rest of the archive is listed below them.

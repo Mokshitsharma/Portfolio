@@ -64,7 +64,7 @@ export const shelves: Shelf[] = [
   { id: 'software', title: 'Software engineering behind the AI', tint: '#36495e', line: 'The production side that ships the models: ledgers, state machines, payments and apps live on both stores.', slugs: ['movigo', 'refera', 'routecore', 'hyperlocal-marketplace', 'fieldops-ai', 'dairy-collection-manager', 'seedsphere', 'portfolio'] },
 ];
 
-/* ---------------------------------------------------------------- Skills in six columns */
+/* ---------------------------------------------------------------- Skills in six columns, for the assistant */
 
 // Each entry is a skill backed by the named projects or role (skills.ts holds the full evidence).
 export const skillColumns: { title: string; items: string[] }[] = [

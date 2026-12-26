@@ -4,11 +4,11 @@ import ContactForm from '../components/ContactForm';
 
 export default function Contact() {
   return (
-    <section aria-labelledby="contact-title" className="grid-texture min-h-screen pt-28 text-charcoal md:pt-36">
-      <div className="shell grid gap-14 pb-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section aria-labelledby="contact-title" className="page-head min-h-screen">
+      <div className="spot-lights" aria-hidden><i className="beam beam-l" /></div>
+      <div className="shell relative grid gap-14 pb-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
-          <p className="sign text-brass">The courtyard</p>
-          <h1 id="contact-title" className="display mt-4 text-[clamp(3.5rem,8vw,7rem)]">Write to me</h1>
+          <h1 id="contact-title" className="stage-title">Write to me</h1>
           <p className="lede mt-6 font-sans text-slate">Email is the fastest way to reach me. The form sends the same email.</p>
           <a href={`mailto:${profile.email}`} className="headline mt-10 inline-block break-words text-[clamp(1.35rem,2.4vw,1.9rem)] text-brass no-underline hover:underline">
             {profile.email}
@@ -19,7 +19,7 @@ export default function Contact() {
             <li className="label pt-2 text-slate">{profile.location}</li>
           </ul>
         </div>
-        <div className="self-start border border-seam bg-limestone p-6 text-charcoal md:p-10">
+        <div className="self-start sheet p-6 text-charcoal md:p-10">
           <ContactForm />
         </div>
       </div>

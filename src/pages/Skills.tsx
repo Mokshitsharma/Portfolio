@@ -14,8 +14,6 @@ export default function Skills() {
     <>
       <PageHeader
         title="Skills"
-        sign="The gallery"
-        line="signal"
         aside={
           <dl className="grid grid-cols-2 gap-8">
             <div><dt className="label text-mist">Skills</dt><dd className="display mt-2 text-6xl">{total}</dd></div>

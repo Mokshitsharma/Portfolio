@@ -46,8 +46,6 @@ export default function RolePage() {
     <>
       <PageHeader
         title={r.title}
-        sign="For the role of"
-        line={r.area}
         aside={
           <div className="flex flex-col gap-3">
             {profile.resume && <a href={r.resume.file} className="btn btn-brass" download><Download size={17} aria-hidden />Download résumé<span className="sr-only"> ({r.resume.label})</span></a>}

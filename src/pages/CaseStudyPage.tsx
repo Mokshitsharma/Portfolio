@@ -8,7 +8,8 @@ import { areaHex } from '../data/visuals';
 import { architectureFor, type Architecture, type NodeKind } from '../data/architecture';
 import ArchitectureExplorer, { kindName, type Driven } from '../components/ArchitectureExplorer';
 import { cardFor } from '../data/cards';
-import { Links, StatusMark } from '../components/ui';
+import { Framed, Links, StatusMark } from '../components/ui';
+import { posterFor } from '../data/showcase';
 import NotFound from './NotFound';
 
 // A case study told in chapters: the problem, what I built, how it works (a real request followed step by step
@@ -42,6 +43,7 @@ function Hero({ c, p, tint, chapters }: { c: CaseStudy; p: Project; tint: string
   const area = categories.find((x) => x.id === p.category)!;
   const [name, ...rest] = c.title.split(': ');
   const subtitle = rest.join(': ');
+  const poster = posterFor(p.slug);
   return (
     <header className="cs-hero relative overflow-hidden pt-28 md:pt-32" style={{ ['--tint' as string]: tint }}>
       <div className="shell pb-14 md:pb-20">
@@ -52,14 +54,14 @@ function Hero({ c, p, tint, chapters }: { c: CaseStudy; p: Project; tint: string
             <li aria-current="page" className="text-charcoal">{p.name}</li>
           </ol>
         </nav>
-        <div className={c.figures?.length ? 'grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end' : ''}>
+        <div className={poster || c.figures?.length ? 'grid gap-12 lg:grid-cols-2 lg:items-center' : ''}>
           <div>
             <p className="label mt-10" style={{ color: tint }}>{area.title}</p>
-            <h1 className="display mt-3 text-[clamp(3rem,8vw,6.5rem)]">{name}</h1>
+            <h1 className="stage-title mt-3">{name}</h1>
             {subtitle && <p className="headline mt-4 max-w-[30ch] text-[clamp(1.5rem,2.8vw,2.3rem)] text-charcoal/85">{subtitle}</p>}
             <p className="mt-7 max-w-[44rem] text-[1.1875rem] leading-[1.65] text-charcoal/85">{c.lede}</p>
           </div>
-          {c.figures?.[0] && (
+          {poster ? <Framed className="lg:mt-10"><img src={poster} alt="" width={1280} height={720} decoding="async" /></Framed> : c.figures?.[0] && (
             <figure className="border border-charcoal/60 bg-white shadow-[0_30px_60px_-40px_rgb(22_32_43/0.5)]">
               <img src={c.figures[0].src} alt={c.figures[0].alt} width={c.figures[0].width} height={c.figures[0].height} className="block h-auto w-full" />
               <figcaption className="fine border-t border-seam px-3 py-2 text-slate">{c.figures[0].caption}</figcaption>

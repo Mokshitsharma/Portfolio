@@ -5,11 +5,6 @@ import { nav } from './Header';
 export default function SiteFooter() {
   return (
     <footer className="relative z-10 border-t border-seam bg-limestone text-charcoal">
-      <div className="flex" aria-hidden>
-        <span className="rail flex-1 bg-route" />
-        <span className="rail flex-1 bg-signal" />
-        <span className="rail flex-1 bg-field" />
-      </div>
       <div className="shell grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <p className="label text-slate">Write to me</p>

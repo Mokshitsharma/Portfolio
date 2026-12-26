@@ -49,15 +49,15 @@ export default function Experience() {
 
   return (
     <>
-      <PageHeader title="Experience" sign="The study" line="route">
+      <PageHeader title="Experience">
         <p>
           AI/ML Engineer at Astrapse Labs since December 2026. Before that, eight months as Founding Engineer at Movigo, after two years of internships in data science, analytics, AI and software development. Dates for earlier roles follow each offer letter or certificate.
         </p>
       </PageHeader>
 
       <section aria-labelledby="current-role" className="plate border-b border-seam">
-        <div className="shell grid gap-14 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <div>
+        <div className="shell grid gap-14 py-16 md:py-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
+          <div className="lg:sticky lg:top-32 lg:self-start">
             <p className="label text-brass">{formatRange(currentRole.start, currentRole.end)}</p>
             <h2 id="current-role" className="display mt-4 text-[clamp(2.75rem,6vw,5rem)]">{currentRole.title}</h2>
             <p className="headline mt-3 text-2xl text-slate">{currentRole.org}, {currentRole.place}</p>

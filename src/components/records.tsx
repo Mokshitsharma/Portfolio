@@ -58,15 +58,14 @@ export function CredentialWall({ items, className = '' }: { items: Credential[];
           </li>
         ))}
       </ul>
-      <Detail open={!!d.item} onClose={d.close} title={d.item?.title ?? ''} sign="Framed credential">
+      <Detail open={!!d.item} onClose={d.close} title={d.item?.title ?? ''} sign="Credential">
         {d.item && (
           <>
             <p className="text-[1.0625rem] leading-relaxed">{d.item.about}</p>
             <dl className="ui mt-5 grid grid-cols-[8rem_1fr] gap-x-6 gap-y-3">
               <dt className="text-slate">Issued by</dt><dd className="text-charcoal">{d.item.issuer}</dd>
               {d.item.date && (<><dt className="text-slate">Completed</dt><dd className="text-charcoal">{d.item.date}</dd></>)}
-              <dt className="text-slate">Certificate</dt>
-              <dd className="text-charcoal">{d.item.href ? 'The issuer’s copy, linked below' : 'Not published online yet'}</dd>
+              {d.item.href && (<><dt className="text-slate">Certificate</dt><dd className="text-charcoal">The issuer’s copy, linked below</dd></>)}
             </dl>
             {d.item.related && (
               <>

@@ -37,6 +37,9 @@ const VIDEO: Record<string, string> = {
   voicedesk: 'https://github.com/Mokshitsharma/VoiceDesk/blob/HEAD/docs/media/voicedesk_trial_en.mp4',
 };
 
+/** The project's explaining picture, where one was made. */
+export const posterFor = (slug: string) => (slug in LINES ? `/images/posters/${slug}.webp` : undefined);
+
 function act(slug: string): Act {
   const p = projectBySlug(slug);
   if (!p) throw new Error(`showcase: no project "${slug}"`);

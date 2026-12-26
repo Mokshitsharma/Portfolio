@@ -19,8 +19,8 @@ interface Flake { x: number; y: number; vx: number; vy: number; born: number; li
 // The contact card has its buttons on the left, so Naman rests on the right there.
 const HOME: [string, Spot][] = [
   ['about', 'mr'], ['results', 'gate'], ['top-projects', 'br'], ['projects', 'top'],
-  ['experience', 'br'], ['certifications', 'mr'],
-  ['skills', 'bl'], ['testimonials', 'br'], ['more', 'bl'], ['contact', 'br'],
+  ['experience', 'br'], ['certifications', 'top'],
+  ['skills', 'top'], ['testimonials', 'br'], ['more', 'bl'], ['contact', 'br'],
 ];
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
