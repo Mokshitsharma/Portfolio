@@ -19,7 +19,7 @@ interface Flake { x: number; y: number; vx: number; vy: number; born: number; li
 // The contact card has its buttons on the left, so Naman rests on the right there.
 const HOME: [string, Spot][] = [
   ['about', 'mr'], ['results', 'gate'], ['top-projects', 'br'], ['projects', 'mr'], ['show-agents', 'bl'],
-  ['show-voice', 'br'], ['show-llm', 'bl'], ['show-ml', 'br'], ['show-systems', 'bl'], ['doors', 'br'], ['experience', 'bl'], ['certifications', 'mr'],
+  ['show-voice', 'br'], ['show-llm', 'bl'], ['show-ml', 'br'], ['show-systems', 'bl'], ['experience', 'br'], ['certifications', 'mr'],
   ['skills', 'bl'], ['testimonials', 'br'], ['more', 'bl'], ['contact', 'br'],
 ];
 
@@ -28,7 +28,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 function place(spot: Spot, inner: boolean): P {
   const right = innerWidth - SIZE - EDGE;
   const low = innerHeight - SIZE - EDGE;
-  if (spot === 'bl') return { x: EDGE, y: inner ? low - 60 : low }; // above "Back to the doors" on inner pages
+  if (spot === 'bl') return { x: EDGE, y: inner ? low - 60 : low }; // above "Back to home" on inner pages
   // Among the four results: standing in the gateway, or beside it on a phone.
   if (spot === 'gate') return innerWidth >= 900 ? { x: innerWidth / 2 - SIZE / 2, y: innerHeight * 0.9 - SIZE } : { x: right, y: innerHeight / 2 - SIZE / 2 };
   if (spot === 'mr' && innerWidth >= 900) return { x: right, y: innerHeight * 0.5 };

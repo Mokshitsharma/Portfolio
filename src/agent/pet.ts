@@ -10,7 +10,6 @@ const say = (mode: OrbMode, text: string): Remark => ({ mode, text });
 export const SECTION_SAYS: Record<string, Remark[]> = {
   about: [say('happy', 'Phew, long jump! Okay, story time.'), say('listening', 'He wrote this himself. I only fixed the commas.')],
   results: [say('happy', 'I guard this gate. Results only, no excuses.'), say('working', 'I counted these twice. On my zero fingers.')],
-  doors: [say('thinking', 'Seven doors, no keys. Very secure.'), say('happy', 'Knock knock! Who’s there? Projects.')],
   'top-projects': [say('happy', 'Lights! Camera! Me first, obviously.'), say('speaking', 'I asked for a red carpet. He gave me a scroll bar.')],
   projects: [say('working', 'He says each one is “almost done”. Classic.')],
   'show-agents': [say('happy', 'My family! We never sleep.')],

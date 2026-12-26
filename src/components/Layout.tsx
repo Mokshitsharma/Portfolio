@@ -42,7 +42,7 @@ export default function Layout() {
       window.scrollTo(0, 0);
       main.current?.focus({ preventScroll: true });
     }
-    // Coming through a door: the room fades up out of the dark.
+    // Opening a page: it fades up out of the dark.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) main.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
   }, [pathname, hash]);
 
@@ -57,7 +57,7 @@ export default function Layout() {
       </main>
       {/* The home page ends on its own closing chapter. */}
       {pathname !== '/' && <SiteFooter />}
-      {pathname !== '/' && <Link to="/#doors" className="back-doors">Back to the doors</Link>}
+      {pathname !== '/' && <Link to="/" className="back-home">Back to home</Link>}
       <Launcher />
     </>
   );
