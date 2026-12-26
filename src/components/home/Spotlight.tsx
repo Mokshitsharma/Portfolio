@@ -62,9 +62,10 @@ export default function Spotlight({ id, section, title, acts, list = false, open
       const shown = clamp01((1.5 - far) * 2) * (far < 0.5 ? clamp01(enter * 1.6) : clamp01(enter * 2.4 - 1.2));
       card.style.opacity = `${shown}`;
       card.style.visibility = shown <= 0.01 ? 'hidden' : 'visible';
-      card.style.filter = `brightness(${1 - near * 0.42})`;
+      (card.lastElementChild as HTMLElement).style.opacity = `${near * 0.45}`;
       // The light slides over the metal and the glass as the card turns, and its near edge shows.
-      card.style.setProperty('--turn', `${(Math.sign(d) * near).toFixed(3)}`);
+      const turn = (Math.round(Math.sign(d) * near * 12) / 12).toString(); // in steps, so the metal is not redrawn every frame
+      if (card.dataset.turn !== turn) { card.dataset.turn = turn; card.style.setProperty('--turn', turn); }
       // Each slide is its own layer, so the order is set on the slide.
       const slide = slides.current[i];
       if (slide) slide.style.zIndex = `${10 - Math.round(far * 4)}`;
@@ -117,7 +118,8 @@ export default function Spotlight({ id, section, title, acts, list = false, open
                 <div className="spot-frame">
                   <img src={`/images/posters/${a.slug}.webp`} alt="" width={1280} height={720} loading={soon ? 'eager' : 'lazy'} decoding="async" />
                 </div>
-                <div className="spot-mirror" aria-hidden><div className="spot-frame"><img src={`/images/posters/${a.slug}.webp`} alt="" width={1280} height={720} loading={soon ? 'eager' : 'lazy'} decoding="async" /></div></div>
+                <img className="spot-mirror" src={`/images/posters/mirror/${a.slug}.webp`} alt="" width={720} height={100} loading={soon ? 'eager' : 'lazy'} decoding="async" />
+                <i className="spot-dim" aria-hidden />
               </div>
               <div ref={(el) => { texts.current[i] = el; }} className="spot-text" style={{ visibility: i || opening ? 'hidden' : undefined }}>
                 <h4>{a.name}</h4>
