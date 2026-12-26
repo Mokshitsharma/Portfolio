@@ -800,9 +800,15 @@
   .time-bar > span { position: absolute; inset: 0 auto 0 0; background: var(--color-brass); transition: width 400ms ease; }
   .time-list { border-left: 1px solid rgb(237 230 214 / 0.16); padding-left: 2rem; }
   .time-item { position: relative; padding-bottom: 4.5rem; opacity: 0.42; transition: opacity 400ms ease; }
+  .time-item[data-short] { padding-bottom: 2rem; }
   .time-item:last-child { padding-bottom: 0; }
+  .time-more summary { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 600; color: var(--color-charcoal); cursor: pointer; list-style: none; }
+  .time-more summary::-webkit-details-marker { display: none; }
+  .time-more summary i { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1.5px solid var(--color-brass); border-radius: 50%; font-family: var(--font-serif); font-size: 0.9375rem; font-weight: 700; line-height: 1; color: var(--color-brass); transition: background-color 160ms ease, color 160ms ease; }
+  .time-more:is([open], :hover) summary i { background: var(--color-brass); color: var(--color-ivory); }
+  .time-more > ul { margin-top: 0.25rem; }
   .time-item::before { content: ""; position: absolute; left: calc(-2rem - 5px); top: 0.25rem; width: 9px; height: 9px; border-radius: 999px; background: var(--color-ivory); border: 1px solid rgb(237 230 214 / 0.5); transition: background-color 300ms ease, box-shadow 300ms ease; }
-  .time-item[data-on] { opacity: 1; }
+  .time-item:is([data-on], :hover, :focus-within, :has([open])) { opacity: 1; }
   .time-item[data-on]::before { background: var(--color-brass); border-color: var(--color-brass); box-shadow: 0 0 0 4px rgb(201 164 92 / 0.18), 0 0 14px rgb(201 164 92 / 0.6); }
   @media (max-width: 1023px) {
     .time-year, .time-left .time-bar { display: none; }

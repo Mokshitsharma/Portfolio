@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { currentRole, formatRange, internships, mainRole } from '../../data/experience';
+import type { ExternalLink } from '../../data/types';
 import { education } from '../../data/profile';
 
 // "Let's go back in time": the job, the internships and the degree, newest first. A large year on the left counts
 // back as each entry on the right reaches the middle of the screen, with the entry's dates and a progress line.
+// The short internships show only their title, with an "i" button that opens what was done there.
 
-interface Stop { key: string; year: string; when: string; title: string; org: string; points: string[]; areas?: string[]; href?: string }
+interface Stop { key: string; year: string; when: string; title: string; org: string; points: string[]; areas?: string[]; href?: string; short?: boolean; proof?: ExternalLink[] }
 
 const stops: Stop[] = [
   {
@@ -19,12 +21,30 @@ const stops: Stop[] = [
   },
   ...internships
     .filter((r) => r.summary || r.terms || r.proof)
-    .map((r) => ({ key: r.id, year: r.start.slice(0, 4), when: formatRange(r.start, r.end), title: r.title, org: r.org, points: r.summary ? [r.summary] : [] })),
+    .map((r) => ({ key: r.id, year: r.start.slice(0, 4), when: formatRange(r.start, r.end), title: r.title, org: r.org, points: r.work ?? [], areas: r.workAreas, short: r.id !== 'E03', proof: r.proof })),
   {
     key: 'education', year: education.years.slice(0, 4), when: education.years, title: education.degree,
     org: education.school, points: [`${education.grade}.`],
   },
 ];
+
+function Points({ x }: { x: Stop }) {
+  return (
+    <>
+      {x.points.length > 0 && (
+        <ul className="mt-3 space-y-1.5">
+          {x.points.map((t, n) => (
+            <li key={t} className="ui flex gap-2 text-charcoal/80">
+              <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-charcoal/50" aria-hidden />
+              <span>{x.areas && <strong className="font-semibold text-charcoal">{x.areas[n]}. </strong>}{t}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {x.proof?.map((p) => <a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer" className="ui mt-2 inline-flex min-h-11 items-center font-semibold text-charcoal"><span className="link">{p.label}</span><span className="sr-only">, opens in a new tab</span></a>)}
+    </>
+  );
+}
 
 export default function BackInTime() {
   const [at, setAt] = useState(0);
@@ -57,15 +77,13 @@ export default function BackInTime() {
         </div>
         <ol className="time-list">
           {stops.map((x, i) => (
-            <li key={x.key} ref={(el) => { items.current[i] = el; }} data-i={i} data-on={i === at || undefined} className="time-item">
+            <li key={x.key} ref={(el) => { items.current[i] = el; }} data-i={i} data-on={i === at || undefined} data-short={x.short || undefined} className="time-item">
               <p className="font-sans text-[0.8125rem] font-semibold text-charcoal/60">{x.when}</p>
               <h3 className="mt-1 font-sans text-[1.3rem] font-semibold leading-tight text-charcoal">{x.title}</h3>
               <p className="ui text-brass">{x.org}</p>
-              {x.points.length > 0 && (
-                <ul className="mt-3 space-y-1.5">
-                  {x.points.map((t, n) => <li key={t} className="ui flex gap-2 text-charcoal/80"><span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-charcoal/50" aria-hidden /><span>{x.areas && <strong className="font-semibold text-charcoal">{x.areas[n]}. </strong>}{t}</span></li>)}
-                </ul>
-              )}
+              {x.short
+                ? <details className="time-more"><summary><i aria-hidden>i</i>What I did<span className="sr-only"> as {x.title} at {x.org}</span></summary><Points x={x} /></details>
+                : <Points x={x} />}
               {x.href && <Link to={x.href} className="ui mt-3 inline-block font-semibold text-charcoal"><span className="link">How the platform works</span></Link>}
             </li>
           ))}

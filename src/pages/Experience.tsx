@@ -35,7 +35,7 @@ function InternshipRow({ r }: { r: Role }) {
         <p className="ui mt-1 text-slate">{[r.type, r.terms].filter(Boolean).join('. ')}</p>
         {r.summary && <p className="mt-3 max-w-xl">{r.summary}</p>}
       </div>
-      <div>{r.proof ? <Links links={r.proof} /> : <span className="ui text-slate">No document linked</span>}</div>
+      <div>{r.proof ? <Links links={r.proof} /> : null}</div>
     </li>
   );
 }
@@ -83,7 +83,7 @@ export default function Experience() {
           <div className="lg:pt-16">
             <h3 className="label text-slate">What I built</h3>
             <ul className="mt-4 divide-y divide-seam border-y border-seam">
-              {mainRole.work!.map((w) => <li key={w} className="ui py-3 text-[1.0625rem] text-charcoal">{w}</li>)}
+              {mainRole.work!.map((w, n) => <li key={w} className="ui py-3 text-[1.0625rem] text-charcoal"><strong className="font-semibold">{mainRole.workAreas![n]}. </strong>{w}</li>)}
             </ul>
             <h3 className="label mt-10 text-slate">Read more</h3>
             <ul className="mt-3 space-y-2">
