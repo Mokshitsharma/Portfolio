@@ -3,6 +3,7 @@ import { heroPhoto } from '../../data/profile';
 import { aboutRoles } from '../../data/home';
 import { useReducedMotion } from '../../hooks/useScrollScene';
 import CardArc from './CardArc';
+import HeroGuide from './HeroGuide';
 import Snow from './Snow';
 
 // The opening screen: my name on the left, a card that flips through my roles on the right, and my photo standing at
@@ -37,7 +38,10 @@ export default function CinemaStory() {
       <Snow still={reduced} />
       <div className="cine-intro shell">
         <div className="cine-head">
-          <h1 id="hero-title" className="cine-name"><span className="cine-hi">Hi, I’m </span><span>Mokshit </span><span>Sharma.</span></h1>
+          <div className="cine-title">
+            <h1 id="hero-title" className="cine-name"><span className="cine-hi">Hi, I’m </span><span>Mokshit </span><span>Sharma.</span></h1>
+            <HeroGuide still={reduced} />
+          </div>
         </div>
         <div className="cine-right">
           <p className="cine-iam">I am <FlipRoles still={reduced} /></p>

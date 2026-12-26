@@ -94,6 +94,17 @@ export default function Launcher() {
 
   useEffect(() => setMenu(false), [pathname]);
 
+  // While the guide on the opening screen is in view, the orb in the corner stays away: one Naman at a time.
+  const [guide, setGuide] = useState(false);
+  useEffect(() => {
+    setGuide(false);
+    const el = document.getElementById('hero-guide');
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setGuide(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
+
   function close() {
     setOpen(false);
     (opener.current as HTMLElement | null)?.focus?.();
@@ -107,7 +118,7 @@ export default function Launcher() {
 
   return (
     <>
-      {!open && (
+      {!open && !guide && (
         <div className="orb-dock">
           {hint && !menu && (
             <div className="orb-hint" role="status">

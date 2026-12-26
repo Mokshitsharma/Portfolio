@@ -560,10 +560,20 @@
   .cine-glow { position: absolute; inset: 0; background: radial-gradient(34% 52% at 50% 78%, rgb(201 164 92 / 0.34), transparent 72%), radial-gradient(50% 40% at 10% 90%, rgb(143 181 154 / 0.08), transparent 70%); pointer-events: none; }
   .cine-intro { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
   .cine-head { position: absolute; left: var(--gut); top: 4rem; bottom: 0; width: min(27rem, 34vw); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 5svh; }
+  .cine-title { position: relative; font-size: clamp(2.6rem, min(5.8vw, 12svh), 6rem); }
+  .cine-name { font-size: 1em; }
   .cine-name span { display: block; }
+  /* Naman, the guide, beside "Hi, I'm". */
+  .guide { position: absolute; left: 1.32em; top: 0.52em; translate: 0 -100%; display: flex; align-items: flex-end; gap: 0.7rem; }
+  .guide-orb { flex: none; width: 4.25rem; height: 4.6rem; pointer-events: auto; cursor: pointer; border-radius: 999px; }
+  .guide .orb-face { translate: var(--look, 0 0); transition: translate 120ms ease-out; }
+  .guide stop { transition: stop-color 600ms ease; }
+  .guide .orb-light { transition: fill 600ms ease; }
+  .guide-says { position: relative; width: 12.5rem; margin-bottom: 1.6rem; padding: 0.6rem 0.8rem 0.7rem; border-radius: 0.9rem 0.9rem 0.9rem 0.2rem; background: #f3eee2; color: #16201b; font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.35; letter-spacing: 0; }
+  .guide-says b { display: block; margin-bottom: 0.1rem; font-size: 0.75rem; font-weight: 650; color: #7a5710; }
   .cine-name .cine-hi { margin-bottom: 0.35em; font-size: 0.42em; font-weight: 300; line-height: 1; letter-spacing: -0.02em; color: color-mix(in srgb, var(--color-charcoal) 65%, transparent); }
   .cine-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; color: var(--color-charcoal); pointer-events: none; }
-  .cine-name { margin-top: 0.75rem; font-family: var(--font-sans); font-stretch: 110%; font-weight: 400; letter-spacing: -0.035em; line-height: 0.95; font-size: clamp(2.6rem, min(5.8vw, 12svh), 6rem); color: var(--color-charcoal); }
+  .cine-name { margin-top: 0; font-family: var(--font-sans); font-stretch: 110%; font-weight: 400; letter-spacing: -0.035em; line-height: 0.95; color: var(--color-charcoal); }
   .cine-iam { margin-top: 1.25rem; font-family: var(--font-sans); font-stretch: 110%; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(1.1rem, 1.75vw, 1.7rem); color: rgb(237 230 214 / 0.55); display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
   .flip { position: relative; display: inline-block; perspective: 600px; }
   .flip-rings { position: absolute; left: 0.6rem; right: 0.6rem; top: -0.45rem; height: 0.9rem; z-index: 2; background: radial-gradient(circle at 50% 50%, transparent 0 2.5px, #b9b3a5 2.6px 3.6px, transparent 3.7px) 0 0 / 1rem 0.9rem repeat-x; }
@@ -585,11 +595,15 @@
   @media (max-width: 899px) {
     /* Phones: one column, the photo below the buttons. On short screens it is cropped at the bottom, never squeezed. */
     .cine-stage { display: flex; flex-direction: column; }
-    .cine-intro { position: relative; inset: auto; display: flex; flex-direction: column; align-items: flex-start; padding-top: 5.5rem; }
+    .cine-intro { position: relative; inset: auto; display: flex; flex-direction: column; align-items: flex-start; padding-top: 8.25rem; }
     .cine-head { display: contents; }
     .cine-right { position: static; width: auto; margin-top: 1rem; }
     .cine-right .cine-iam { flex-direction: row; align-items: center; gap: 0.6rem; }
-    .cine-name { font-size: min(10.8vw, 4.5rem); white-space: nowrap; }
+    .cine-title { font-size: min(10.8vw, 4.5rem); }
+    .cine-name { white-space: nowrap; }
+    .guide { left: 1.9em; top: 0.75em; }
+    .guide-orb { width: 3.4rem; height: 3.7rem; }
+    .guide-says { width: auto; max-width: min(12.5rem, 100vw - 11.5rem); margin-bottom: 1rem; font-size: 0.8125rem; }
     .cine-name span { display: inline; }
     .cine-name .cine-hi { display: block; font-size: 0.6em; }
     .cine-iam { font-size: clamp(1.25rem, 5.6vw, 1.75rem); }
@@ -598,13 +612,20 @@
     .cine-head, .cine-right { padding-bottom: 0; }
     .arc { --w: 52vw; --r: 260vw; --half: 74deg; top: 1rem; }
     @media (max-height: 760px) {
-      .cine-intro { padding-top: 4.75rem; }
+      .cine-intro { padding-top: 7.75rem; }
     }
   }
   @media (prefers-reduced-motion: no-preference) {
     .arc li { animation: arc-run 114s linear infinite; animation-delay: calc(-114s * var(--i) / var(--n)); }
     .arc:hover li { animation-play-state: paused; }
     @keyframes arc-run { from { transform: rotate(calc(-1 * var(--half))); } to { transform: rotate(var(--half)); } }
+    .guide-orb { animation: guide-bounce 1.5s infinite; transform-origin: 50% 100%; }
+    .guide-says { animation: guide-says 420ms cubic-bezier(.2,.8,.3,1.15); transform-origin: 0 100%; }
+    @keyframes guide-bounce {
+      0%, 100% { transform: scale(1.07, 0.92); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
+      45% { transform: translateY(-0.95rem) scale(0.97, 1.04); animation-timing-function: cubic-bezier(.6,0,.8,.45); }
+    }
+    @keyframes guide-says { from { opacity: 0; transform: scale(0.7); } }
     .cine-pop { animation: pop-up 900ms 250ms both; }
     @keyframes pop-up {
       0% { transform: translateY(105%) scale(0.86); animation-timing-function: cubic-bezier(.16,.84,.3,1); }
