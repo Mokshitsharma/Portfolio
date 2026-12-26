@@ -28,19 +28,25 @@ const LINES: Record<string, { tag: string; line: string; name?: string }> = {
   'dairy-collection-manager': { tag: 'Every litre. Every rupee.', line: 'The daily register of a milk centre: fat-based rates, supplier accounts and settlements.' },
 };
 
-export interface Act { slug: string; name: string; tag: string; line: string; links: ExternalLink[]; page?: string }
+export interface Act { slug: string; name: string; tag: string; line: string; links: { label: string; href: string }[]; page?: string }
 
-const WORD: Record<ExternalLink['kind'], string> = { demo: 'Live demo', site: 'Live site', repo: 'Code', store: 'App', document: 'Document' };
-const ORDER: ExternalLink['kind'][] = ['demo', 'site', 'store', 'repo', 'document'];
-// Something to try comes first, then the code; a video goes last.
-const place = (l: ExternalLink) => (/video/i.test(l.label) ? 9 : ORDER.indexOf(l.kind));
+// Demo videos that live next to the code.
+const VIDEO: Record<string, string> = {
+  naman: 'https://github.com/Mokshitsharma/Naman/blob/HEAD/media/naman-v0.14.mp4',
+  dociq: 'https://github.com/Mokshitsharma/docIQ/blob/HEAD/media/docIQ_demo.mp4',
+  voicedesk: 'https://github.com/Mokshitsharma/VoiceDesk/blob/HEAD/docs/media/voicedesk_trial_en.mp4',
+};
 
 function act(slug: string): Act {
   const p = projectBySlug(slug);
   if (!p) throw new Error(`showcase: no project "${slug}"`);
-  const links = [...p.links]
-    .sort((a, b) => place(a) - place(b))
-    .map((l) => ({ ...l, label: l.label.startsWith('Demo and') ? 'Demo and design' : l.kind === 'store' ? l.label.replace(/^Movigo /, '').replace(/ on (the )?/, ', ') : /video/i.test(l.label) ? 'Video' : WORD[l.kind] }));
+  // The product itself first, then a demo video, then the code. With nothing to open, the code leads.
+  const isVideo = (l: ExternalLink) => /video/i.test(l.label);
+  const live = p.links.filter((l) => (l.kind === 'demo' || l.kind === 'site') && !isVideo(l)).map((l) => ({ label: 'Live link', href: l.href }));
+  const apps = p.links.filter((l) => l.kind === 'store' && /Google Play/.test(l.label)).map((l) => ({ label: /Driver/.test(l.label) ? 'Driver app' : 'Customer app', href: l.href }));
+  const film = VIDEO[slug] ?? p.links.find(isVideo)?.href;
+  const code = p.links.filter((l) => l.kind === 'repo').map((l) => ({ label: slug === 'naman' ? 'Showcase on GitHub' : live.length ? 'Code' : 'Code on GitHub', href: l.href }));
+  const links = [...live, ...apps, ...(film ? [{ label: 'Demo video', href: film }] : []), ...code];
   const { tag, line, name } = LINES[slug];
   return { slug, name: name ?? p.name, tag, line, links, page: p.caseStudy ? `/projects/${slug}` : undefined };
 }
@@ -49,7 +55,7 @@ export const topActs = ['naman', 'settleai', 'molbhav', 'sensei-ai', 'movigo'].m
 
 export const showcase = [
   { id: 'agents', title: 'AI agents', note: 'Software that gets the job done by itself', acts: ['naman', 'settleai', 'toolforge', 'leadscout'] },
-  { id: 'voice', title: 'Voice AI', note: 'You talk, it talks back', acts: ['molbhav', 'voicedesk'] },
+  { id: 'voice', title: 'Voice AI', note: 'You talk, it talks back', acts: ['molbhav', 'voicedesk', 'naman'] },
   { id: 'llm', title: 'Language models', note: 'Reading, checking and explaining', acts: ['dociq', 'ganitguru-exam', 'ai-brand-assistant', 'disaster-response-agent'] },
   { id: 'ml', title: 'Machine learning and data', note: 'Predictions with their reasons', acts: ['sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'job-market-tracker'] },
   { id: 'systems', title: 'Full-stack systems', note: 'Real products, end to end', acts: ['movigo', 'routecore', 'system-design-atlas', 'refera', 'hyperlocal-marketplace', 'dairy-collection-manager'] },
