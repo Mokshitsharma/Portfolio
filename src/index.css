@@ -525,6 +525,19 @@
   .orb-dock { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
   .orb-button { width: 4.25rem; height: 4.25rem; border-radius: 999px; padding: 0.1rem; background: transparent; filter: drop-shadow(0 10px 14px rgb(22 32 43 / 0.25)); }
   .orb-button:focus-visible { outline-offset: 4px; }
+  /* The spots Naman hops between. Phones use the two bottom corners. */
+  .orb-dock { pointer-events: none; }
+  .orb-dock > * { pointer-events: auto; }
+  .orb-dock[data-spot="bl"] { right: auto; left: max(1rem, env(safe-area-inset-left)); align-items: flex-start; }
+  /* Inner pages keep "Back to the doors" in the bottom-left corner: Naman stands above it. */
+  .orb-dock[data-spot="bl"][data-inner] { bottom: 5rem; }
+  @media (min-width: 900px) { .orb-dock[data-spot="mr"] { bottom: 42svh; } }
+  .orb-button stop { transition: stop-color 600ms ease; }
+  .pet-says { width: auto; max-width: min(15rem, calc(100vw - 2rem)); margin: 0; border-radius: 0.9rem 0.9rem 0.2rem 0.9rem; box-shadow: 0 18px 34px -16px rgb(0 0 0 / 0.8); }
+  .orb-dock[data-spot="bl"] .pet-says { border-radius: 0.9rem 0.9rem 0.9rem 0.2rem; }
+  .pet-says b { padding-right: 3.5rem; }
+  .pet-hush { position: absolute; right: 0; top: 0; min-height: 2rem; padding: 0 0.8rem; font-size: 0.75rem; color: #55605a; text-decoration: underline; text-underline-offset: 0.2em; }
+  .pet-hush:hover { color: #16201b; }
   .orb-menu { width: min(20rem, calc(100vw - 2rem)); padding: 0.9rem; background: var(--color-white); border: 1px solid var(--color-seam); box-shadow: 0 20px 40px -24px rgb(22 32 43 / 0.45); }
   .orb-q { width: 100%; text-align: left; padding: 0.55rem 0.7rem; border: 1px solid var(--color-seam); background: var(--color-ivory); font-family: var(--font-sans); font-size: 0.875rem; color: var(--color-charcoal); }
   .orb-q:hover, .orb-q:focus-visible { border-color: var(--color-charcoal); }
@@ -620,6 +633,8 @@
     .arc:hover li { animation-play-state: paused; }
     @keyframes arc-run { from { transform: rotate(calc(-1 * var(--half))); } to { transform: rotate(var(--half)); } }
     .guide-orb { animation: guide-bounce 1.5s infinite; transform-origin: 50% 100%; }
+    .orb-dock[data-spot] .pet-says { transform-origin: 100% 100%; animation-delay: 700ms; animation-fill-mode: backwards; }
+    .orb-dock[data-spot="bl"] .pet-says { transform-origin: 0 100%; }
     .guide-says { animation: guide-says 420ms cubic-bezier(.2,.8,.3,1.15); transform-origin: 0 100%; }
     @keyframes guide-bounce {
       0%, 100% { transform: scale(1.07, 0.92); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
@@ -759,17 +774,10 @@
   .back-doors:hover, .back-doors:focus-visible { border-color: var(--color-charcoal); }
 
   /* The note that points at the assistant when the site opens */
-  .orb-hint { position: relative; width: min(19rem, calc(100vw - 5rem)); margin-right: 2.4rem; padding: 1rem 1.1rem; border-radius: 14px; background: var(--color-white); border: 1px solid rgb(201 164 92 / 0.55); box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.95); }
-  .orb-hint-arrow { position: absolute; right: -2.9rem; bottom: -3rem; width: 3.4rem; height: 3.4rem; fill: none; stroke: var(--color-brass); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .orb-button[data-hint] { border-radius: 999px; animation: orb-ring 1.8s ease-out infinite; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .time-year { animation: year-in 520ms cubic-bezier(.2,.7,.2,1); }
   @keyframes year-in { from { opacity: 0; transform: translateY(0.18em); filter: blur(6px); } }
   .call-dot { animation: call-pulse 2s ease-in-out infinite; }
   @keyframes call-pulse { 50% { opacity: 0.45; } }
-  .orb-hint { animation: hint-in 600ms cubic-bezier(.2,.7,.2,1); }
-  @keyframes hint-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
-  @keyframes orb-ring { 0% { box-shadow: 0 0 0 0 rgb(201 164 92 / 0.55); } 100% { box-shadow: 0 0 0 18px rgb(201 164 92 / 0); } }
 }
-@media (prefers-reduced-motion: reduce) { .orb-button[data-hint] { animation: none; box-shadow: 0 0 0 3px var(--color-brass); } }
