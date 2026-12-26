@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { onOpenAssistant, openAssistant } from './bus';
 import { ASSISTANT } from './config';
@@ -6,9 +6,10 @@ import { projectBySlug } from '../data/projects';
 import NamanOrb from '../components/NamanOrb';
 import { useReducedMotion } from '../hooks/useScrollScene';
 import { remarksFor, type Remark } from './pet';
+import { useRoam } from './useRoam';
 
-// Naman, the site's pet and the assistant's way in, on every page. It follows the visitor: at each new section or
-// page it jumps to another spot at the edge of the window and makes a remark (pet.ts). Tapping it offers questions
+// Naman, the site's pet and the assistant's way in, on every page. It follows the visitor: it flies from section
+// to section with the scroll (useRoam.ts) and makes a remark at each one (pet.ts). Tapping it offers questions
 // for the section in view; choosing one (or "Ask anything") opens the side panel with that question. "Hush" keeps
 // it quiet and still for the rest of the visit. The panel's code loads on first open.
 const Assistant = lazy(() => import('./Assistant'));
@@ -39,12 +40,10 @@ function useSection() {
 }
 
 const HUSH_KEY = 'naman-hush';
-const SPOTS = ['br', 'bl', 'mr'] as const;
 
-/** Where Naman stands and what it is saying. A place has one or two remarks; each is said once, from a new spot. */
+/** What Naman is saying. A place has one or two remarks, and each is said once. */
 function usePet(pathname: string, section: string, present: boolean) {
   const [hushed, setHushed] = useState(false);
-  const [spot, setSpot] = useState(0);
   const [remark, setRemark] = useState<Remark | null>(null);
   const said = useRef(new Set<string>());
   useEffect(() => { try { setHushed(sessionStorage.getItem(HUSH_KEY) === '1'); } catch { /* storage blocked: it may talk */ } }, []);
@@ -57,8 +56,6 @@ function usePet(pathname: string, section: string, present: boolean) {
       const at = 700 + i * 11000;
       timers.push(window.setTimeout(() => {
         said.current.add(x.text);
-        // The contact card has its buttons on the left, so Naman keeps to the right there.
-        setSpot((n) => (section === 'contact' && pathname === '/' ? 0 : (n + 1) % SPOTS.length));
         setRemark(x);
       }, at));
       timers.push(window.setTimeout(() => setRemark(null), at + 7500));
@@ -68,32 +65,9 @@ function usePet(pathname: string, section: string, present: boolean) {
   const hush = () => {
     setHushed(true);
     setRemark(null);
-    setSpot(0);
     try { sessionStorage.setItem(HUSH_KEY, '1'); } catch { /* fine */ }
   };
-  return { spot: SPOTS[spot], remark, hush, quiet: () => setRemark(null) };
-}
-
-/** Carries the orb from its old spot to the new one in a hop. */
-function useHop(orb: RefObject<HTMLButtonElement | null>, spot: string, present: boolean) {
-  const reduced = useReducedMotion();
-  const last = useRef<{ x: number; y: number } | null>(null);
-  useLayoutEffect(() => {
-    const el = orb.current;
-    if (!el) { last.current = null; return; }
-    const r = el.getBoundingClientRect();
-    const from = last.current ?? (() => { const g = document.getElementById('hero-guide')?.getBoundingClientRect(); return g ? { x: g.left, y: Math.max(-90, g.top) } : null; })();
-    last.current = { x: r.left, y: r.top };
-    if (!from || reduced || (from.x === r.left && from.y === r.top)) return;
-    const dx = from.x - r.left;
-    const dy = from.y - r.top;
-    el.animate([
-      { transform: `translate(${dx}px, ${dy}px) scale(1.1, 0.86)`, easing: 'cubic-bezier(.2,.6,.4,1)' },
-      { transform: `translate(${dx * 0.5}px, ${Math.min(dy, 0) - 130}px) scale(0.94, 1.08)`, offset: 0.5, easing: 'cubic-bezier(.6,0,.8,.5)' },
-      { transform: 'translate(0, 0) scale(1.12, 0.82)', offset: 0.86 },
-      { transform: 'none' },
-    ], { duration: 850 });
-  }, [spot, present, reduced]);
+  return { remark, hushed, hush, quiet: () => setRemark(null) };
 }
 
 export default function Launcher() {
@@ -120,21 +94,13 @@ export default function Launcher() {
 
   useEffect(() => setMenu(false), [pathname]);
 
-  // While the guide on the opening screen is in view, the orb in the corner stays away: one Naman at a time.
-  const [guide, setGuide] = useState(false);
-  useEffect(() => {
-    setGuide(false);
-    const el = document.getElementById('hero-guide');
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setGuide(e.isIntersecting));
-    io.observe(el);
-    return () => io.disconnect();
-  }, [pathname]);
-
-  const present = !open && !guide;
-  const { spot, remark, hush, quiet } = usePet(pathname, section, present && !menu);
-  const orb = useRef<HTMLButtonElement>(null);
-  useHop(orb, spot, present);
+  const dock = useRef<HTMLDivElement>(null);
+  const sky = useRef<HTMLCanvasElement>(null);
+  const [out, setOut] = useState(false);
+  const { remark, hushed, hush, quiet } = usePet(pathname, section, out && !open && !menu);
+  // While Naman is still the guide on the opening screen, the travelling one stays hidden: one Naman at a time.
+  const flying = useRoam(dock, sky, { pathname, reduced: useReducedMotion(), hushed, frozen: menu });
+  useEffect(() => setOut(flying), [flying]);
 
   function close() {
     setOpen(false);
@@ -149,8 +115,8 @@ export default function Launcher() {
 
   return (
     <>
-      {present && (
-        <div className="orb-dock" data-spot={spot} data-inner={pathname !== '/' || undefined}>
+      <canvas ref={sky} className="orb-sky" aria-hidden />
+      <div ref={dock} className="orb-dock" data-away={!out || open || undefined}>
           {remark && !menu && (
             <div key={remark.text} className="guide-says pet-says">
               <b>Naman says</b>{remark.text}
@@ -168,11 +134,10 @@ export default function Launcher() {
               </ul>
             </div>
           )}
-          <button ref={orb} type="button" className="orb-button" aria-expanded={menu} aria-label={menu ? 'Close suggested questions' : `${ASSISTANT.open}: suggested questions`} onClick={() => { quiet(); setMenu((m) => !m); }}>
+          <button type="button" className="orb-button" data-talk={!!remark || undefined} aria-expanded={menu} aria-label={menu ? 'Close suggested questions' : `${ASSISTANT.open}: suggested questions`} onClick={() => { quiet(); setMenu((m) => !m); }}>
             <NamanOrb mode={menu ? 'happy' : remark?.mode ?? 'waiting'} className="h-full w-full" />
           </button>
-        </div>
-      )}
+      </div>
       {open && (
         <Suspense fallback={null}>
           <Assistant key={question} initial={question} onClose={close} />
