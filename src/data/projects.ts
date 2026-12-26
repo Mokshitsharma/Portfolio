@@ -252,6 +252,12 @@ const allProjects: Project[] = [
     stack: ['Python', 'OpenStreetMap', 'BeautifulSoup', 'Gemini', 'SQL'], links: [gh('leadscout')],
   },
   {
+    id: 'P77', slug: 'molbhav', name: 'MolBhav', category: 'voice', also: ['agents'], maturity: 'deployed', period: 'Dec 2026',
+    summary: 'A voice bargaining coach for Indian shoppers in 10 Indian languages, Hinglish and English. Practise against a shopkeeper who bluffs, see afterwards which “final” prices were bluffs, then get help in a real shop. Built on Sarvam AI for the Sarvam Year-End Hackathon.',
+    stack: ['Next.js', 'TypeScript', 'Sarvam AI', 'Vercel'],
+    links: [gh('molbhav'), { label: 'Live demo', href: 'https://molbhav-six.vercel.app', kind: 'demo' }, { label: 'Video', href: 'https://youtu.be/sLsf9yYDIbo', kind: 'demo' }],
+  },
+  {
     id: 'P76', slug: 'ganitguru-exam', name: 'GanitGuru Exam', category: 'llm', maturity: 'working', period: 'Dec 2026',
     summary: 'An AI maths teacher for CBSE classes 6 to 8. It solves a question step by step, finds the first wrong step in the student’s working and explains it in English or Hindi. Teacher mode gives step marks and sends copies to a review queue.',
     stack: ['Python', 'FastAPI', 'OCR', 'pytest'], links: [gh('Ganitguru')], tests: '801 passing pytest tests.',
@@ -366,7 +372,7 @@ export const firstSentence = (text: string) => {
 };
 
 // AI/ML work leads everywhere projects are listed; software and product work comes after it.
-const LEAD = ['sensei-ai', 'cricxai', 'naman', 'toolforge', 'settleai', 'dociq', 'voicedesk', 'voicedesk-bargain', 'ai-brand-assistant', 'ai-business-analytics', 'customer-churn-xai'];
+const LEAD = ['sensei-ai', 'cricxai', 'naman', 'toolforge', 'settleai', 'dociq', 'molbhav', 'voicedesk', 'voicedesk-bargain', 'ai-brand-assistant', 'ai-business-analytics', 'customer-churn-xai'];
 const AREA: Record<string, number> = { ml: 0, agents: 1, llm: 2, voice: 3, data: 4, learning: 5, systems: 6 };
 const rank = (x: Project) => {
   const i = LEAD.indexOf(x.slug);

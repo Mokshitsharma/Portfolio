@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 
 // Naman's flight. Its place on the screen follows the scroll: every section has a resting spot at the edge of the
 // window, and while a boundary between two sections crosses the middle of the screen, Naman flies the curve between
-// their spots, shedding glitter and snow. When scrolling stops midway it carries on to the nearer spot, so it never
+// their spots, shedding snow. When scrolling stops midway it carries on to the nearer spot, so it never
 // rests on the text. On the home page the flight starts from the guide beside "Hi, I'm".
 // Positions are written straight to the element, so nothing re-renders while it flies.
 
@@ -11,16 +11,15 @@ interface P { x: number; y: number }
 
 const SIZE = 68;
 const EDGE = 16;
-// Gold and white glitter, pale blue snow.
-const GLITTER = ['#ffe9b0', '#f4c95d', '#ffffff', '#c9a45c'];
-const SNOW = ['#ffffff', '#dcecff'];
+const SNOW = ['#ffffff', '#ffffff', '#dcecff'];
 const EVERY = 7; // one flake for this many pixels of flight
 const MOST = 320;
-interface Flake { x: number; y: number; vx: number; vy: number; born: number; life: number; size: number; star: boolean; colour: string; phase: number }
+interface Flake { x: number; y: number; vx: number; vy: number; born: number; life: number; size: number; colour: string; phase: number }
 
 // The contact card has its buttons on the left, so Naman rests on the right there.
 const HOME: [string, Spot][] = [
-  ['about', 'mr'], ['results', 'gate'], ['doors', 'bl'], ['projects', 'br'], ['experience', 'bl'], ['certifications', 'mr'],
+  ['about', 'mr'], ['results', 'gate'], ['top-projects', 'br'], ['projects', 'mr'], ['show-agents', 'bl'],
+  ['show-voice', 'br'], ['show-llm', 'bl'], ['show-ml', 'br'], ['show-systems', 'bl'], ['doors', 'br'], ['experience', 'bl'], ['certifications', 'mr'],
   ['skills', 'bl'], ['testimonials', 'br'], ['more', 'bl'], ['contact', 'br'],
 ];
 
@@ -104,21 +103,12 @@ export function useRoam(dock: RefObject<HTMLDivElement | null>, sky: RefObject<H
         // Thrown off quickly, slowed by the air, then falling with a sway.
         const push = 1 - Math.exp(-t * 3);
         const x = f.x + f.vx * push + Math.sin(t * 2.4 + f.phase) * 9 * t;
-        const y = f.y + f.vy * push + (f.star ? 26 : 44) * t * t * 0.6 + 10 * t;
+        const y = f.y + f.vy * push + 16 * t * t + 14 * t;
         g.fillStyle = f.colour;
-        if (f.star) {
-          const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(t * 7 + f.phase));
-          const a = f.size * (0.6 + 0.4 * twinkle) * Math.min(1, left * 2);
-          const b = a * 0.2;
-          g.globalAlpha = Math.min(1, left * 1.8) * twinkle;
-          g.beginPath();
-          g.moveTo(x, y - a); g.quadraticCurveTo(x + b * 0.4, y - b * 0.4, x + a, y); g.quadraticCurveTo(x + b * 0.4, y + b * 0.4, x, y + a);
-          g.quadraticCurveTo(x - b * 0.4, y + b * 0.4, x - a, y); g.quadraticCurveTo(x - b * 0.4, y - b * 0.4, x, y - a);
-          g.fill();
-        } else {
-          g.globalAlpha = Math.min(1, left * 1.6) * 0.85;
-          g.beginPath(); g.arc(x, y, f.size * 0.3, 0, 6.283); g.fill();
-        }
+        // Near flakes are soft and large, far ones small and sharp.
+        if (f.size > 5) { g.globalAlpha = Math.min(1, left * 1.6) * 0.25; g.beginPath(); g.arc(x, y, f.size * 0.9, 0, 6.283); g.fill(); }
+        g.globalAlpha = Math.min(1, left * 1.6) * 0.9;
+        g.beginPath(); g.arc(x, y, f.size * 0.5, 0, 6.283); g.fill();
       }
       g.globalAlpha = 1;
     };
@@ -161,15 +151,13 @@ export function useRoam(dock: RefObject<HTMLDivElement | null>, sky: RefObject<H
         for (; owed >= 1; owed--) {
           if (flakes.length >= MOST) continue;
           const k = Math.random();
-          const star = Math.random() < 0.6;
-          const set = star ? GLITTER : SNOW;
           flakes.push({
             x: from.x + vx * k + SIZE / 2 + (Math.random() - 0.5) * SIZE * 0.7,
             y: from.y + vy * k + SIZE / 2 + (Math.random() - 0.5) * SIZE * 0.7,
             vx: (Math.random() - 0.5) * 50 - (vx / step) * 18,
             vy: (Math.random() - 0.5) * 50 - (vy / step) * 18,
-            born: now, life: 900 + Math.random() * 1100, size: 4 + Math.random() * Math.random() * 11, star,
-            colour: set[Math.floor(Math.random() * set.length)], phase: Math.random() * 6.283,
+            born: now, life: 1100 + Math.random() * 1400, size: 2.4 + Math.random() * Math.random() * 6.5,
+            colour: SNOW[Math.floor(Math.random() * SNOW.length)], phase: Math.random() * 6.283,
           });
         }
       }

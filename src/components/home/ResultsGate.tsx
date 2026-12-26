@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { clamp01, mix, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
 
 // An arched gate comes down over the section before it (`children`): round at the top, straight at the sides. It
-// stops as an open gateway, never shut, and sends out four arrows, each landing on one top result. The section
+// stops as an open gateway and sends out four arrows, each landing on one top result. Then its two flaps swing shut
+// and the whole wall rises, leaving the black stage of the project show. The section
 // underneath stays still while the gate closes in, and dims as the gateway takes its final size.
 // Everything follows the scroll and is written straight to the elements. With reduced motion the end state is shown.
 
@@ -13,6 +14,8 @@ const RESULTS = [
   { value: '83.3%', unit: 'accuracy', text: 'Sensei’s next-day price targets, baseline 63.8%. 58 NSE stocks, cross-validated.', to: '/projects/sensei-ai', link: 'See Sensei' },
   { value: '18%', unit: 'more sales', text: 'On average, for the 12+ clients I served at Kangaroo Software.', to: '/experience', link: 'See my experience' },
 ];
+
+const RESULTS_END = 0.7;
 
 /** The gateway: a half circle of radius `a` around (x, y) standing on straight sides down to `base`. */
 const arch = (x: number, y: number, a: number, base: number) => `M${x - a} ${base}V${y}A${a} ${a} 0 0 1 ${x + a} ${y}V${base}`;
@@ -27,13 +30,19 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
   const wall = useRef<SVGPathElement>(null);
   const frame = useRef<SVGGElement>(null);
   const floor = useRef<SVGPathElement>(null);
+  const flaps = useRef<(SVGGElement | null)[]>([]);
+  const lift = useRef<HTMLDivElement>(null);
   const lines = useRef<(SVGPathElement | null)[]>([]);
   const heads = useRef<(SVGPathElement | null)[]>([]);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
 
-  const draw = (p: number) => {
+  // The results take the first part of the scroll, closing and lifting the gate the rest.
+  const draw = (whole: number) => {
+    const p = clamp01(whole / RESULTS_END);
+    const shut = seg(whole, 0.73, 0.85);
+    const rise = seg(whole, 0.87, 1);
     const box = stage.current;
-    if (!box || !back.current || !plate.current || !wall.current || !frame.current || !floor.current) return;
+    if (!box || !back.current || !plate.current || !wall.current || !frame.current || !floor.current || !lift.current) return;
     const w = box.clientWidth;
     const h = box.clientHeight;
     const wide = w >= 900;
@@ -66,7 +75,24 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
     back.current.style.opacity = `${seg(p, 0.26, 0.48)}`;
     plate.current.style.width = `${a1 * 2 - (wide ? 40 : 14)}px`;
     plate.current.style.transform = `translate(${x}px, ${wide ? y1 + a1 * 0.1 : (y1 + base1) / 2 - a1 * 0.25}px) translate(-50%, -50%)`;
-    plate.current.style.opacity = `${seg(p, 0.46, 0.56)}`;
+    plate.current.style.opacity = `${seg(p, 0.46, 0.56) * (1 - seg(whole, 0.72, 0.77))}`;
+    // The flaps hang on the sides of the opening and swing in to meet in the middle.
+    flaps.current.forEach((g, i) => {
+      if (!g) return;
+      const side = i ? 1 : -1;
+      g.style.visibility = shut > 0 ? 'visible' : 'hidden';
+      g.setAttribute('transform', `translate(${x + side * a1} ${base1}) skewY(${side * (1 - shut) * 14}) scale(${(-side * shut * a1) / 100} ${a1 / 100})`);
+      const tall = ((base1 - y1) / a1) * 100;
+      const [leaf, shade, ribs, ring] = g.children;
+      const d = `M0 0V${-tall}A100 100 0 0 1 100 ${-tall - 100}V0Z`;
+      leaf.setAttribute('d', d);
+      shade.setAttribute('d', d);
+      (shade as SVGElement).style.opacity = `${(1 - shut) * 0.7}`;
+      ribs.setAttribute('d', `M16 -10V${-tall + 4}A84 84 0 0 1 90 ${-tall - 82}V-10ZM16 ${-tall * 0.34}H90M16 ${-tall * 0.72}H90`);
+      ring.setAttribute('transform', `translate(80 ${-tall * 0.52})`);
+    });
+    back.current.toggleAttribute('data-dark', shut >= 1);
+    lift.current.style.transform = `translateY(${-rise * 104}%)`;
     box.toggleAttribute('data-shut', p >= 0.5);
 
     at.forEach((c, i) => {
@@ -100,7 +126,7 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
   useScrollScene(track, draw, !reduced);
   useEffect(() => {
     if (!reduced) return;
-    const still = () => draw(1);
+    const still = () => draw(RESULTS_END);
     still();
     window.addEventListener('resize', still);
     return () => window.removeEventListener('resize', still);
@@ -119,9 +145,9 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
   const reveal = () => {
     const el = track.current;
     if (!el || reduced) return;
-    const end = el.getBoundingClientRect().top + window.scrollY + el.offsetHeight - window.innerHeight;
-    const p = clamp01(1 - (end - window.scrollY) / (el.offsetHeight - window.innerHeight));
-    if (p < 0.9) window.scrollTo({ top: end, behavior: 'instant' });
+    const start = el.getBoundingClientRect().top + window.scrollY;
+    const end = start + (el.offsetHeight - window.innerHeight) * RESULTS_END;
+    if (Math.abs(end - window.scrollY) > window.innerHeight * 0.25) window.scrollTo({ top: end, behavior: 'instant' });
   };
 
   return (
@@ -130,7 +156,14 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
       <section ref={track} id="results" data-section="results" aria-labelledby="results-title" className="gate-track">
         <div ref={stage} className="gate-stage">
           <div ref={back} className="gate-back" aria-hidden />
+          <div ref={lift} className="gate-lift">
           <svg className="gate-art" aria-hidden>
+            {[0, 1].map((i) => (
+              <g key={i} ref={(el) => { flaps.current[i] = el; }} className="gate-flap" style={{ visibility: 'hidden' }}>
+                <path className="gate-leaf" /><path className="gate-shade" /><path className="gate-ribs" />
+                <g><circle r="3" className="gate-stud" /><circle cy="8" r="7" className="gate-ring" /></g>
+              </g>
+            ))}
             <path ref={wall} className="gate-wall" fillRule="evenodd" />
             <g ref={frame} className="gate-frame">
               <path className="gate-band" /><path className="gate-joints" /><path className="gate-edge" /><path className="gate-edge" />
@@ -153,6 +186,7 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
     </div>
