@@ -1,9 +1,9 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { clamp01, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
 import type { Act } from '../../data/showcase';
 
-// A black stage lit from the left and the right, with three posters on it: the project in the light, and its two
+// A black stage lit from the left and the right, with three framed screens on it: the project in the light, and its two
 // neighbours tilted at the sides. Scrolling moves everything one place to the left; the row goes round in a circle,
 // so both sides are always filled. Below the middle poster are the name, tag line and links. With `list`, the names
 // of all the projects stay on screen, in one row when there are few and split to the left and right of the stage
@@ -62,7 +62,9 @@ export default function Spotlight({ id, section, title, acts, list = false, open
       const shown = clamp01((1.5 - far) * 2) * (far < 0.5 ? clamp01(enter * 1.6) : clamp01(enter * 2.4 - 1.2));
       card.style.opacity = `${shown}`;
       card.style.visibility = shown <= 0.01 ? 'hidden' : 'visible';
-      card.style.filter = `brightness(${1 - near * 0.5})`;
+      card.style.filter = `brightness(${1 - near * 0.42})`;
+      // The light slides over the metal and the glass as the card turns, and its near edge shows.
+      card.style.setProperty('--turn', `${(Math.sign(d) * near).toFixed(3)}`);
       // Each slide is its own layer, so the order is set on the slide.
       const slide = slides.current[i];
       if (slide) slide.style.zIndex = `${10 - Math.round(far * 4)}`;
@@ -74,6 +76,15 @@ export default function Spotlight({ id, section, title, acts, list = false, open
     const n = Math.round(pos);
     if (n !== nowRef.current) { nowRef.current = n; setNow(n); }
   }, !reduced);
+
+  // The images start loading two screens before the stage arrives, so no frame is ever seen empty.
+  const [soon, setSoon] = useState(false);
+  useEffect(() => {
+    if (!track.current) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSoon(true); io.disconnect(); } }, { rootMargin: '200% 0px' });
+    io.observe(track.current);
+    return () => io.disconnect();
+  }, []);
 
   const go = (i: number) => {
     const el = track.current;
@@ -103,7 +114,10 @@ export default function Spotlight({ id, section, title, acts, list = false, open
           {acts.map((a, i) => (
             <article key={a.slug} ref={(el) => { slides.current[i] = el; }} className="spot-slide">
               <div ref={(el) => { cards.current[i] = el; }} className="spot-card" style={{ visibility: i || opening ? 'hidden' : undefined }} onClick={now === i || reduced ? undefined : () => go(i)}>
-                <img src={`/images/posters/${a.slug}.webp`} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+                <div className="spot-frame">
+                  <img src={`/images/posters/${a.slug}.webp`} alt="" width={1280} height={720} loading={soon ? 'eager' : 'lazy'} decoding="async" />
+                </div>
+                <div className="spot-mirror" aria-hidden><div className="spot-frame"><img src={`/images/posters/${a.slug}.webp`} alt="" width={1280} height={720} loading={soon ? 'eager' : 'lazy'} decoding="async" /></div></div>
               </div>
               <div ref={(el) => { texts.current[i] = el; }} className="spot-text" style={{ visibility: i || opening ? 'hidden' : undefined }}>
                 <h4>{a.name}</h4>

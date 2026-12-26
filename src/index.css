@@ -624,10 +624,25 @@
   .spot-names button[aria-current] { color: var(--color-brass); font-weight: 650; }
   .spot-slides { position: relative; flex: 1; min-height: 0; perspective: 1500px; }
   .spot-slide { --card: min(62svh, 36rem, 100%); position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 var(--gut) 1.25rem; text-align: center; pointer-events: none; transform-style: preserve-3d; }
-  .spot-card { width: var(--card); aspect-ratio: 16 / 9; border-radius: 0.8rem; overflow: hidden; pointer-events: auto; will-change: transform; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 30px 70px -20px rgb(255 236 190 / 0.38); }
-  .spot-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .spot-card { --turn: 0; position: relative; width: var(--card); pointer-events: auto; will-change: transform; }
+  /* Brushed aluminium: fine vertical grain over a band of light that moves as the card turns. The stacked shadows are
+     the thickness of the metal, on the side that faces the viewer. */
+  .spot-frame { position: relative; padding: clamp(5px, 1.1svh, 10px); border-radius: 14px;
+    background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, rgb(0 0 0 / 0.06) 1px 2px, transparent 2px 4px), linear-gradient(100deg, #4b4f54, #a9aeb3 14%, #f3f5f6 26%, #8f949a 40%, #5d6166 56%, #c9cdd1 72%, #eceeef 80%, #6b6f75);
+    background-size: auto, 220% 100%; background-position: 0 0, calc(50% + var(--turn) * 45%) 0;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(0 0 0 / 0.55), inset 1px 0 0 rgb(255 255 255 / 0.5), inset -1px 0 0 rgb(0 0 0 / 0.35),
+      calc(var(--turn) * -1.5px) 1px 0 #8b9096, calc(var(--turn) * -3px) 2px 0 #73787d, calc(var(--turn) * -4.5px) 3px 0 #5c6065, calc(var(--turn) * -6px) 4px 0 #45494d, calc(var(--turn) * -7.5px) 5px 0 #2c2f32; }
+  .spot-frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: #0c0e11; }
+  /* The glass: a dark lip where it meets the metal, and a slanted glare. */
+  .spot-frame::after { content: ""; position: absolute; inset: clamp(5px, 1.1svh, 10px); border-radius: 6px; pointer-events: none; box-shadow: inset 0 0 0 1px #000, inset 0 2px 6px rgb(0 0 0 / 0.8), 0 1px 0 rgb(255 255 255 / 0.45);
+    background: linear-gradient(112deg, transparent 30%, rgb(255 255 255 / 0.13) 38%, rgb(255 255 255 / 0.05) 49%, transparent 49.5%) calc(50% + var(--turn) * 60%) 0 / 200% 100% no-repeat; }
+  /* Where it stands: a dark contact line, then its reflection in the polished floor. */
+  .spot-mirror { position: absolute; left: 0; right: 0; top: calc(100% + 7px); height: 24%; overflow: hidden; pointer-events: none; opacity: 0.42; mask-image: linear-gradient(#000, transparent 88%); }
+  .spot-mirror .spot-frame { transform: scaleY(-1); filter: blur(1.2px); box-shadow: none; }
+  .spot-card::before { content: ""; position: absolute; z-index: 1; left: 1%; right: 1%; top: calc(100% + 1px); height: 12px; border-radius: 50%; background: #000; filter: blur(4px); pointer-events: none; }
+  .spot-card::after { content: ""; position: absolute; z-index: -1; inset: 6% -5% -9%; border-radius: 40px; background: rgb(0 0 0 / 0.85); filter: blur(26px); pointer-events: none; }
   .spot-text { display: flex; flex-direction: column; align-items: center; width: 100%; pointer-events: auto; }
-  .spot-slide h4 { margin-top: 1.4rem; font-family: var(--font-sans); font-size: clamp(1.5rem, min(5svh, 8.4vw), 3rem); font-weight: 550; letter-spacing: -0.03em; line-height: 1.05; }
+  .spot-slide h4 { position: relative; margin-top: clamp(1.6rem, 5.6svh, 3.2rem); font-family: var(--font-sans); font-size: clamp(1.5rem, min(5svh, 8.4vw), 3rem); font-weight: 550; letter-spacing: -0.03em; line-height: 1.05; }
   .spot-tag { margin-top: 0.4rem; font-family: var(--font-sans); font-size: clamp(1.0625rem, 2.5svh, 1.375rem); font-weight: 500; color: var(--color-brass); text-wrap: balance; }
   .spot-line { margin-top: 0.5rem; max-width: 35rem; font-size: 1.0625rem; line-height: 1.5; color: rgb(255 255 255 / 0.76); text-wrap: balance; }
   .spot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
@@ -663,6 +678,7 @@
   .spot[data-still] .spot-stage { position: static; height: auto; padding-bottom: 4rem; }
   .spot[data-still] .spot-slides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 3.5rem 1.5rem; margin-top: 2rem; }
   .spot[data-still] .spot-slide { --card: 100%; position: static; justify-content: flex-start; padding: 0 1rem; }
+  .spot[data-still] .spot-mirror { height: 12%; }
   .spot[data-still] :is(.spot-card, .spot-text) { visibility: visible !important; transform: none !important; opacity: 1 !important; filter: none !important; }
   .spot[data-still] .spot-lights { display: none; }
   .spot[data-still] .spot-names.is-split { position: static; }
