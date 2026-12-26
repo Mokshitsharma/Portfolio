@@ -571,7 +571,7 @@
   .cine-pop { position: relative; transform-origin: 50% 100%; }
   /* Video-style cards on an arc: each one turns about a far point below the page, so together they form the curve.
      The top of the arc sits level with the head, and the photo hides whichever card is behind it. */
-  .arc { --w: min(16vw, 28svh); --r: 160vw; --half: 31.4deg; position: absolute; left: 50%; top: 0; }
+  .arc { --w: min(16vw, 28svh); --r: 160vw; --half: 34.5deg; position: absolute; left: 50%; top: 0; }
   .arc li { position: absolute; left: calc(var(--w) / -2); top: 0; width: var(--w); transform-origin: 50% var(--r); transform: rotate(calc(var(--half) * (2 * var(--i) / var(--n) - 1))); }
   .arc-card { display: block; color: var(--color-charcoal); text-decoration: none; pointer-events: auto; transition: translate 200ms ease; }
   .arc-card:hover { translate: 0 -0.6rem; }
@@ -596,14 +596,14 @@
     .cine-me { position: relative; inset: auto; margin-top: auto; padding-top: 1rem; }
     .cine-me img { height: auto; width: min(84vw, 24rem); }
     .cine-head, .cine-right { padding-bottom: 0; }
-    .arc { --w: 52vw; --r: 260vw; --half: 61.6deg; top: 1rem; }
+    .arc { --w: 52vw; --r: 260vw; --half: 74deg; top: 1rem; }
     @media (max-height: 760px) {
       .cine-intro { padding-top: 4.75rem; }
     }
       .cine-cap { justify-content: flex-start; padding-top: 6.5rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .arc li { animation: arc-run 104s linear infinite; animation-delay: calc(-104s * var(--i) / var(--n)); }
+    .arc li { animation: arc-run 114s linear infinite; animation-delay: calc(-114s * var(--i) / var(--n)); }
     .arc:hover li { animation-play-state: paused; }
     @keyframes arc-run { from { transform: rotate(calc(-1 * var(--half))); } to { transform: rotate(var(--half)); } }
     .cine-pop { animation: pop-up 900ms 250ms both; }
