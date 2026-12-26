@@ -6,6 +6,7 @@ import { projectBySlug } from '../data/projects';
 import NamanOrb from '../components/NamanOrb';
 import { useReducedMotion } from '../hooks/useScrollScene';
 import { remarksFor, type Remark } from './pet';
+import { useGaze } from './useGaze';
 import { useRoam } from './useRoam';
 
 // Naman, the site's pet and the assistant's way in, on every page. It follows the visitor: it flies from section
@@ -30,8 +31,12 @@ function useSection() {
   useEffect(() => {
     const els = [...document.querySelectorAll<HTMLElement>('[data-section]')];
     if (!els.length) return;
+    // Two sections can share the middle (the gate closes over About), and then the later one is on top.
+    const here = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setSection((e.target as HTMLElement).dataset.section!);
+      for (const e of entries) if (e.isIntersecting) here.add(e.target); else here.delete(e.target);
+      const top = els.filter((el) => here.has(el)).pop();
+      if (top) setSection(top.dataset.section!);
     }, { rootMargin: '-45% 0px -45% 0px' });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -49,7 +54,8 @@ function usePet(pathname: string, section: string, present: boolean) {
   useEffect(() => { try { setHushed(sessionStorage.getItem(HUSH_KEY) === '1'); } catch { /* storage blocked: it may talk */ } }, []);
   useEffect(() => {
     setRemark(null);
-    if (!present || hushed) return;
+    // On a phone the four results fill the screen, so Naman says nothing over them.
+    if (!present || hushed || (section === 'results' && window.innerWidth < 900)) return;
     const timers: number[] = [];
     // A short wait, so scrolling quickly past a section does not set it off.
     remarksFor(pathname, section).filter((x) => !said.current.has(x.text)).forEach((x, i) => {
@@ -99,7 +105,9 @@ export default function Launcher() {
   const [out, setOut] = useState(false);
   const { remark, hushed, hush, quiet } = usePet(pathname, section, out && !open && !menu);
   // While Naman is still the guide on the opening screen, the travelling one stays hidden: one Naman at a time.
-  const flying = useRoam(dock, sky, { pathname, reduced: useReducedMotion(), hushed, frozen: menu });
+  const reduced = useReducedMotion();
+  useGaze(!reduced);
+  const flying = useRoam(dock, sky, { pathname, reduced, hushed, frozen: menu });
   useEffect(() => setOut(flying), [flying]);
 
   function close() {

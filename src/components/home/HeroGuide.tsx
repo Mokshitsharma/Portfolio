@@ -31,23 +31,6 @@ export default function HeroGuide({ still }: { still: boolean }) {
     return () => { io.disconnect(); window.clearInterval(timer); };
   }, [still, touched]);
 
-  // The eyes follow the pointer.
-  useEffect(() => {
-    if (still) return;
-    const look = (e: PointerEvent) => {
-      const el = box.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + 34);
-      const dy = e.clientY - (r.top + 34);
-      const d = Math.hypot(dx, dy) || 1;
-      const reach = Math.min(1, d / 200) * 14;
-      el.style.setProperty('--look', `${(dx / d) * reach}px ${(dy / d) * reach}px`);
-    };
-    window.addEventListener('pointermove', look, { passive: true });
-    return () => window.removeEventListener('pointermove', look);
-  }, [still]);
-
   const now = touched ? { mode: 'happy' as OrbMode, text: 'Hehe, that tickles! Click to chat with me.' } : SAYS[i];
   return (
     <div ref={box} id="hero-guide" className="guide">

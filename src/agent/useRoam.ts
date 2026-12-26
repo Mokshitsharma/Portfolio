@@ -1,34 +1,28 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { orbColour } from '../components/NamanOrb';
 
 // Naman's flight. Its place on the screen follows the scroll: every section has a resting spot at the edge of the
 // window, and while a boundary between two sections crosses the middle of the screen, Naman flies the curve between
-// their spots, leaving a coloured tail. When scrolling stops midway it carries on to the nearer spot, so it never
+// their spots, shedding glitter and snow. When scrolling stops midway it carries on to the nearer spot, so it never
 // rests on the text. On the home page the flight starts from the guide beside "Hi, I'm".
 // Positions are written straight to the element, so nothing re-renders while it flies.
 
-type Spot = 'br' | 'bl' | 'mr';
+type Spot = 'br' | 'bl' | 'mr' | 'gate';
 interface P { x: number; y: number }
 
 const SIZE = 68;
 const EDGE = 16;
-const TAIL_MS = 750;
-const TAIL = [orbColour.waiting, orbColour.listening, orbColour.working, '#f472b6', orbColour.thinking];
+// Gold and white glitter, pale blue snow.
+const GLITTER = ['#ffe9b0', '#f4c95d', '#ffffff', '#c9a45c'];
+const SNOW = ['#ffffff', '#dcecff'];
+const EVERY = 7; // one flake for this many pixels of flight
+const MOST = 320;
+interface Flake { x: number; y: number; vx: number; vy: number; born: number; life: number; size: number; star: boolean; colour: string; phase: number }
 
 // The contact card has its buttons on the left, so Naman rests on the right there.
 const HOME: [string, Spot][] = [
-  ['about', 'mr'], ['doors', 'bl'], ['projects', 'br'], ['experience', 'bl'], ['certifications', 'mr'],
+  ['about', 'mr'], ['results', 'gate'], ['doors', 'bl'], ['projects', 'br'], ['experience', 'bl'], ['certifications', 'mr'],
   ['skills', 'bl'], ['testimonials', 'br'], ['more', 'bl'], ['contact', 'br'],
 ];
-
-/** The tail's colour after `d` pixels of flight, blending from one state colour to the next. */
-const RGB = TAIL.map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
-function shade(d: number) {
-  const k = d / 110;
-  const a = RGB[Math.floor(k) % RGB.length];
-  const b = RGB[(Math.floor(k) + 1) % RGB.length];
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * (k % 1))).join(' ')})`;
-}
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -36,6 +30,8 @@ function place(spot: Spot, inner: boolean): P {
   const right = innerWidth - SIZE - EDGE;
   const low = innerHeight - SIZE - EDGE;
   if (spot === 'bl') return { x: EDGE, y: inner ? low - 60 : low }; // above "Back to the doors" on inner pages
+  // Among the four results: standing in the gateway, or beside it on a phone.
+  if (spot === 'gate') return innerWidth >= 900 ? { x: innerWidth / 2 - SIZE / 2, y: innerHeight * 0.9 - SIZE } : { x: right, y: innerHeight / 2 - SIZE / 2 };
   if (spot === 'mr' && innerWidth >= 900) return { x: right, y: innerHeight * 0.5 };
   return { x: right, y: low };
 }
@@ -57,7 +53,8 @@ export function useRoam(dock: RefObject<HTMLDivElement | null>, sky: RefObject<H
     let raf = 0;
     let last = 0;
     let scrolled = performance.now();
-    let trail: { x: number; y: number; t: number; d: number }[] = [];
+    let flakes: Flake[] = [];
+    let owed = 0;
     let isOut: boolean | null = null;
 
     const goal = (idle: boolean): { p: P; home: boolean } => {
@@ -100,32 +97,27 @@ export function useRoam(dock: RefObject<HTMLDivElement | null>, sky: RefObject<H
       if (c.width !== Math.round(innerWidth * k) || c.height !== Math.round(innerHeight * k)) { c.width = Math.round(innerWidth * k); c.height = Math.round(innerHeight * k); }
       g.setTransform(k, 0, 0, k, 0, 0);
       g.clearRect(0, 0, innerWidth, innerHeight);
-      trail = trail.filter((q) => now - q.t < TAIL_MS);
-      // The soft glow first, cut square so its pieces do not overlap; then a solid core that fades by getting thinner.
-      g.lineCap = 'butt';
-      g.globalAlpha = 0.2;
-      for (let i = 1; i < trail.length; i++) {
-        const a = trail[i - 1];
-        const b = trail[i];
-        g.strokeStyle = shade(b.d);
-        g.lineWidth = 44 * (1 - (now - b.t) / TAIL_MS) + 2;
-        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-      }
-      g.lineCap = 'round';
-      for (let i = 1; i < trail.length; i++) {
-        const a = trail[i - 1];
-        const b = trail[i];
-        const life = 1 - (now - b.t) / TAIL_MS;
-        g.strokeStyle = shade(b.d);
-        g.globalAlpha = 1;
-        g.lineWidth = 24 * life * life + 0.5;
-        g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-        // Sparks that drift off the tail.
-        if (i % 4 === 0) {
-          const s = Math.sin(b.d * 12.9);
-          g.fillStyle = g.strokeStyle;
-          g.globalAlpha = life;
-          g.beginPath(); g.arc(b.x + s * (1 - life) * 46, b.y + (1 - life) * 34, 3.2 * life, 0, 6.283); g.fill();
+      flakes = flakes.filter((f) => now - f.born < f.life);
+      for (const f of flakes) {
+        const t = (now - f.born) / 1000;
+        const left = 1 - (now - f.born) / f.life;
+        // Thrown off quickly, slowed by the air, then falling with a sway.
+        const push = 1 - Math.exp(-t * 3);
+        const x = f.x + f.vx * push + Math.sin(t * 2.4 + f.phase) * 9 * t;
+        const y = f.y + f.vy * push + (f.star ? 26 : 44) * t * t * 0.6 + 10 * t;
+        g.fillStyle = f.colour;
+        if (f.star) {
+          const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(t * 7 + f.phase));
+          const a = f.size * (0.6 + 0.4 * twinkle) * Math.min(1, left * 2);
+          const b = a * 0.2;
+          g.globalAlpha = Math.min(1, left * 1.8) * twinkle;
+          g.beginPath();
+          g.moveTo(x, y - a); g.quadraticCurveTo(x + b * 0.4, y - b * 0.4, x + a, y); g.quadraticCurveTo(x + b * 0.4, y + b * 0.4, x, y + a);
+          g.quadraticCurveTo(x - b * 0.4, y + b * 0.4, x - a, y); g.quadraticCurveTo(x - b * 0.4, y - b * 0.4, x, y - a);
+          g.fill();
+        } else {
+          g.globalAlpha = Math.min(1, left * 1.6) * 0.85;
+          g.beginPath(); g.arc(x, y, f.size * 0.3, 0, 6.283); g.fill();
         }
       }
       g.globalAlpha = 1;
@@ -161,14 +153,28 @@ export function useRoam(dock: RefObject<HTMLDivElement | null>, sky: RefObject<H
       const angle = Math.atan2(vy, vx);
       el.style.transform = `translate3d(${next.x}px, ${next.y}px, 0)`;
       el.style.setProperty('--fly', step > 0.6 ? `rotate(${angle}rad) scale(${1 + lean}, ${1 - lean}) rotate(${-angle}rad)` : 'none');
-      el.dataset.side = next.x + SIZE / 2 < innerWidth / 2 ? 'left' : 'right';
+      const off = next.x + SIZE / 2 - innerWidth / 2;
+      el.dataset.side = Math.abs(off) < 40 && innerWidth >= 900 ? 'middle' : off < 0 ? 'left' : 'right';
       el.toggleAttribute('data-moving', gap > 24);
-      if (!reduced && nowOut && step > 1.2) {
-        const d = (trail[trail.length - 1]?.d ?? 0) + step;
-        trail.push({ x: next.x + SIZE / 2, y: next.y + SIZE / 2, t: now, d });
+      if (!reduced && nowOut && step > 0.8) {
+        owed += step / EVERY;
+        for (; owed >= 1; owed--) {
+          if (flakes.length >= MOST) continue;
+          const k = Math.random();
+          const star = Math.random() < 0.6;
+          const set = star ? GLITTER : SNOW;
+          flakes.push({
+            x: from.x + vx * k + SIZE / 2 + (Math.random() - 0.5) * SIZE * 0.7,
+            y: from.y + vy * k + SIZE / 2 + (Math.random() - 0.5) * SIZE * 0.7,
+            vx: (Math.random() - 0.5) * 50 - (vx / step) * 18,
+            vy: (Math.random() - 0.5) * 50 - (vy / step) * 18,
+            born: now, life: 900 + Math.random() * 1100, size: 4 + Math.random() * Math.random() * 11, star,
+            colour: set[Math.floor(Math.random() * set.length)], phase: Math.random() * 6.283,
+          });
+        }
       }
       if (!reduced) paint(now);
-      if (!there || !idle || trail.length) raf = requestAnimationFrame(tick);
+      if (!there || !idle || flakes.length) raf = requestAnimationFrame(tick);
       else last = 0;
     };
     const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
