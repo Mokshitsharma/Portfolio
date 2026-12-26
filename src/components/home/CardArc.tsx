@@ -1,23 +1,21 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 
-// Project cards, drawn like playing cards, that travel along an arc behind the photo without stopping. The suit
-// is the kind of work. Hovering holds them still. Screen readers and the keyboard use the projects page instead,
-// because these links keep moving.
+// Project cards, laid out like video cards (a wide thumbnail with the title under it), that travel along an arc
+// behind the photo without stopping. Hovering holds them still. Screen readers and the keyboard use the projects
+// page instead, because these links keep moving.
 
-const SUIT = { agents: '♠', data: '♦', ml: '♣', voice: '♥' } as const;
-
-const CARDS: { slug: string; name: string; suit: keyof typeof SUIT; big: string; text: string }[] = [
-  { slug: 'settleai', name: 'SettleAI', suit: 'agents', big: '50 of 50', text: 'altered receipts caught' },
-  { slug: 'sensei-ai', name: 'Sensei AI', suit: 'ml', big: '83.3%', text: 'next-day target accuracy, 63.8% baseline' },
-  { slug: 'voicedesk', name: 'VoiceDesk', suit: 'voice', big: '0', text: 'prices below the floor in 1M simulations' },
-  { slug: 'dociq', name: 'docIQ', suit: 'data', big: '98.3%', text: 'right passage in the top 5' },
-  { slug: 'naman', name: 'Naman', suit: 'agents', big: '12', text: 'job boards it applies on by itself' },
-  { slug: 'cricxai', name: 'CricXAI', suit: 'ml', big: '1.36M', text: 'real deliveries learned from' },
-  { slug: 'movigo', name: 'Movigo', suit: 'voice', big: '1K+', text: 'installs for each of two live apps' },
-  { slug: 'toolforge', name: 'ToolForge', suit: 'agents', big: '18 of 18', text: 'real API specs parsed' },
-  { slug: 'customer-churn-xai', name: 'Churn XAI', suit: 'ml', big: 'SHAP', text: 'plain-English reasons customers leave' },
-  { slug: 'job-market-tracker', name: 'Job Tracker', suit: 'data', big: 'Daily', text: 'job market data, collected and charted' },
+const CARDS = [
+  { slug: 'settleai', title: 'SettleAI: escrow for work AI agents hire people to do' },
+  { slug: 'sensei-ai', title: 'Sensei AI: stock calls you can check before you trust them' },
+  { slug: 'voicedesk', title: 'VoiceDesk: a voice agent that bargains like a shopkeeper' },
+  { slug: 'dociq', title: 'docIQ: ask your documents and see the page it came from' },
+  { slug: 'naman', title: 'Naman: my AI agent team that finds jobs and applies' },
+  { slug: 'cricxai', title: 'CricXAI: what to bowl next, learned from 1.36 million balls' },
+  { slug: 'movigo', title: 'Movigo: a live delivery marketplace, built from zero' },
+  { slug: 'toolforge', title: 'ToolForge: turns an API spec into tools AI agents can use' },
+  { slug: 'customer-churn-xai', title: 'Churn XAI: who will leave, why, and what to do about it' },
+  { slug: 'system-design-atlas', title: 'System Design Atlas: how Uber, Netflix and IRCTC work' },
 ];
 
 export default function CardArc() {
@@ -25,12 +23,9 @@ export default function CardArc() {
     <ul className="arc" aria-hidden style={{ '--n': CARDS.length } as CSSProperties}>
       {CARDS.map((c, i) => (
         <li key={c.slug} style={{ '--i': i } as CSSProperties}>
-          <Link to={`/projects/${c.slug}`} tabIndex={-1} className="arc-card" data-red={c.suit === 'voice' || c.suit === 'data' || undefined}>
-            <span className="arc-pip">{SUIT[c.suit]}</span>
-            <span className="arc-name">{c.name}</span>
-            <span className="arc-big">{c.big}</span>
-            <span className="arc-text">{c.text}</span>
-            <span className="arc-pip arc-pip-end">{SUIT[c.suit]}</span>
+          <Link to={`/projects/${c.slug}`} tabIndex={-1} className="arc-card">
+            <img src={`/images/thumbs/${c.slug}.webp`} alt="" width={640} height={360} />
+            <span className="arc-title">{c.title}</span>
           </Link>
         </li>
       ))}
