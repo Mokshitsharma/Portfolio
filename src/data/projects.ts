@@ -137,7 +137,7 @@ const allProjects: Project[] = [
   {
     id: 'P20', slug: 'customer-churn-eda', name: 'Customer churn analysis', category: 'ml', maturity: 'notebook', period: 'Oct 2025',
     summary: 'Exploratory analysis of the Telco customer churn dataset.', stack: ['Python', 'pandas', 'Jupyter'],
-    links: [gh('Customer-Churn-Prediction')], relation: 'First version of the churn project.',
+    links: [], relation: 'First version of the churn project.',
   },
   {
     id: 'P25', slug: 'finsight', name: 'FinSight', category: 'ml', maturity: 'working', period: 'Feb 2026',
@@ -147,12 +147,12 @@ const allProjects: Project[] = [
   {
     id: 'P28', slug: 'credit-card-default', name: 'Credit card default', category: 'ml', maturity: 'notebook', period: 'Oct 2025',
     summary: 'Default prediction on 30,000 UCI credit-card clients, comparing logistic regression, random forest and XGBoost.',
-    stack: ['Python', 'scikit-learn', 'XGBoost'], links: [gh('Credit-Card-Default')],
+    stack: ['Python', 'scikit-learn', 'XGBoost'], links: [],
   },
   {
     id: 'P29', slug: 'credit-card-fraud', name: 'Credit card fraud detection', category: 'ml', maturity: 'notebook', period: 'Oct 2025',
     summary: 'Fraud detection on a heavily imbalanced dataset with SMOTE and a random forest, judged on precision-recall rather than accuracy.',
-    stack: ['Python', 'scikit-learn', 'imbalanced-learn'], links: [gh('Credit-Card-Fraud-Detection')],
+    stack: ['Python', 'scikit-learn', 'imbalanced-learn'], links: [],
   },
   {
     id: 'P34', slug: 'kaggle-student-scores', name: 'Kaggle Playground: student scores', category: 'ml', maturity: 'notebook', period: 'Jan 2026',
@@ -165,31 +165,31 @@ const allProjects: Project[] = [
   },
   {
     id: 'P36', slug: 'product-recommender', name: 'Product recommender', category: 'ml', maturity: 'notebook', period: 'Oct 2025',
-    summary: 'Content-based recommendations for Amazon India products using TF-IDF and cosine similarity.', stack: ['Python', 'scikit-learn'], links: [gh('Product-Recommendation-System')],
+    summary: 'Content-based recommendations for Amazon India products using TF-IDF and cosine similarity.', stack: ['Python', 'scikit-learn'], links: [],
   },
   {
     id: 'P37', slug: 'house-price-regressor', name: 'Tabular regressor', category: 'ml', maturity: 'notebook', period: 'Aug 2025',
     summary: 'A reusable scikit-learn pipeline that compares linear regression with a random forest, keeps the lower-RMSE model and saves it.',
-    stack: ['Python', 'scikit-learn'], links: [gh('House-Price-Regression')],
+    stack: ['Python', 'scikit-learn'], links: [],
   },
   {
     id: 'P30', slug: 'spam-detector', name: 'Spam mail detector', category: 'ml', maturity: 'notebook', period: 'Aug 2025',
     summary: 'TF-IDF text classifier comparing multinomial naive Bayes with a linear SVM, with column auto-detection and demo data.',
-    stack: ['Python', 'scikit-learn'], links: [gh('Spam-Mail-Detector')],
+    stack: ['Python', 'scikit-learn'], links: [],
   },
   {
     id: 'P31', slug: 'sentiment-web-app', name: 'Sentiment web app', category: 'ml', maturity: 'notebook', period: 'Oct 2025',
     summary: 'Paste any text and get its polarity, subjectivity and a label. A single-file Flask app on TextBlob.',
-    stack: ['Python', 'Flask', 'TextBlob'], links: [gh('Reddit-Sentiment-Analysis')],
+    stack: ['Python', 'Flask', 'TextBlob'], links: [],
   },
   {
     id: 'P33', slug: 'moodmate', name: 'MoodMate', category: 'ml', maturity: 'prototype', period: 'Jul 2025',
-    summary: 'Facial emotion detection from a webcam or an uploaded image in a Streamlit app.', stack: ['Python', 'OpenCV', 'cvlib', 'Streamlit'], links: [gh('MoodMate')],
+    summary: 'Facial emotion detection from a webcam or an uploaded image in a Streamlit app.', stack: ['Python', 'OpenCV', 'cvlib', 'Streamlit'], links: [],
   },
   {
     id: 'P52', slug: 'face-attendance', name: 'Face attendance', category: 'ml', maturity: 'working', period: 'Aug 2025',
     summary: 'Register faces from a webcam, recognise them live, log attendance to SQLite and export reports by date range.',
-    stack: ['Python', 'face_recognition', 'OpenCV', 'SQLite'], links: [gh('Face-Attendance')],
+    stack: ['Python', 'face_recognition', 'OpenCV', 'SQLite'], links: [],
   },
 
   // Full-stack
@@ -264,20 +264,20 @@ const allProjects: Project[] = [
   {
     id: 'P55', slug: 'stock-cli', name: 'Indian stock lookup (terminal)', category: 'systems', maturity: 'notebook', period: 'Jan 2026',
     summary: 'Look up any NSE stock with ticker autocomplete: live price, fundamentals and shareholding.', stack: ['Python', 'yfinance', 'prompt_toolkit'],
-    links: [gh('Stock-Price-CLI')], relation: 'A Flask version also exists.',
+    links: [], relation: 'A Flask version also exists.',
   },
   {
     id: 'P56', slug: 'stock-website', name: 'Indian stock lookup (web)', category: 'systems', maturity: 'prototype', period: 'Jan 2025',
-    summary: 'Flask version of the NSE stock lookup.', stack: ['Python', 'Flask', 'yfinance'], links: [gh('Indian-Stock-Lookup')],
+    summary: 'Flask version of the NSE stock lookup.', stack: ['Python', 'Flask', 'yfinance'], links: [],
   },
   {
     id: 'P57', slug: 'whatsapp-greetings', name: 'WhatsApp greetings', category: 'systems', maturity: 'notebook', period: 'Aug 2025',
     summary: 'Reads contacts from Excel and sends personalised messages through WhatsApp Web.', stack: ['Python', 'pandas', 'pywhatkit'],
-    links: [gh('WhatsApp-Message-Automation')],
+    links: [],
   },
   {
     id: 'P58', slug: 'finance-tracker', name: 'Finance tracker', category: 'systems', maturity: 'notebook', period: 'Mar 2025',
-    summary: 'Command-line income and expense log with a running summary, using only the standard library.', stack: ['Python'], links: [gh('Finance-tracker')],
+    summary: 'Command-line income and expense log with a running summary, using only the standard library.', stack: ['Python'], links: [],
   },
 
   // Data and BI
@@ -296,16 +296,16 @@ const allProjects: Project[] = [
   },
   {
     id: 'P40', slug: 'paytm-dashboard', name: 'Paytm stock dashboard', category: 'data', maturity: 'notebook', period: 'Sep 2025',
-    summary: 'Four-stage ETL lining up Paytm’s share price with competitors and market events, feeding two Power BI dashboards.', stack: ['Python', 'yfinance', 'Power BI'], links: [gh('Paytm-stock-dashboard')],
+    summary: 'Four-stage ETL lining up Paytm’s share price with competitors and market events, feeding two Power BI dashboards.', stack: ['Python', 'yfinance', 'Power BI'], links: [],
   },
   {
     id: 'P41', slug: 'nifty50-dashboard', name: 'NIFTY 50 dashboard', category: 'data', maturity: 'notebook', period: 'Sep 2025',
     summary: 'Fundamentals and price history for all 50 constituents, modelled in Power BI.', stack: ['Python', 'pandas', 'yfinance', 'Power BI'],
-    links: [gh('NIFTY50-Dashboard')],
+    links: [],
   },
   {
     id: 'P42', slug: 'nifty50-live', name: 'NIFTY 50 live feed', category: 'data', maturity: 'notebook', period: 'Oct 2025',
-    summary: 'Polls prices and fundamentals for all 50 stocks every minute into sheets a dashboard can read.', stack: ['Python', 'yfinance'], links: [gh('NIFTY50-Live')],
+    summary: 'Polls prices and fundamentals for all 50 stocks every minute into sheets a dashboard can read.', stack: ['Python', 'yfinance'], links: [],
   },
   {
     id: 'P43', slug: 'zomato-sql', name: 'Zomato SQL analysis', category: 'data', maturity: 'notebook', period: 'Oct 2025',
@@ -318,15 +318,15 @@ const allProjects: Project[] = [
   // checked for exposed credentials.
   {
     id: 'P45', slug: 'bmw-sales', name: 'BMW sales analysis', category: 'data', maturity: 'notebook', period: 'Oct 2025',
-    summary: 'Exploratory analysis of worldwide BMW sales from 2010 to 2024 with a Power BI dashboard.', stack: ['pandas', 'Power BI'], links: [gh('BMW-sales-analysis')],
+    summary: 'Exploratory analysis of worldwide BMW sales from 2010 to 2024 with a Power BI dashboard.', stack: ['pandas', 'Power BI'], links: [],
   },
   {
     id: 'P46', slug: 'lamborghini-sales', name: 'Lamborghini sales BI', category: 'data', maturity: 'notebook', period: 'Nov 2025',
-    summary: 'BI on simulated dealership data: customers, vehicles, dealers and marketing campaigns.', stack: ['pandas', 'SQLite', 'Power BI'], links: [gh('Lamborghini-sales-analysis')],
+    summary: 'BI on simulated dealership data: customers, vehicles, dealers and marketing campaigns.', stack: ['pandas', 'SQLite', 'Power BI'], links: [],
   },
   {
     id: 'P47', slug: 'zudio-eda', name: 'Zudio retail analysis', category: 'data', maturity: 'notebook', period: 'Feb 2026',
-    summary: 'Exploratory analysis of Zudio sales data.', stack: ['pandas', 'Jupyter'], links: [gh('Zudio-Data-Analysis-EDA')], relation: 'An R version also exists.',
+    summary: 'Exploratory analysis of Zudio sales data.', stack: ['pandas', 'Jupyter'], links: [], relation: 'An R version also exists.',
   },
   {
     id: 'P48', slug: 'zudio-r', name: 'Zudio sales analytics in R', category: 'data', maturity: 'prototype', period: 'Mar 2026',
@@ -334,26 +334,26 @@ const allProjects: Project[] = [
   },
   {
     id: 'P49', slug: 'quick-commerce-inventory', name: 'Quick-commerce inventory', category: 'data', maturity: 'notebook', period: 'Jan 2026',
-    summary: 'Cleans Zepto inventory data and reports items running low.', stack: ['pandas'], links: [gh('Quick-Commerce-Inventory')],
+    summary: 'Cleans Zepto inventory data and reports items running low.', stack: ['pandas'], links: [],
   },
   {
     id: 'P50', slug: 'eda-toolkit', name: 'EDA script', category: 'data', maturity: 'notebook', period: 'Oct 2025',
     summary: 'Exploratory analysis for any CSV: summary statistics, bar and scatter charts and a correlation heatmap.', stack: ['pandas', 'matplotlib'],
-    links: [gh('EDA-with-pandas')],
+    links: [],
   },
 
   // Learning
   {
     id: 'P53', slug: 'face-detection', name: 'Face detection', category: 'learning', maturity: 'notebook', period: 'Feb 2025',
-    summary: 'Real-time webcam face detection with Haar cascades.', stack: ['Python', 'OpenCV'], links: [gh('Face-Detection')],
+    summary: 'Real-time webcam face detection with Haar cascades.', stack: ['Python', 'OpenCV'], links: [],
   },
   {
     id: 'P54', slug: 'motion-detection', name: 'Motion detection', category: 'learning', maturity: 'notebook', period: 'May 2025',
-    summary: 'Highlights moving objects with MOG2 background subtraction and contours.', stack: ['Python', 'OpenCV'], links: [gh('Motion-Detection')],
+    summary: 'Highlights moving objects with MOG2 background subtraction and contours.', stack: ['Python', 'OpenCV'], links: [],
   },
   {
     id: 'P38', slug: 'digit-classifier', name: 'Handwritten digit classifier', category: 'learning', maturity: 'notebook', period: 'Feb 2025',
-    summary: 'An SVM on scikit-learn’s digits dataset with visualised predictions.', stack: ['Python', 'scikit-learn'], links: [gh('Handwritten-Digit-Classifier')],
+    summary: 'An SVM on scikit-learn’s digits dataset with visualised predictions.', stack: ['Python', 'scikit-learn'], links: [],
   },
 ];
 
