@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 // rests on the text. On the home page the flight starts from the guide beside "Hi, I'm".
 // Positions are written straight to the element, so nothing re-renders while it flies.
 
-type Spot = 'br' | 'bl' | 'mr' | 'gate';
+type Spot = 'br' | 'bl' | 'mr' | 'top' | 'gate';
 interface P { x: number; y: number }
 
 const SIZE = 68;
@@ -18,8 +18,8 @@ interface Flake { x: number; y: number; vx: number; vy: number; born: number; li
 
 // The contact card has its buttons on the left, so Naman rests on the right there.
 const HOME: [string, Spot][] = [
-  ['about', 'mr'], ['results', 'gate'], ['top-projects', 'br'], ['projects', 'mr'], ['show-agents', 'bl'],
-  ['show-voice', 'br'], ['show-llm', 'bl'], ['show-ml', 'br'], ['show-systems', 'bl'], ['experience', 'br'], ['certifications', 'mr'],
+  ['about', 'mr'], ['results', 'gate'], ['top-projects', 'br'], ['projects', 'top'],
+  ['experience', 'br'], ['certifications', 'mr'],
   ['skills', 'bl'], ['testimonials', 'br'], ['more', 'bl'], ['contact', 'br'],
 ];
 
@@ -31,6 +31,7 @@ function place(spot: Spot, inner: boolean): P {
   if (spot === 'bl') return { x: EDGE, y: inner ? low - 60 : low }; // above "Back to home" on inner pages
   // Among the four results: standing in the gateway, or beside it on a phone.
   if (spot === 'gate') return innerWidth >= 900 ? { x: innerWidth / 2 - SIZE / 2, y: innerHeight * 0.9 - SIZE } : { x: right, y: innerHeight / 2 - SIZE / 2 };
+  if (spot === 'top' && innerWidth >= 900) return { x: right, y: 185 }; // beside the title, clear of the project names
   if (spot === 'mr' && innerWidth >= 900) return { x: right, y: innerHeight * 0.5 };
   return { x: right, y: low };
 }
@@ -72,7 +73,9 @@ export function useRoam(dock: RefObject<HTMLDivElement | null>, sky: RefObject<H
         at = g ? { x: g.left, y: Math.max(80, g.bottom - 74) } : place('br', false);
         stops = HOME.flatMap(([id, spot]) => {
           const el = document.getElementById(id);
-          return el ? [{ y: el.getBoundingClientRect().top + scrollY, spot }] : [];
+          // The project stage waits behind the gate; Naman leaves the gate only once it has risen.
+          const wait = id === 'top-projects' ? innerHeight * 0.55 : 0;
+          return el ? [{ y: el.getBoundingClientRect().top + scrollY + wait, spot }] : [];
         });
       }
       const mid = scrollY + innerHeight / 2;

@@ -2,10 +2,10 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { clamp01, mix, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
 
-// An arched gate comes down over the section before it (`children`): round at the top, straight at the sides. It
-// stops as an open gateway and sends out four arrows, each landing on one top result. Then its two flaps swing shut
-// and the whole wall rises, leaving the black stage of the project show. The section
-// underneath stays still while the gate closes in, and dims as the gateway takes its final size.
+// A plain opening with a round top closes in over the section before it (`children`): no frame, only a clean edge
+// and the light behind it. It stops, and four arrows leave it, each landing on one top result. Then two flat doors
+// slide shut inside the opening and the whole wall rises, showing the lit stage of the project show behind it. The section
+// underneath stays still while the opening closes in, and gives way to the light as it takes its final size.
 // Everything follows the scroll and is written straight to the elements. With reduced motion the end state is shown.
 
 const RESULTS = [
@@ -28,9 +28,10 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
   const back = useRef<HTMLDivElement>(null);
   const plate = useRef<HTMLDivElement>(null);
   const wall = useRef<SVGPathElement>(null);
-  const frame = useRef<SVGGElement>(null);
+  const glow = useRef<SVGPathElement>(null);
+  const lamp = useRef<SVGRadialGradientElement>(null);
   const floor = useRef<SVGPathElement>(null);
-  const flaps = useRef<(SVGGElement | null)[]>([]);
+  const doors = useRef<(SVGRectElement | null)[]>([]);
   const lift = useRef<HTMLDivElement>(null);
   const lines = useRef<(SVGPathElement | null)[]>([]);
   const heads = useRef<(SVGPathElement | null)[]>([]);
@@ -42,7 +43,7 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
     const shut = seg(whole, 0.73, 0.85);
     const rise = seg(whole, 0.87, 1);
     const box = stage.current;
-    if (!box || !back.current || !plate.current || !wall.current || !frame.current || !floor.current || !lift.current) return;
+    if (!box || !back.current || !plate.current || !wall.current || !glow.current || !lamp.current || !floor.current || !lift.current) return;
     const w = box.clientWidth;
     const h = box.clientHeight;
     const wide = w >= 900;
@@ -64,36 +65,31 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
     const base = mix(h * 1.35, base1, t);
     const shape = arch(x, y, a, base);
     wall.current.setAttribute('d', `M0 0H${w}V${h}H0Z${shape}Z`);
-    // The stone band sits outside the opening. It is broader while the gate is near.
-    const band = wide ? mix(58, 34, t) : mix(34, 20, t);
-    const [stone, joints, inner, outer] = frame.current.children;
-    for (const e of [stone, joints]) { e.setAttribute('d', arch(x, y, a + band / 2, base)); e.setAttribute('stroke-width', `${band}`); }
-    inner.setAttribute('d', shape);
-    outer.setAttribute('d', arch(x, y, a + band, base));
-    floor.current.setAttribute('d', `M${x - a - (wide ? 70 : 34)} ${base}H${x + a + (wide ? 70 : 34)}`);
-    floor.current.style.opacity = `${seg(p, 0.4, 0.5)}`;
-    back.current.style.opacity = `${seg(p, 0.26, 0.48)}`;
+    // The light behind reaches a little way over the wall and the floor, until the doors shut it in.
+    const light = seg(p, 0.34, 0.5) * (1 - shut);
+    glow.current.setAttribute('d', wall.current.getAttribute('d')!);
+    glow.current.style.opacity = `${light}`;
+    lamp.current.setAttribute('gradientTransform', `translate(${x} ${(y - a + base) / 2}) scale(${a * (wide ? 3 : 2.2)} ${(base - y + a) * 0.95})`);
+    const reach = wide ? h - base : 24;
+    floor.current.setAttribute('d', `M${x - a} ${base}H${x + a}L${x + a + reach * 0.9} ${base + reach}H${x - a - reach * 0.9}Z`);
+    floor.current.style.opacity = `${light}`;
+    back.current.style.opacity = `${seg(p, 0.3, 0.48)}`;
     plate.current.style.width = `${a1 * 2 - (wide ? 40 : 14)}px`;
     plate.current.style.transform = `translate(${x}px, ${wide ? y1 + a1 * 0.1 : (y1 + base1) / 2 - a1 * 0.25}px) translate(-50%, -50%)`;
     plate.current.style.opacity = `${seg(p, 0.46, 0.56) * (1 - seg(whole, 0.72, 0.77))}`;
-    // The flaps hang on the sides of the opening and swing in to meet in the middle.
-    flaps.current.forEach((g, i) => {
-      if (!g) return;
-      const side = i ? 1 : -1;
-      g.style.visibility = shut > 0 ? 'visible' : 'hidden';
-      g.setAttribute('transform', `translate(${x + side * a1} ${base1}) skewY(${side * (1 - shut) * 14}) scale(${(-side * shut * a1) / 100} ${a1 / 100})`);
-      const tall = ((base1 - y1) / a1) * 100;
-      const [leaf, shade, ribs, ring] = g.children;
-      const d = `M0 0V${-tall}A100 100 0 0 1 100 ${-tall - 100}V0Z`;
-      leaf.setAttribute('d', d);
-      shade.setAttribute('d', d);
-      (shade as SVGElement).style.opacity = `${(1 - shut) * 0.7}`;
-      ribs.setAttribute('d', `M16 -10V${-tall + 4}A84 84 0 0 1 90 ${-tall - 82}V-10ZM16 ${-tall * 0.34}H90M16 ${-tall * 0.72}H90`);
-      ring.setAttribute('transform', `translate(80 ${-tall * 0.52})`);
+    // The doors wait behind the wall on either side, and slide in to meet in the middle.
+    doors.current.forEach((d, i) => {
+      if (!d) return;
+      d.style.visibility = shut > 0 ? 'visible' : 'hidden';
+      d.setAttribute('x', `${i ? x + a1 * (1 - shut) : x - a1 * (2 - shut)}`);
+      d.setAttribute('y', `${y1 - a1}`);
+      d.setAttribute('width', `${a1}`);
+      d.setAttribute('height', `${base1 - y1 + a1}`);
     });
-    back.current.toggleAttribute('data-dark', shut >= 1);
+    // Behind the shut doors the project stage is already in place (see .show in index.css), so the light goes out.
+    back.current.style.visibility = shut >= 1 ? 'hidden' : 'visible';
     lift.current.style.transform = `translateY(${-rise * 104}%)`;
-    box.toggleAttribute('data-shut', p >= 0.5);
+    box.toggleAttribute('data-shut', p >= 0.5 && rise < 0.5);
 
     at.forEach((c, i) => {
       const line = lines.current[i]; const head = heads.current[i]; const card = cards.current[i];
@@ -103,9 +99,9 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
       const end = wide
         ? { x: left ? c.x + c.w + 26 : c.x - 26, y: c.y + c.h / 2 }
         : { x: c.x + c.w * (left ? 0.45 : 0.55), y: top ? c.y + c.h + 12 : c.y - 12 };
-      // From the foot of the round part, or lower down the side, out of the stone band.
+      // From the foot of the round part, or lower down the side, just clear of the edge.
       const side = left ? -1 : 1;
-      const out = a1 + (wide ? 34 : 20);
+      const out = a1 + (wide ? 16 : 8);
       const sx = x + side * out;
       const sy = wide ? (top ? y1 : mix(y1, base1, 0.5)) : mix(y1, base1, top ? 0.2 : 0.6);
       line.setAttribute('d', wide ? `M${sx} ${sy}C${mix(sx, end.x, 0.55)} ${sy} ${mix(sx, end.x, 0.4)} ${end.y} ${end.x} ${end.y}` : `M${sx} ${sy}Q${end.x} ${sy} ${end.x} ${end.y}`);
@@ -158,17 +154,16 @@ export default function ResultsGate({ children }: { children: ReactNode }) {
           <div ref={back} className="gate-back" aria-hidden />
           <div ref={lift} className="gate-lift">
           <svg className="gate-art" aria-hidden>
-            {[0, 1].map((i) => (
-              <g key={i} ref={(el) => { flaps.current[i] = el; }} className="gate-flap" style={{ visibility: 'hidden' }}>
-                <path className="gate-leaf" /><path className="gate-shade" /><path className="gate-ribs" />
-                <g><circle r="3" className="gate-stud" /><circle cy="8" r="7" className="gate-ring" /></g>
-              </g>
-            ))}
+            <defs>
+              <linearGradient id="gate-door-l"><stop stopColor="#17191b" /><stop offset="0.96" stopColor="#33373a" /><stop offset="1" stopColor="#0b0c0d" /></linearGradient>
+              <linearGradient id="gate-door-r"><stop stopColor="#0b0c0d" /><stop offset="0.04" stopColor="#33373a" /><stop offset="1" stopColor="#17191b" /></linearGradient>
+              <radialGradient id="gate-lamp" ref={lamp} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0.2" stopColor="#ffeecb" stopOpacity="0.2" /><stop offset="0.55" stopColor="#ffeecb" stopOpacity="0.06" /><stop offset="1" stopColor="#ffeecb" stopOpacity="0" /></radialGradient>
+              <linearGradient id="gate-spill" x2="0" y2="1"><stop stopColor="#ffeecb" stopOpacity="0.5" /><stop offset="1" stopColor="#ffeecb" stopOpacity="0" /></linearGradient>
+            </defs>
+            {[0, 1].map((i) => <rect key={i} ref={(el) => { doors.current[i] = el; }} fill={i ? 'url(#gate-door-r)' : 'url(#gate-door-l)'} style={{ visibility: 'hidden' }} />)}
             <path ref={wall} className="gate-wall" fillRule="evenodd" />
-            <g ref={frame} className="gate-frame">
-              <path className="gate-band" /><path className="gate-joints" /><path className="gate-edge" /><path className="gate-edge" />
-            </g>
-            <path ref={floor} className="gate-floor" style={{ opacity: 0 }} />
+            <path ref={glow} fill="url(#gate-lamp)" fillRule="evenodd" style={{ opacity: 0 }} />
+            <path ref={floor} fill="url(#gate-spill)" style={{ opacity: 0 }} />
             {RESULTS.map((r, i) => (
               <g key={r.value} className="gate-arrow">
                 <path ref={(el) => { lines.current[i] = el; }} style={{ opacity: 0 }} />

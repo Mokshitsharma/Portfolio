@@ -5,23 +5,12 @@ import type { Act } from '../../data/showcase';
 
 // A black stage lit from the left and the right, with three framed screens on it: the project in the light, and its two
 // neighbours tilted at the sides. Scrolling moves everything one place to the left; the row goes round in a circle,
-// so both sides are always filled. Below the middle poster are the name, tag line and links. With `list`, the names
-// of all the projects stay on screen, in one row when there are few and split to the left and right of the stage
-// when there are many; choosing a name, or a side poster, scrolls to it. With reduced motion the projects are a grid.
+// so both sides are always filled. Below the middle poster are the name, tag line and links. Choosing a side poster scrolls to it.
+// With reduced motion the projects are a grid.
 
 const STEP = 52; // scroll per project, in svh
 
-function Names({ acts, now, from, go }: { acts: Act[]; now: number; from: number; go: (i: number) => void }) {
-  return (
-    <ul>
-      {acts.map((a, i) => (
-        <li key={a.slug}><button type="button" aria-current={now === from + i || undefined} onClick={() => go(from + i)}>{a.name}</button></li>
-      ))}
-    </ul>
-  );
-}
-
-export default function Spotlight({ id, section, title, acts, list = false, opening = false, children }: { id: string; section: string; title: ReactNode; acts: Act[]; list?: boolean; opening?: boolean; children?: ReactNode }) {
+export default function Spotlight({ id, section, title, acts, opening = false, children }: { id: string; section: string; title: ReactNode; acts: Act[]; opening?: boolean; children?: ReactNode }) {
   const reduced = useReducedMotion();
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -30,15 +19,15 @@ export default function Spotlight({ id, section, title, acts, list = false, open
   const texts = useRef<(HTMLDivElement | null)[]>([]);
   const nowRef = useRef(0);
   const [now, setNow] = useState(0);
-  const lead = opening ? 55 : 0; // the lights come on before the first project
+  const lead = opening ? 52 : 0; // the lights come on and the cards open out while the gate rises in front
   const span = lead + acts.length * STEP;
 
   useScrollScene(track, (p) => {
     const box = stage.current;
     if (!box) return;
     const at = p * span;
-    const lit = opening ? seg(at, 0, 34) : 1;
-    const enter = opening ? seg(at, 20, lead) : 1;
+    const lit = opening ? seg(at, 0, 26) : 1;
+    const enter = opening ? seg(at, 10, lead - 4) : 1;
     const f = Math.min(acts.length - 0.001, Math.max(0, (at - lead) / STEP));
     const k = Math.floor(f);
     // Each project rests in the light, then they change places.
@@ -94,8 +83,6 @@ export default function Spotlight({ id, section, title, acts, list = false, open
     const top = el.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top + ((lead + (i + 0.22) * STEP) / 100) * window.innerHeight, behavior: 'smooth' });
   };
-  const split = acts.length > 4;
-  const half = Math.ceil(acts.length / 2);
 
   return (
     <section ref={track} id={id} data-section={section} aria-labelledby={`${id}-title`} className="spot" data-still={reduced || undefined} style={{ '--span': `${100 + span}svh` } as CSSProperties}>
@@ -104,12 +91,6 @@ export default function Spotlight({ id, section, title, acts, list = false, open
         <header className="spot-head shell">
           <h3 id={`${id}-title`}>{title}</h3>
           {children}
-          {list && (
-            <nav aria-label="Projects in this group" className={split ? 'spot-names is-split' : 'spot-names'}>
-              <Names acts={split ? acts.slice(0, half) : acts} now={now} from={0} go={go} />
-              {split && <Names acts={acts.slice(half)} now={now} from={half} go={go} />}
-            </nav>
-          )}
         </header>
         <div className="spot-slides">
           {acts.map((a, i) => (

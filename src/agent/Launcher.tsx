@@ -55,7 +55,7 @@ function usePet(pathname: string, section: string, present: boolean) {
   useEffect(() => {
     setRemark(null);
     // On a phone the results and the project shows fill the screen, so Naman says nothing over them.
-    if (!present || hushed || (/^(results|top-projects|show-)/.test(section) && window.innerWidth < 900)) return;
+    if (!present || hushed || (/^(results|top-projects|projects)/.test(section) && window.innerWidth < 900)) return;
     const timers: number[] = [];
     // A short wait, so scrolling quickly past a section does not set it off.
     remarksFor(pathname, section).filter((x) => !said.current.has(x.text)).forEach((x, i) => {
@@ -119,7 +119,7 @@ export default function Launcher() {
   const p = slug ? projectBySlug(slug) : undefined;
   const ideas = p
     ? [`Explain ${p.name}`, `How does the ${p.name} architecture work?`, 'What other projects belong to this category?']
-    : SUGGEST[section] ?? (/^(show-|top-projects)/.test(section) ? SUGGEST.projects : SUGGEST.about);
+    : SUGGEST[section] ?? (section === 'top-projects' ? SUGGEST.projects : SUGGEST.about);
 
   return (
     <>

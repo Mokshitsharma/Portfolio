@@ -65,7 +65,7 @@ export default function Experience() {
           <div>
             <h3 className="label text-slate">What I built</h3>
             <ul className="mt-4 divide-y divide-seam border-y border-seam">
-              {currentRole.work!.map((w) => <li key={w} className="ui py-3 text-[1.0625rem] text-charcoal">{w}</li>)}
+              {currentRole.work!.map((w, n) => <li key={w} className="ui py-3 text-[1.0625rem] text-charcoal"><strong className="font-semibold">{currentRole.workAreas![n]}. </strong>{w}</li>)}
             </ul>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { projectBySlug } from './projects';
 import type { ExternalLink } from './types';
 
-// The projects shown under the spotlights on the home page: a tag line and one plain sentence each. Names, links and
+// The projects shown on the home page, under the spotlights and in the groups below them: a tag line and one plain sentence each. Names, links and
 // everything else come from projects.ts.
 
 const LINES: Record<string, { tag: string; line: string; name?: string }> = {
@@ -55,7 +55,7 @@ export const topActs = ['naman', 'settleai', 'molbhav', 'sensei-ai', 'movigo'].m
 
 export const showcase = [
   { id: 'agents', title: 'AI agents', note: 'Software that gets the job done by itself', acts: ['naman', 'settleai', 'toolforge', 'leadscout'] },
-  { id: 'voice', title: 'Voice AI', note: 'You talk, it talks back', acts: ['molbhav', 'voicedesk', 'naman'] },
+  { id: 'voice', title: 'Voice AI', note: 'You talk, it talks back', acts: ['molbhav', 'voicedesk'] },
   { id: 'llm', title: 'Language models', note: 'Reading, checking and explaining', acts: ['dociq', 'ganitguru-exam', 'ai-brand-assistant', 'disaster-response-agent'] },
   { id: 'ml', title: 'Machine learning and data', note: 'Predictions with their reasons', acts: ['sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'job-market-tracker'] },
   { id: 'systems', title: 'Full-stack systems', note: 'Real products, end to end', acts: ['movigo', 'routecore', 'system-design-atlas', 'refera', 'hyperlocal-marketplace', 'dairy-collection-manager'] },

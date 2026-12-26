@@ -6,16 +6,16 @@ import { education } from '../../data/profile';
 // "Let's go back in time": the job, the internships and the degree, newest first. A large year on the left counts
 // back as each entry on the right reaches the middle of the screen, with the entry's dates and a progress line.
 
-interface Stop { key: string; year: string; when: string; title: string; org: string; points: string[]; href?: string }
+interface Stop { key: string; year: string; when: string; title: string; org: string; points: string[]; areas?: string[]; href?: string }
 
 const stops: Stop[] = [
   {
     key: currentRole.id, year: currentRole.start.slice(0, 4), when: formatRange(currentRole.start, currentRole.end),
-    title: currentRole.title, org: `${currentRole.org}, ${currentRole.place}`, points: currentRole.work ?? [],
+    title: currentRole.title, org: `${currentRole.org}, ${currentRole.place}`, points: currentRole.work ?? [], areas: currentRole.workAreas,
   },
   {
     key: mainRole.id, year: mainRole.start.slice(0, 4), when: formatRange(mainRole.start, mainRole.end),
-    title: mainRole.title, org: `${mainRole.org}, ${mainRole.place}`, points: mainRole.work ?? [], href: '/projects/movigo',
+    title: mainRole.title, org: `${mainRole.org}, ${mainRole.place}`, points: mainRole.work ?? [], areas: mainRole.workAreas, href: '/projects/movigo',
   },
   ...internships
     .filter((r) => r.summary || r.terms || r.proof)
@@ -63,7 +63,7 @@ export default function BackInTime() {
               <p className="ui text-brass">{x.org}</p>
               {x.points.length > 0 && (
                 <ul className="mt-3 space-y-1.5">
-                  {x.points.map((t) => <li key={t} className="ui flex gap-2 text-charcoal/80"><span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-charcoal/50" aria-hidden />{t}</li>)}
+                  {x.points.map((t, n) => <li key={t} className="ui flex gap-2 text-charcoal/80"><span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-charcoal/50" aria-hidden /><span>{x.areas && <strong className="font-semibold text-charcoal">{x.areas[n]}. </strong>}{t}</span></li>)}
                 </ul>
               )}
               {x.href && <Link to={x.href} className="ui mt-3 inline-block font-semibold text-charcoal"><span className="link">How the platform works</span></Link>}
