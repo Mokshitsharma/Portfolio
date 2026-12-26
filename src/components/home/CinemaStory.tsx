@@ -4,22 +4,17 @@ import { heroPhoto } from '../../data/profile';
 import { aboutRoles } from '../../data/home';
 import { mix, seg, useReducedMotion, useScrollScene } from '../../hooks/useScrollScene';
 import { openAssistant } from '../../agent/bus';
+import CardArc from './CardArc';
 import Snow from './Snow';
 
 // The opening, in one pinned scene driven by scroll:
 //   0.00-0.18  Name, a card that flips through my four roles, my photo standing at the bottom centre.
+//              Project cards travel in an arc behind the photo.
 //   0.18-0.50  The name lifts away; the photo steps back and dims.
 //   0.50-1.00  A line points the way to the doors below.
 // Styles are written straight to the elements each frame. With reduced motion the scene is laid out still.
 
 const ROLES = aboutRoles.map((r) => r.title);
-
-// What I work on, set beside the photo on wide screens.
-const NOTES = [
-  { title: 'Agentic AI', text: 'Tools over MCP and LangGraph, a person approving the risky step' },
-  { title: 'Machine learning', text: 'Evaluated on data the model has not seen' },
-  { title: 'Systems', text: 'Movigo’s backend, built from zero' },
-];
 
 function FlipRoles({ still }: { still: boolean }) {
   const [i, setI] = useState(0);
@@ -45,19 +40,21 @@ export default function CinemaStory() {
   const section = useRef<HTMLElement>(null);
   const intro = useRef<HTMLDivElement>(null);
   const me = useRef<HTMLDivElement>(null);
+  const arc = useRef<HTMLDivElement>(null);
   const cap2 = useRef<HTMLDivElement>(null);
 
   useScrollScene(section, (p) => {
     const set = (el: HTMLElement | null, css: Partial<CSSStyleDeclaration>) => { if (el) Object.assign(el.style, css); };
     const lift = seg(p, 0.14, 0.32);
     set(intro.current, { opacity: String(1 - lift), transform: `translateY(${-lift * 60}px)` });
+    set(arc.current, { opacity: String(1 - lift), visibility: lift === 1 ? 'hidden' : 'visible' });
     const move = seg(p, 0.18, 0.48);
     // Short phones start with the photo partly below the fold; it rises into view as the introduction lifts.
     const below = me.current ? Math.max(0, me.current.offsetTop + me.current.offsetHeight - innerHeight) : 0;
     set(me.current, {
       transform: `translateY(${-below * lift}px) scale(${mix(1, 0.9, move)})`,
       opacity: String(mix(1, 0.3, seg(p, 0.3, 0.55))),
-      filter: `grayscale(${seg(p, 0.3, 0.5)})`,
+      filter: p > 0.3 ? `grayscale(${seg(p, 0.3, 0.5)})` : 'none',
     });
     const c2 = seg(p, 0.5, 0.64);
     set(cap2.current, { opacity: String(c2), transform: `translateY(${(1 - c2) * 16}px)` });
@@ -73,14 +70,6 @@ export default function CinemaStory() {
       </div>
       <div className="cine-right">
         <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
-        <ul className="cine-notes">
-          {NOTES.map((n) => (
-            <li key={n.title}>
-              <span className="block font-sans text-[1rem] font-semibold text-charcoal">{n.title}</span>
-              <span className="mt-1 block font-sans text-[0.875rem] leading-[1.45] text-slate">{n.text}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </>
   );
@@ -89,11 +78,11 @@ export default function CinemaStory() {
   if (reduced) {
     return (
       <section id="intro" data-section="about" aria-labelledby="hero-title" className="cine relative pb-20">
-        <div className="cine-stage relative min-h-[100svh] overflow-hidden">
+        <div className="cine-stage relative min-h-[100svh] overflow-clip">
           <div className="cine-glow" aria-hidden />
         <Snow still={reduced} />
           <div className="cine-intro shell">{introBlock}</div>
-          <div className="cine-me">{photo}</div>
+          <div className="cine-me"><CardArc /><div className="cine-pop">{photo}</div></div>
         </div>
         <p className="shell mt-16 text-[1.25rem] text-charcoal">Everything I have built is behind the doors below.</p>
       </section>
@@ -102,12 +91,15 @@ export default function CinemaStory() {
 
   return (
     <section id="intro" ref={section} data-section="about" aria-labelledby="hero-title" className="cine relative h-[260vh]">
-      <div className="cine-stage sticky top-0 h-[100svh] overflow-hidden">
+      <div className="cine-stage sticky top-0 h-[100svh] overflow-clip">
         <div className="cine-glow" aria-hidden />
         <Snow still={reduced} />
         <div ref={intro} className="cine-intro shell">{introBlock}</div>
 
-        <div ref={me} className="cine-me"><div className="cine-pop">{photo}</div></div>
+        <div ref={me} className="cine-me">
+          <div ref={arc}><CardArc /></div>
+          <div className="cine-pop">{photo}</div>
+        </div>
 
         <div ref={cap2} className="cine-cap shell">
           <p className="cine-cap-big">Everything I have built is behind a door.</p>
