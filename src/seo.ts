@@ -116,14 +116,14 @@ export function headTags(meta: PageMeta): string {
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${site.url}/og.png" />`,
+    `<meta property="og:image" content="${site.url}/link-preview.jpg" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
     `<meta property="og:image:alt" content="${esc(`${profile.name}, ${profile.headline}`)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
-    `<meta name="twitter:image" content="${site.url}/og.png" />`,
+    `<meta name="twitter:image" content="${site.url}/link-preview.jpg" />`,
   ];
   if (meta.path === '/') tags.push(`<script type="application/ld+json">${JSON.stringify(personJsonLd())}</script>`);
   return tags.join('\n    ');
