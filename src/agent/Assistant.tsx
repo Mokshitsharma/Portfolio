@@ -159,7 +159,7 @@ export default function Assistant({ initial, onClose }: { initial: string; onClo
   const ideas = suggestions(slug, ctx.node);
 
   return (
-    <aside aria-label={ASSISTANT.name} className="assistant fixed inset-0 z-[70] flex flex-col bg-ivory md:inset-auto md:bottom-0 md:right-0 md:top-16 md:w-[25rem] md:border-l md:border-charcoal">
+    <aside aria-label={ASSISTANT.name} className="assistant fixed inset-0 z-[70] flex flex-col bg-ivory md:inset-auto md:bottom-0 md:right-0 md:top-0 md:w-[25rem] md:border-l md:border-charcoal">
       <div className="flex items-center justify-between gap-4 border-b border-seam px-4 py-3">
         <div>
           <p className="font-sans text-[1rem] font-semibold text-charcoal">{ASSISTANT.name}</p>

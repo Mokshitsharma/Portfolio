@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 // rests on the text. On the home page the flight starts from the guide beside "Hi, I'm".
 // Positions are written straight to the element, so nothing re-renders while it flies.
 
-type Spot = 'br' | 'bl' | 'mr' | 'top' | 'gate';
+type Spot = 'br' | 'bl' | 'mr' | 'top' | 'up' | 'gate';
 interface P { x: number; y: number }
 
 const SIZE = 68;
@@ -19,19 +19,20 @@ interface Flake { x: number; y: number; vx: number; vy: number; born: number; li
 // The contact card has its buttons on the left, so Naman rests on the right there.
 const HOME: [string, Spot][] = [
   ['about', 'mr'], ['results', 'gate'], ['top-projects', 'br'], ['projects', 'top'],
-  ['experience', 'br'], ['certifications', 'top'],
-  ['skills', 'top'], ['testimonials', 'br'], ['more', 'bl'], ['contact', 'br'],
+  ['experience', 'br'], ['certifications', 'bl'],
+  ['skills', 'up'], ['testimonials', 'br'], ['more', 'bl'], ['contact', 'br'],
 ];
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-function place(spot: Spot, inner: boolean): P {
+function place(spot: Spot): P {
   const right = innerWidth - SIZE - EDGE;
-  const low = innerHeight - SIZE - EDGE;
-  if (spot === 'bl') return { x: EDGE, y: inner ? low - 60 : low }; // above "Back to home" on inner pages
+  const low = innerHeight - SIZE - EDGE - (innerWidth < 900 ? 72 : 0); // above the tabs on a phone
+  if (spot === 'bl') return { x: EDGE, y: low };
   // Among the four results: standing in the gateway, or beside it on a phone.
   if (spot === 'gate') return innerWidth >= 900 ? { x: innerWidth / 2 - SIZE / 2, y: innerHeight * 0.9 - SIZE } : { x: right, y: innerHeight / 2 - SIZE / 2 };
-  if (spot === 'top' && innerWidth >= 900) return { x: right, y: 185 }; // beside the title, clear of the project names
+  if (spot === 'up' && innerWidth < 900) return { x: right, y: 28 }; // beside the title, off the balls
+  if ((spot === 'top' || spot === 'up') && innerWidth >= 900) return { x: right, y: 185 }; // beside the title, clear of the project names
   if (spot === 'mr' && innerWidth >= 900) return { x: right, y: innerHeight * 0.5 };
   return { x: right, y: low };
 }
@@ -64,17 +65,18 @@ export function useRoam(dock: RefObject<HTMLDivElement | null>, sky: RefObject<H
       let stops: { y: number; spot: Spot }[];
       let at: P;
       if (inner) {
-        at = place('br', true);
+        at = place('br');
         const reach = document.documentElement.scrollHeight - innerHeight * 0.6;
         stops = [];
         for (let k = 1; k * 1.4 * innerHeight < reach; k++) stops.push({ y: k * 1.4 * innerHeight, spot: k % 2 ? 'bl' : 'br' });
       } else {
         const g = guide?.getBoundingClientRect();
-        at = g ? { x: g.left, y: Math.max(80, g.bottom - 74) } : place('br', false);
+        at = g ? { x: g.left, y: Math.max(80, g.bottom - 74) } : place('br');
         stops = HOME.flatMap(([id, spot]) => {
           const el = document.getElementById(id);
           // The project stage waits behind the gate; Naman leaves the gate only once it has risen.
-          const wait = id === 'top-projects' ? innerHeight * 0.55 : 0;
+          // The gate comes down while About is still being read, so it waits there too.
+          const wait = !opts.current.reduced && (id === 'top-projects' || id === 'results') ? innerHeight * 0.55 : 0;
           return el ? [{ y: el.getBoundingClientRect().top + scrollY + wait, spot }] : [];
         });
       }
@@ -86,7 +88,7 @@ export function useRoam(dock: RefObject<HTMLDivElement | null>, sky: RefObject<H
         if (idle) t = Math.round(t);
         if (t <= 0) return;
         home = false;
-        at = hushed ? place('br', inner) : curve(at, place(s.spot, inner), t);
+        at = hushed ? place('br') : curve(at, place(s.spot), t);
       });
       return { p: at, home };
     };

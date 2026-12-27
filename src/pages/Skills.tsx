@@ -24,7 +24,7 @@ export default function Skills() {
         <p>Grouped by engineering domain. Each skill links to the projects where it is used. No ratings: the projects are the evidence.</p>
       </PageHeader>
 
-      <nav aria-label="Skill groups" className="sticky top-16 z-20 lg:top-20 border-b border-seam bg-ivory/95 backdrop-blur-sm">
+      <nav aria-label="Skill groups" className="sticky top-0 z-20 border-b border-seam bg-ivory/95 backdrop-blur-sm">
         <ul className="shell label flex gap-x-6 gap-y-2 overflow-x-auto py-4 whitespace-nowrap">
           {skillGroups.map((g) => <li key={g.id}><a href={`#${g.id}`} className="link text-charcoal">{g.title}</a></li>)}
         </ul>
@@ -35,7 +35,7 @@ export default function Skills() {
           const color = lineHex[groupLine[g.id]];
           return (
             <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="reveal grid gap-8 border-b border-seam py-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
-              <div className="lg:sticky lg:top-36 lg:self-start">
+              <div className="lg:sticky lg:top-20 lg:self-start">
                 <span className="block h-1.5 w-12" style={{ background: color }} aria-hidden />
                 <h2 id={`${g.id}-title`} className="headline mt-5 text-[clamp(2rem,3.5vw,2.75rem)]">{g.title}</h2>
                 {g.intro && <p className="ui mt-3 text-slate">{g.intro}</p>}

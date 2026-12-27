@@ -102,7 +102,7 @@ export default function SkillFloor() {
       const w = el.clientWidth; const h = el.clientHeight;
       const same = w === W;
       W = w; H = h;
-      floor = H - (W < 900 ? 34 : 54);
+      floor = H - (window.innerWidth < 900 ? 98 : 54); // a phone has its tabs below the floor
       el.width = Math.round(W * dpr); el.height = Math.round(H * dpr);
       return same;
     };

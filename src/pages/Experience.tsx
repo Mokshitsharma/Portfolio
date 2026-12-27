@@ -57,7 +57,7 @@ export default function Experience() {
 
       <section aria-labelledby="current-role" className="plate border-b border-seam">
         <div className="shell grid gap-14 py-16 md:py-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
-          <div className="lg:sticky lg:top-32 lg:self-start">
+          <div className="lg:sticky lg:top-16 lg:self-start">
             <p className="label text-brass">{formatRange(currentRole.start, currentRole.end)}</p>
             <h2 id="current-role" className="display mt-4 text-[clamp(2.75rem,6vw,5rem)]">{currentRole.title}</h2>
             <p className="headline mt-3 text-2xl text-slate">{currentRole.org}, {currentRole.place}</p>
@@ -114,7 +114,7 @@ export default function Experience() {
           <p className="lede mt-3 max-w-2xl text-slate">Mostly short programmes, several of them virtual. Linked documents are the copies the organisations issued.</p>
           {[...byYear.entries()].map(([year, list]) => (
             <div key={year} className="mt-14 grid gap-6 lg:grid-cols-[10rem_minmax(0,1fr)]">
-              <h3 className="display text-6xl text-slate/60 lg:sticky lg:top-24 lg:self-start">{year}</h3>
+              <h3 className="display text-6xl text-slate/60 lg:sticky lg:top-16 lg:self-start">{year}</h3>
               <ul className="border-t border-slate/60">{list.map((r) => <InternshipRow key={r.id} r={r} />)}</ul>
             </div>
           ))}

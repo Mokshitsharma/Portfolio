@@ -2,11 +2,11 @@ import { useEffect, useRef, type PointerEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { credentials, education, profile } from '../../data/profile';
-import { personal, socials, testimonials } from '../../data/home';
+import { personal, socials } from '../../data/home';
 import { openAssistant } from '../../agent/bus';
 import { Seal } from '../records';
 
-// Sections of the home page: certifications, testimonials, how I work, and the closing invitation. The skills have a file of their own (SkillFloor). Everything renders from src/data.
+// Sections of the home page: certifications, how I work, and the closing invitation. The skills and the reviews have files of their own (SkillFloor, Reviews). Everything renders from src/data.
 
 /* ---------------------------------------------------------------- Certifications */
 // Eight metal plates on one wall: seven credentials and the degree. A plate leans towards the pointer and the light
@@ -53,35 +53,6 @@ export function Certifications() {
                 )}
               </p>
             </Plate>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------- 7. Testimonials */
-// Hidden until genuine, approved quotes exist. In development only, a marked placeholder shows where they go.
-export function Testimonials() {
-  if (!testimonials.length) {
-    if (!import.meta.env.DEV) return null;
-    return (
-      <section data-section="testimonials" className="border-t border-dashed border-held py-12">
-        <div className="shell"><p className="ui text-held">Development only: the testimonials section appears here once real, approved quotes are added to src/data/home.ts. It is not rendered in production.</p></div>
-      </section>
-    );
-  }
-  return (
-    <section id="testimonials" data-section="testimonials" aria-labelledby="testimonials-title" className="border-t border-seam py-24">
-      <div className="shell">
-        <h2 id="testimonials-title" className="stage-title">What people say</h2>
-        <ul className="mt-10 grid gap-6 md:grid-cols-2">
-          {testimonials.map((t) => (
-            <li key={t.name} className="border border-seam bg-white p-7">
-              <blockquote className="text-[1.125rem] leading-[1.6]">“{t.quote}”</blockquote>
-              <p className="ui mt-4 font-semibold">{t.name}</p>
-              <p className="fine text-slate">{t.role}, {t.org}</p>
-            </li>
           ))}
         </ul>
       </div>

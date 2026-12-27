@@ -137,7 +137,7 @@ export default function ArchitectureExplorer({ arch, driven, compact = false, on
         <select id={`${arch.slug}-wt`} value={wt} onChange={(e) => { setWt(e.target.value); setStep(-1); setPlaying(false); }} className="arch-select">
           {arch.walkthroughs.map((w) => <option key={w.id} value={w.id}>Follow {w.title}</option>)}
         </select>
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           <button type="button" className="arch-btn" onClick={() => (playing ? setPlaying(false) : step >= walk.steps.length - 1 ? play() : (setSelected(null), setPlaying(true)))}>
             {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}{playing ? 'Pause' : step >= 0 && step < walk.steps.length - 1 ? 'Resume' : 'Play flow'}
           </button>
@@ -157,7 +157,7 @@ export default function ArchitectureExplorer({ arch, driven, compact = false, on
       <div className="arch-sheet mt-4" style={{ aspectRatio: `${W} / ${H}`, maxWidth: l === 'd' ? `${W * 1.05}px` : undefined }} data-lit={step >= 0 || undefined} data-layout={l}>
         <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden>
           <defs>
-            <marker id={`${arch.slug}-head`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <marker id={`${titleId}-tip`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0 1 L9 5 L0 9 z" className="arch-head" />
             </marker>
           </defs>
@@ -167,7 +167,7 @@ export default function ArchitectureExplorer({ arch, driven, compact = false, on
             const now = current?.edge === e.id;
             return (
               <g key={`${e.id}-${l}`}>
-                <path d={toPath(pts)} className={`arch-edge ${on ? 'is-on' : ''}`} markerEnd={`url(#${arch.slug}-head)`} />
+                <path d={toPath(pts)} className={`arch-edge ${on ? 'is-on' : ''}`} markerEnd={`url(#${titleId}-tip)`} />
                 {now && <path d={toPath(pts)} pathLength={1} className="arch-pulse" key={`${step}-${wt}`} />}
                 {e.label && l === 'd' && (() => {
                   // Label the longest segment, at its middle.

@@ -88,8 +88,9 @@ export const personal = {
 
 /* ---------------------------------------------------------------- Testimonials */
 
-// Only real, approved quotes. Empty until supplied; the section is hidden in production while it is empty.
-export interface Testimonial { name: string; role: string; org: string; quote: string; approved: true }
+// Only real, approved quotes, in the person's own words; `href` is where the original can be read, such as LinkedIn.
+// Empty until supplied: the published site leaves the section out while it is empty.
+export interface Testimonial { name: string; role: string; org: string; quote: string; href?: string; approved: true }
 export const testimonials: Testimonial[] = [];
 
 /* ---------------------------------------------------------------- Contact and links */

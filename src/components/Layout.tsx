@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
 import SiteFooter from './SiteFooter';
 import Launcher from '../agent/Launcher';
@@ -58,7 +58,6 @@ export default function Layout() {
       </main>
       {/* The home page ends on its own closing chapter. */}
       {pathname !== '/' && <SiteFooter />}
-      {pathname !== '/' && <Link to="/" className="back-home">Back to home</Link>}
       <Launcher />
     </div>
   );
