@@ -9,6 +9,12 @@
 
 </div>
 
+<!-- headline -->
+- Prerendered case studies plus Moksh AI, an assistant that answers only from my records
+
+[**Live site**](https://mokshitsharma27.vercel.app) · [**Research notes**](docs/RESEARCH_NOTES.md)
+<!-- /headline -->
+
 ## Problem statement
 
 Recruiters spend under a minute on a portfolio. A plain list of 60+ repositories hides the strongest work, and
@@ -116,12 +122,6 @@ TypeScript, React 19, Vite 6, Tailwind CSS 4, React Router 7, Three.js, Express,
 - Every route is static HTML with its own title, description, Open Graph tags and sitemap entry.
 - Moksh AI still answers when the model is down, by quoting the matching records.
 - Live at [mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app/).
-
-## Limitations and future work
-
-- Content updates need a rebuild and redeploy.
-- Add analytics on which doors and case studies visitors open.
-
 
 ## Contact
 
