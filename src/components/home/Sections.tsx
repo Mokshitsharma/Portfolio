@@ -1,31 +1,14 @@
-import { useEffect, useRef, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { credentials, education, profile } from '../../data/profile';
+import { profile } from '../../data/profile';
 import { personal, socials } from '../../data/home';
 import { openAssistant } from '../../agent/bus';
-import { Seal } from '../records';
+import { CertificateWall } from '../Certificates';
 
 // Sections of the home page: certifications, how I work, and the closing invitation. The skills and the reviews have files of their own (SkillFloor, Reviews). Everything renders from src/data.
 
 /* ---------------------------------------------------------------- Certifications */
-// Eight metal plates on one wall: seven credentials and the degree. A plate leans towards the pointer and the light
-// slides across its glass.
-function Plate({ children, brass = false }: { children: ReactNode; brass?: boolean }) {
-  const lean = (e: PointerEvent<HTMLLIElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    const b = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - b.left) / b.width - 0.5;
-    const y = (e.clientY - b.top) / b.height - 0.5;
-    e.currentTarget.style.cssText = `--ry:${(x * 14).toFixed(1)}deg;--rx:${(-y * 12).toFixed(1)}deg;--gx:${(x * 100).toFixed(0)}%`;
-  };
-  return (
-    <li className="cert" onPointerMove={lean} onPointerLeave={(e) => { e.currentTarget.style.cssText = ''; }}>
-      <div className={brass ? 'frame-wood is-brass' : 'frame-wood'}><div className="paper">{children}</div></div>
-    </li>
-  );
-}
-
 export function Certifications() {
   return (
     <section id="certifications" data-section="certifications" aria-labelledby="certifications-title" className="cert-wall">
@@ -34,27 +17,7 @@ export function Certifications() {
           <h2 id="certifications-title" className="stage-title">Certifications</h2>
           <Link to="/achievements" className="show-peek-link">Every credential and achievement</Link>
         </div>
-        <ul className="certs">
-          <Plate brass>
-            <p className="paper-by">Degree, {education.years}</p>
-            <h3 className="paper-title">{education.degree}</h3>
-            <p className="paper-foot"><span>{education.school}. {education.grade}.</span></p>
-          </Plate>
-          {credentials.map((c) => (
-            <Plate key={c.title}>
-              <Seal />
-              <p className="paper-by">{c.issuer}</p>
-              <h3 className="paper-title">{c.title}</h3>
-              {!c.href && <p className="paper-about">{c.about}</p>}
-              <p className="paper-foot">
-                <span>{c.date}</span>
-                {c.href && (
-                  <a href={c.href} target="_blank" rel="noopener noreferrer">View credential<ArrowUpRight size={14} aria-hidden /><span className="sr-only"> for {c.title} (opens in a new tab)</span></a>
-                )}
-              </p>
-            </Plate>
-          ))}
-        </ul>
+        <CertificateWall />
       </div>
     </section>
   );

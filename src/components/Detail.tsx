@@ -12,7 +12,7 @@ export function useDetail<T>() {
   return { item, open, close };
 }
 
-export function Detail({ open, onClose, title, sign, tint, children }: { open: boolean; onClose: () => void; title: string; sign?: string; tint?: string; children: ReactNode }) {
+export function Detail({ open, onClose, title, sign, tint, wide, children }: { open: boolean; onClose: () => void; title: string; sign?: string; tint?: string; wide?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const id = useId();
@@ -32,7 +32,7 @@ export function Detail({ open, onClose, title, sign, tint, children }: { open: b
     <dialog
       ref={ref}
       aria-labelledby={`${id}-t`}
-      className="detail"
+      className={wide ? 'detail is-wide' : 'detail'}
       style={tint ? { ['--tint' as string]: tint } : undefined}
       onClose={() => {
         onClose();

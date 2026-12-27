@@ -5,7 +5,6 @@ import { Detail, useDetail } from './Detail';
 import { Links, StatusMark } from './ui';
 import { cardFor } from '../data/cards';
 import { categories, maturityLabel, projectBySlug } from '../data/projects';
-import { education } from '../data/profile';
 import { lineFor, lineHex } from '../data/visuals';
 import { skillsFor, type Domain } from '../data/domains';
 import { rolePageBySlug, rolesForDomain } from '../data/rolePages';
@@ -100,51 +99,13 @@ export function CredentialWall({ items, className = '' }: { items: Credential[];
   );
 }
 
-/* ------------------------------------------------------------ Education */
-
-export function EducationFrame() {
-  const d = useDetail<true>();
-  return (
-    <>
-      <button type="button" className="cert-frame frame-wood cert-frame-diploma w-full" onClick={() => d.open(true)} aria-haspopup="dialog">
-        <span className="cert-mat paper">
-          <Seal />
-          <span className="fine text-slate">Education</span>
-          <span className="paper-title mt-2 block !text-[1.6rem]">{education.degree}</span>
-          <span className="ui mt-2 block text-slate">{education.school}</span>
-          <span className="fine mt-3 flex items-center justify-between gap-3 text-slate">
-            <span>{education.years}. {education.grade}.</span>
-            <span className="font-semibold text-brass">View</span>
-          </span>
-        </span>
-      </button>
-      <Detail open={!!d.item} onClose={d.close} title={education.degree} sign="Academic record">
-        <dl className="ui grid grid-cols-[8rem_1fr] gap-x-6 gap-y-3">
-          <dt className="text-slate">School</dt><dd className="text-charcoal">{education.school}</dd>
-          <dt className="text-slate">Years</dt><dd className="text-charcoal">{education.years}</dd>
-          <dt className="text-slate">Now</dt><dd className="text-charcoal">{education.current}</dd>
-          <dt className="text-slate">Grade</dt><dd className="text-charcoal">{education.grade}</dd>
-        </dl>
-        <p className="ui mt-5 text-slate">
-          The integrated programme runs five years. The AI, data and software work done alongside it is in the project
-          archive and on the experience timeline.
-        </p>
-        <Actions>
-          <Link to="/experience" className="btn btn-brass">Experience, with documents</Link>
-          <Link to="/about" className="btn btn-line">About me</Link>
-        </Actions>
-      </Detail>
-    </>
-  );
-}
-
 /* ------------------------------------------------------------ Plaques */
 
 export function PlaqueWall({ items }: { items: Plaque[] }) {
   const d = useDetail<Plaque>();
   return (
     <>
-      <ul className="grid gap-5 md:grid-cols-3">
+      <ul className="grid gap-5 md:grid-cols-2">
         {items.map((x) => (
           <li key={x.id}>
             <button type="button" className="plaque brass-plate" onClick={() => d.open(x)} aria-haspopup="dialog">

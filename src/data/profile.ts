@@ -28,21 +28,33 @@ export const education = {
 };
 
 // Only credentials Mokshit has confirmed (31 Oct 2026; HackerRank, Google Data Analyst, Cloud AI Engineer and Edureka on 24 Dec 2026).
-// Drive links are the copies the issuers sent. The last three were confirmed by Mokshit on 2026-10-20 and have no
-// public link yet. `about` says only what the title and issuer establish; no grades, ranks or syllabus claims.
+// Drive links are the copies the issuers sent, and `image` is that certificate. The last four have no copy on file yet. `about` says only what the title and issuer establish; no grades, ranks or syllabus claims.
 export const credentials: Credential[] = [
   {
     title: '5-Day AI Agents Intensive', issuer: 'Kaggle and Google', date: 'Dec 2025', href: 'https://drive.google.com/file/d/1NmhjV9PXbdtnp09OdMNtMaizlODUNfke/view?usp=sharing',
+    image: { src: '/images/certificates/google-kaggle-agents.webp', width: 1500, height: 925 },
     about: 'A five-day intensive course from Kaggle and Google on building AI agents.',
     related: ['settleai', 'toolforge', 'naman'],
   },
   {
     title: 'Generative AI Foundations: IT Integration with Generative AI', issuer: 'Infosys Springboard', date: 'Nov 2024', href: 'https://drive.google.com/file/d/1FGNt8vyrA4aseMvbjoMUgsXYuAgrszPy/view?usp=sharing',
+    image: { src: '/images/certificates/infosys-genai.webp', width: 1500, height: 1060 },
     about: 'An Infosys Springboard course on generative AI and integrating it into IT systems.',
     related: ['dociq', 'ai-business-analytics'],
   },
   {
+    title: 'Data Science Internship', issuer: 'Kangaroo Software Pvt. Ltd.', date: 'Oct 2025 to Jan 2026',
+    image: { src: '/images/certificates/kangaroo-data-science.webp', width: 1060, height: 1500 },
+    about: 'Completed the data science internship, from 10 October 2025 to 15 January 2026, working on live project modules.',
+  },
+  {
+    title: 'AI/ML Internship', issuer: 'CodeXintern', date: 'Aug 2025',
+    image: { src: '/images/certificates/codexintern-aiml.webp', width: 1500, height: 1061 },
+    about: 'Completed the virtual internship program in AI and machine learning, from 1 to 31 August 2025.',
+  },
+  {
     title: 'Excel', issuer: 'Infosys Springboard', date: 'Nov 2024', href: 'https://drive.google.com/file/d/1C0E6VwPqfuZyaZkvkLYWOFl5JvfWJ48R/view?usp=sharing',
+    image: { src: '/images/certificates/infosys-excel.webp', width: 1500, height: 1060 },
     about: 'An Infosys Springboard course in Microsoft Excel.',
   },
   { title: 'HackerRank 5-star: Python, SQL and C++', issuer: 'HackerRank', about: 'Five stars in the Python, SQL and C++ skill tracks.' },
