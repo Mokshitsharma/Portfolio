@@ -50,8 +50,10 @@ function act(slug: string): Act {
   const film = VIDEO[slug] ?? p.links.find(isVideo)?.href;
   const code = p.links.filter((l) => l.kind === 'repo').map((l) => ({ label: slug === 'naman' ? 'Showcase on GitHub' : live.length ? 'Code' : 'Code on GitHub', href: l.href }));
   const links = [...live, ...apps, ...(film ? [{ label: 'Demo video', href: film }] : []), ...code];
+  // A project with nothing public to open leads to its entry in the project list.
+  const page = p.caseStudy ? `/projects/${slug}` : links.length ? undefined : `/projects?q=${encodeURIComponent(p.name)}`;
   const { tag, line, name } = LINES[slug];
-  return { slug, name: name ?? p.name, tag, line, links, page: p.caseStudy ? `/projects/${slug}` : undefined };
+  return { slug, name: name ?? p.name, tag, line, links, page };
 }
 
 export const topActs = ['naman', 'settleai', 'molbhav', 'sensei-ai', 'movigo'].map(act);

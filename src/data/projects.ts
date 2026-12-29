@@ -45,7 +45,7 @@ const allProjects: Project[] = [
     id: 'P07', slug: 'fieldops-ai', name: 'FieldOps', category: 'systems', maturity: 'prototype', period: 'May 2026',
     summary: 'Workforce platform for a field team of about 20: GPS attendance from an Android foreground service, driver and retailer onboarding, call logs, HR records and a points engine whose weights live in the database.',
     stack: ['TypeScript', 'Express', 'Sequelize', 'MariaDB', 'Socket.io', 'Next.js', 'Flutter'],
-    links: [gh('FieldOps-AI')], caseStudy: true,
+    links: [], linkNote: 'Private code.', caseStudy: true,
   },
   {
     id: 'P08', slug: 'whatsapp-bulk-sender', name: 'WhatsApp Bulk Sender', category: 'systems', maturity: 'working', period: 'Sep 2026',
@@ -249,7 +249,7 @@ const allProjects: Project[] = [
   {
     id: 'P75', slug: 'leadscout', name: 'LeadScout', category: 'llm', also: ['agents'], maturity: 'working', period: 'Dec 2026',
     summary: 'Finds local businesses from a chat request such as "find 20 cafes near Vijay Nagar Indore", scores each lead with its reasons and writes a first pitch. Follow-up questions become read-only SQL over the saved leads, with an Excel download.',
-    stack: ['Python', 'OpenStreetMap', 'BeautifulSoup', 'Gemini', 'SQL'], links: [gh('leadscout')],
+    stack: ['Python', 'OpenStreetMap', 'BeautifulSoup', 'Gemini', 'SQL'], links: [], linkNote: 'Private code.',
   },
   {
     id: 'P77', slug: 'molbhav', name: 'MolBhav', category: 'voice', also: ['agents'], maturity: 'deployed', period: 'Dec 2026',
