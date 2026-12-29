@@ -50,7 +50,7 @@ export const domains: Domain[] = [
     id: 'software',
     title: 'Software engineering for AI products',
     line: 'Products with money, races and restarts handled in code, shipped to real users.',
-    evidence: 'Movigo’s driver and retailer apps are live on Google Play and the App Store, on a backend I built alone.',
+    evidence: 'Movigo’s driver and retailer apps were published on Google Play and the App Store, on a backend I built from zero.',
     projects: ['movigo', 'routecore', 'hyperlocal-marketplace', 'refera', 'settleai'],
     skills: ['Node.js and Express', 'TypeScript', 'Concurrency-safe writes and state machines', 'Payments and webhooks: Razorpay, PayPal', 'Flutter, including Android background services', 'React and Next.js'],
   },

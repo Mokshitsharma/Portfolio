@@ -9,7 +9,7 @@ const LINES: Record<string, { tag: string; line: string; name?: string }> = {
   settleai: { tag: 'Proof first. Payout second.', line: 'Escrow for work that AI agents hire people to do. AI judges the photo, but only code can release the money.' },
   molbhav: { tag: 'Practise the bargain before you pay.', line: 'A voice coach that bluffs like a real shopkeeper, in 10 Indian languages, then shows you every bluff.' },
   'sensei-ai': { tag: 'Every stock call gets marked.', line: 'Price targets with honest probabilities for 58 NSE stocks, scored in public every trading day.' },
-  movigo: { tag: 'A city’s deliveries, built from zero.', line: 'A live marketplace in Indore: the backend, two mobile apps and the AI that runs on top.', name: 'Movigo' },
+  movigo: { tag: 'A city’s deliveries, built from zero.', line: 'A marketplace in Indore that ran until November 2026: the backend, two mobile apps and the AI on top.', name: 'Movigo' },
   toolforge: { tag: 'API spec in. Agent tools out.', line: 'Agents read an API, build a tool server for it, test it live and check it for security holes.' },
   leadscout: { tag: 'Ask in plain words. Get customers.', line: '“Find 20 cafes near Vijay Nagar” becomes a scored list of leads with a first pitch for each.' },
   voicedesk: { tag: 'Haggle all you like. It knows its floor.', line: 'Call a shop from your browser and bargain out loud. The price is set by code, never by the AI’s mood.' },

@@ -8,7 +8,7 @@ import type { ExternalLink, Maturity } from '../data/types';
 
 // Quiet text tag. Colour only where it carries meaning: sage for live systems, brass for active work.
 const tagTone: Record<Maturity, string> = {
-  production: 'text-clear border-clear/50',
+  ended: 'border-current/30',
   deployed: 'text-clear border-clear/50',
   working: 'border-current/30',
   'in-progress': 'border-brass text-brass',
@@ -18,7 +18,7 @@ const tagTone: Record<Maturity, string> = {
 };
 
 export function StatusMark({ maturity, className = '', tone = 'light' }: { maturity: Maturity; className?: string; tone?: 'light' | 'dark' }) {
-  const live = maturity === 'production' || maturity === 'deployed';
+  const live = maturity === 'deployed';
   const toneClass = live && tone === 'dark' ? 'text-field-light border-field-light/50' : tagTone[maturity];
   return (
     <span className={`label inline-flex items-center whitespace-nowrap border px-2 py-0.5 ${toneClass} ${className}`}>

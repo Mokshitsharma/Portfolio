@@ -4,7 +4,7 @@ import { firstSentence, projectBySlug } from './projects';
 
 export const cardCopy: Record<string, { pitch: string; detail: string }> = {
   movigo: {
-    pitch: 'A delivery marketplace in Indore with driver and retailer apps on Google Play and the App Store. I built it as its founding engineer.',
+    pitch: 'A delivery marketplace in Indore that ran until November 2026, with driver and retailer apps published on Google Play and the App Store. I built it as its founding engineer.',
     detail: 'One conditional database write decides which driver wins a booking.',
   },
   settleai: {

@@ -16,7 +16,7 @@ export const profile = {
   // The final résumé is still to come (31 Oct 2026); every download link hides itself while this is null.
   resume: null as string | null,
   intro:
-    'I build intelligent systems, agentic workflows and data-driven products, and I measure them on held-out data before I trust them. I built a live delivery marketplace in Indore from zero as its founding engineer, with the AI and data layer that ran it.',
+    'I build intelligent systems, agentic workflows and data-driven products, and I measure them on held-out data before I trust them. I built a delivery marketplace in Indore from zero as its founding engineer, with the AI and data layer that ran it. It was in production until November 2026.',
 };
 
 export const education = {

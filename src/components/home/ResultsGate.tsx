@@ -9,7 +9,7 @@ import { clamp01, mix, seg, useReducedMotion, useScrollScene } from '../../hooks
 // Everything follows the scroll and is written straight to the elements. With reduced motion the end state is shown.
 
 const RESULTS = [
-  { value: 'About 400', unit: 'bookings a day', text: 'At Movigo, up from about 140, on the marketplace I built.', to: '/projects/movigo', link: 'See Movigo' },
+  { value: 'About 3x', unit: 'order growth', text: 'At Movigo, on the marketplace I built from zero.', to: '/projects/movigo', link: 'See Movigo' },
   { value: '81%', unit: 'of calls resolved', text: 'By my voice agent, without a person. 1,200+ calls at Movigo.', to: '/experience', link: 'See my experience' },
   { value: '83.3%', unit: 'accuracy', text: 'Sensei’s next-day price targets, baseline 63.8%. 58 NSE stocks, cross-validated.', to: '/projects/sensei-ai', link: 'See Sensei' },
   { value: '18%', unit: 'more sales', text: 'On average, for the 12+ clients I served at Kangaroo Software.', to: '/experience', link: 'See my experience' },

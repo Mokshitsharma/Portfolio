@@ -47,7 +47,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'data-engineer',
     title: 'Data Engineer',
-    fit: 'I build the pipelines that models and dashboards stand on. CricXAI keeps 1.36 million deliveries in Parquet, about 15 times smaller than the CSV, and Movigo’s backend runs scheduled jobs and a 15-second dispatch loop in production.',
+    fit: 'I build the pipelines that models and dashboards stand on. CricXAI keeps 1.36 million deliveries in Parquet, about 15 times smaller than the CSV, and Movigo’s backend ran scheduled jobs and a 15-second dispatch loop in production until November 2026.',
     resume: resume('Data_Analyst', 'Data résumé'),
     projects: [
       { slug: 'cricxai' },
@@ -109,7 +109,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'python-developer',
     title: 'Python Developer',
-    fit: 'Most of my agent and machine learning work is Python: LangGraph agents, FastAPI services, data pipelines and their test suites. Naman has 1,650 passing pytest tests, ToolForge 327 and CricXAI 79.',
+    fit: 'Most of my agent and machine learning work is Python: LangGraph agents, FastAPI services, data pipelines and their test suites. Naman has 1,796 passing pytest tests, ToolForge 371 and CricXAI 79.',
     resume: resume('AIML_Engineer', 'Python résumé'),
     projects: [{ slug: 'naman' }, { slug: 'toolforge' }, { slug: 'cricxai' }, { slug: 'sensei-ai' }, { slug: 'ai-business-analytics' }],
     experience: ['E08', 'E07', 'E03'],
@@ -119,7 +119,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'full-stack-developer',
     title: 'Full-Stack Developer',
-    fit: 'I build complete products: the backend, the apps and the console that runs them. At Movigo I was the founding engineer behind a live marketplace whose driver and retailer apps are on Google Play and the App Store.',
+    fit: 'I build complete products: the backend, the apps and the console that runs them. At Movigo I was the founding engineer behind a marketplace that ran until November 2026, with driver and retailer apps published on Google Play and the App Store.',
     resume: resume('FullStack_Developer', 'Full-Stack Developer résumé'),
     projects: [{ slug: 'movigo' }, { slug: 'refera' }, { slug: 'hyperlocal-marketplace' }, { slug: 'dairy-collection-manager' }, { slug: 'settleai' }],
     experience: ['E09'],
@@ -129,7 +129,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'software-engineer',
     title: 'Software Engineer',
-    fit: 'I write software that handles races, money and restarts correctly, and I build the data structures underneath when it matters. Movigo settles driver races with one conditional write; RouteCore’s hand-built k-d tree is 408 times faster than brute force at 100,000 points.',
+    fit: 'I write software that handles races, money and restarts correctly, and I build the data structures underneath when it matters. Movigo settled driver races with one conditional write; RouteCore’s hand-built k-d tree is 408 times faster than brute force at 100,000 points.',
     resume: resume('Software_Engineer', 'Software Engineer résumé'),
     projects: [{ slug: 'movigo' }, { slug: 'routecore' }, { slug: 'hyperlocal-marketplace' }, { slug: 'refera' }, { slug: 'settleai' }],
     experience: ['E09', 'E11', 'E04'],

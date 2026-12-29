@@ -13,11 +13,11 @@ export default function AboutMe() {
           <div className="mt-8 space-y-6 text-[1.125rem] leading-[1.75] text-charcoal/80 md:text-[1.25rem]">
             <p>
               I’m <strong>Mokshit Sharma</strong>, an <strong>AI/ML engineer</strong> from Indore, now at Astrapse Labs. Before that I was
-              the founding engineer at Movigo, where I built a live delivery marketplace from zero: the backend, the driver and
+              the founding engineer at Movigo, where I built a delivery marketplace from zero: the backend, the driver and
               retailer apps, and the AI that ran on top.
             </p>
             <p>
-              The company reported bookings growing from about 140 to <strong>about 400 a day</strong>, and cancelled bookings
+              It ran in production until November 2026. The company reported <strong>about 3x order growth</strong>, and cancelled bookings
               falling from 40% to <strong>12%</strong>. My voice agent took more than 1,200 calls and resolved{' '}
               <strong>81% of them</strong> without a person. Earlier, at Kangaroo Software, I built machine learning models and
               chatbots for more than 12 clients, whose sales rose 18% on average.

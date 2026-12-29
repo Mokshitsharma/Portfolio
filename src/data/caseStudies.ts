@@ -7,14 +7,14 @@ const allCaseStudies: CaseStudy[] = [
   {
     slug: 'movigo',
     layout: 'production',
-    title: 'Movigo: a live marketplace, and the AI layer that runs it',
+    title: 'Movigo: a delivery marketplace, and the AI layer that ran it',
     lede:
-      'Movigo connects retailers and customers in Indore with drivers on two-, three- and four-wheelers. As its founding engineer I built the product from zero, then added the data and AI layer on top: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
+      'Movigo connected retailers and customers in Indore with drivers on two-, three- and four-wheelers. As its founding engineer I built the product from zero, then added the data and AI layer on top: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
     context:
-      'Retailers book a delivery, nearby drivers get a ringing offer, one driver wins it, and the booking is tracked live until a PIN confirms delivery. The operations team needs to change prices, zones and commission without waiting for an app release, and drivers work on low-end Android phones that kill background apps.',
+      'Retailers booked a delivery, nearby drivers got a ringing offer, one driver won it, and the booking was tracked live until a PIN confirmed delivery. The operations team needed to change prices, zones and commission without waiting for an app release, and drivers worked on low-end Android phones that kill background apps.',
     role:
       'Founding Engineer (AI/ML), April to November 2026. I joined as App Developer, became Lead App Developer in May and Founding Engineer in June. I built the backend, the Flutter driver and retailer apps, the admin console, store releases and production support, and later reviewed the work of two junior engineers.',
-    status: 'In production. Driver and retailer apps on Google Play (1K+ installs each in October 2026); retailer app on the App Store. The code is the company’s and private; the AI results here are as reported by Movigo for September and October 2026.',
+    status: 'Ran in production until November 2026; the service is now shut down. Both apps were published on Google Play (1K+ installs each in October 2026) and the retailer app on the App Store. The code is the company’s and private; the AI results here are as reported by Movigo for September and October 2026.',
     map: {
       title: 'System map',
       caption: 'Explanatory diagram drawn from the backend’s route groups and services. Not a screenshot.',
@@ -44,13 +44,13 @@ const allCaseStudies: CaseStudy[] = [
     ],
     sections: [
       {
-        heading: 'Applied ML in a live marketplace',
-        body: ['Once the platform was stable, the work moved to the data on top of it. The models run in production and are tracked with MLflow and drift monitoring (reported).'],
+        heading: 'Applied ML in a real marketplace',
+        body: ['Once the platform was stable, the work moved to the data on top of it. The models ran in production until November 2026 and were tracked with MLflow and drift monitoring (reported).'],
         points: ['Demand forecasting', 'Cancellation-risk scoring before a booking is dispatched', 'Smart dispatch ranking of candidate drivers', 'Supply-aware surge pricing, aligned with Porter and Rapido', 'Fraud and churn detection', 'ETA correction'],
       },
       {
         heading: 'Voice AI and a support copilot',
-        body: ['A voice calling agent answers general queries and hands over to a person when it should; it has handled 1,200+ calls and resolves 81% without one (reported). A RAG support copilot answers driver and retailer policy questions, also with human escalation.'],
+        body: ['A voice calling agent answered general queries and handed over to a person when it should; it handled 1,200+ calls and resolved 81% without one (reported). A RAG support copilot answered driver and retailer policy questions, also with human escalation.'],
       },
       {
         heading: 'Document verification',
@@ -72,17 +72,17 @@ const allCaseStudies: CaseStudy[] = [
       {
         heading: 'Releases and infrastructure',
         body: [
-          'The driver and retailer apps ship to Google Play and the retailer app to the App Store, with iOS builds automated on Codemagic. The backend moved from a VPS to AWS (reported).',
+          'The driver and retailer apps were published on Google Play and the retailer app on the App Store, with iOS builds automated on Codemagic. The backend moved from a VPS to AWS (reported).',
         ],
       },
     ],
     facts: [
       { label: 'Cancellation rate', value: '40% to 12%', source: 'Reported by Movigo, September to October 2026' },
-      { label: 'Daily bookings', value: 'About 140 to about 400', source: 'Reported by Movigo, September to October 2026' },
+      { label: 'Order growth', value: 'About 3x', source: 'Reported by Movigo, September to October 2026' },
       { label: 'Price-match accuracy', value: '65% to 92% within a month', source: 'Reported by Movigo' },
       { label: 'Voice agent', value: '1,200+ calls, 81% resolved without a person', source: 'Reported by Movigo' },
       { label: 'API routes', value: '400+ across six route groups', source: 'Route declarations in the backend source, October 2026' },
-      { label: 'Store presence', value: '2 apps on Google Play, 1 on the App Store', source: 'Public store listings, October 2026' },
+      { label: 'Store presence', value: '2 apps published on Google Play, 1 on the App Store', source: 'Public store listings, October 2026' },
       { label: 'Google Play installs', value: '1K+ per app', source: 'Public store listings, October 2026' },
     ],
     quality: [
@@ -174,7 +174,7 @@ const allCaseStudies: CaseStudy[] = [
       { label: 'Swagger Petstore', value: 'The tester sent design bugs back to the designer, which fixed them on the second round', source: 'examples/petstore/scorecard.json' },
       { label: 'xkcd', value: '2 tools, 2 of 2 live calls passed', source: 'examples/xkcd/scorecard.json' },
     ],
-    quality: ['All 18 real OpenAPI specs in the benchmark parse and produce a valid server, Stripe included: 1,887 endpoints in total.', 'The security auditor folds constants, decodes base64 and hex, and follows aliases without ever running the code.', '327 passing pytest tests on Linux and Windows, with linting and type checks in CI.', 'Every build writes a scorecard, the full call log and per-step timings.', 'A 102-endpoint spec fits a 16,000-character prompt budget, so builds run on free-tier models.'],
+    quality: ['All 18 real OpenAPI specs in the benchmark parse and produce a valid server, Stripe included: 1,887 endpoints in total.', 'The security auditor folds constants, decodes base64 and hex, and follows aliases without ever running the code.', '371 passing pytest tests on Linux and Windows, with linting and type checks in CI.', 'Every build writes a scorecard, the full call log and per-step timings.', 'A 102-endpoint spec fits a 16,000-character prompt budget, so builds run on free-tier models.'],
     related: ['settleai', 'naman'],
   },
 
@@ -211,7 +211,7 @@ const allCaseStudies: CaseStudy[] = [
       { heading: 'Control center and form filling', body: ['A local control center shows the agents, jobs, emails, a mailbox ledger of every job email in both inboxes, the pipeline and tasks. A Chrome extension fills application forms from my profile and saved answers in one click, learns new answers as I type them, and never submits on its own.'] },
       { heading: 'What it can do', points: ['Apps, windows, browser tabs, volume, brightness, screenshots, lock and shutdown', 'Spotify and YouTube playback, checked through Windows UI Automation', 'Reminders, routines, tasks and a weekly timetable', 'Job search with a fit score and reasons, tracked applications', 'Starting coding builds in a folder and showing the reports', 'Memory of facts and preferences, forgotten on request', 'Anything connected MCP servers provide'] },
     ],
-    quality: ['1,650 passing pytest tests across voice, skills, MCP, the hub, memory, job outreach, the agents and the browser agent.', 'Answers are spoken sentence by sentence while the next sentence is synthesised, and the wake word runs on an offline Whisper model.', 'State lives in SQLite: memories and tasks, plus LangGraph checkpoints for conversations.'],
+    quality: ['1,796 passing pytest tests across voice, skills, MCP, the hub, memory, job outreach, the agents and the browser agent.', 'Answers are spoken sentence by sentence while the next sentence is synthesised, and the wake word runs on an offline Whisper model.', 'State lives in SQLite: memories and tasks, plus LangGraph checkpoints for conversations.'],
     related: ['toolforge', 'voicedesk'],
   },
 
@@ -402,7 +402,7 @@ const allCaseStudies: CaseStudy[] = [
     lede: 'Customers order from local shops and riders deliver in about thirty minutes. Most of the work is in what happens when things go wrong: a shop ignores an order, a rider goes offline, a webhook races a button press, the server restarts mid-delivery.',
     context: 'A customer web app, a store dashboard and an operations API for a delivery marketplace in Indore, with payments and rider dispatch integrated.',
     role: 'Designed and built alone.',
-    status: 'Working build; all 52 backend tests pass.',
+    status: 'Working build; all 56 backend tests pass.',
     flow: {
       title: 'Order lifecycle',
       caption: 'Explanatory diagram of the order state machine. Each arrow is a conditional update that only applies if the order is still in the expected state.',
@@ -421,7 +421,7 @@ const allCaseStudies: CaseStudy[] = [
       { title: 'Recovery on boot', body: 'At startup every in-flight order is reconciled: stale ones are flagged for review, unassigned ones are re-dispatched and active rides re-attached. A watchdog repeats the check every minute, and the health endpoint reports it.' },
     ],
     sections: [],
-    quality: ['52 backend tests, all passing when re-run on 19 October 2026, covering the state machine, checkout and payments, dispatch retry and escalation, restart recovery and webhooks.', 'Stock is reserved atomically and every state change is a conditional update.'],
+    quality: ['56 backend tests, all passing when re-run on 29 December 2026, covering the production settings check, the state machine, checkout and payments, dispatch retry and escalation, restart recovery and webhooks.', 'Stock is reserved atomically and every state change is a conditional update.'],
     related: ['movigo', 'refera'],
   },
 

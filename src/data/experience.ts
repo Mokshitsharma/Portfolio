@@ -46,11 +46,11 @@ export const roles: Role[] = [
     summary:
       'I built the product from zero and launched it, then added the data and AI layer that ran it: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification. Later I also reviewed the work of two junior engineers.',
     work: [
-      'Live in production when I left: demand forecasting, cancellation-risk scoring, smart dispatch ranking, supply-aware surge pricing, fraud and churn detection and ETA correction, tracked with MLflow and drift monitoring (reported).',
-      'Cancellations fell from 40% to 12% while daily bookings grew from about 140 to about 400 in September and October 2026. Price-match accuracy rose from 65% to 92% (reported by Movigo).',
+      'Ran in production until November 2026: demand forecasting, cancellation-risk scoring, smart dispatch ranking, supply-aware surge pricing, fraud and churn detection and ETA correction, tracked with MLflow and drift monitoring (reported).',
+      'Cancellations fell from 40% to 12% with about 3x order growth in September and October 2026. Price-match accuracy rose from 65% to 92% (reported by Movigo).',
       'A voice calling agent that handled 1,200+ calls and resolved 81% without a person, and a RAG support copilot for driver and retailer policy questions, both with human escalation (reported).',
       'OCR with checksum validation, face match and a human-review queue, keeping identity data masked (reported).',
-      'A Node.js and MongoDB backend with real-time dispatch, race-safe booking acceptance and signature-verified Razorpay payments; Flutter driver and retailer apps on Google Play and the App Store.',
+      'A Node.js and MongoDB backend with real-time dispatch, race-safe booking acceptance and signature-verified Razorpay payments; Flutter driver and retailer apps published on Google Play and the App Store.',
       'Server-driven pricing, zones and dispatch radius that operations change without an app release; releases on Codemagic; a move from a VPS to AWS (reported).',
       'Live tracking and chat moved from Socket.IO to Pusher under real traffic with no downtime. A 60-second cache cut pricing reads on the database from 100+ a second to zero, and a self-hosted map router cut the Google Maps bill.',
       'Reports for the founders on demand by zone, driver performance, pricing and expansion, and the product specs for surge pricing, driver incentives, referrals and loyalty.',

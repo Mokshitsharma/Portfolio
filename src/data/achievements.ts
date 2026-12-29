@@ -47,11 +47,11 @@ export const plaques: Plaque[] = [
   },
   {
     id: 'movigo-stores',
-    title: 'Movigo apps on Google Play and the App Store',
+    title: 'Movigo apps published on Google Play and the App Store',
     context: 'Movigo Innovations Pvt. Ltd.',
     when: '2026',
     body: [
-      'I built and released the Movigo driver and retailer apps. Both are on Google Play, with 1K+ installs each in October 2026, and the retailer app is also on the App Store.',
+      'I built and released the Movigo driver and retailer apps. Both were published on Google Play, with 1K+ installs each in October 2026, and the retailer app was also published on the App Store.',
     ],
     internal: [{ label: 'Read the Movigo case study', to: '/projects/movigo' }],
     external: projectBySlug('movigo')!.links,

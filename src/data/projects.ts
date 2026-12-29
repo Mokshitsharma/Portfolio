@@ -17,7 +17,7 @@ export const categories: { id: Category; title: string; short: string; blurb: st
 
 // Status vocabulary. "Working" means it runs end to end.
 export const maturityLabel: Record<Maturity, string> = {
-  production: 'In production',
+  ended: 'Ran until Nov 2026',
   deployed: 'Deployed',
   working: 'Working',
   'in-progress': 'In development',
@@ -27,10 +27,10 @@ export const maturityLabel: Record<Maturity, string> = {
 };
 
 const allProjects: Project[] = [
-  // Production
+  // Ran in production, now shut down
   {
-    id: 'P06', slug: 'movigo', name: 'Movigo logistics platform', category: 'systems', also: ['ml', 'llm', 'voice'], maturity: 'production', period: 'Apr - Nov 2026',
-    summary: 'A live delivery marketplace in Indore, built end to end as its founding engineer, with a data and AI layer on top: demand forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
+    id: 'P06', slug: 'movigo', name: 'Movigo logistics platform', category: 'systems', also: ['ml', 'llm', 'voice'], maturity: 'ended', period: 'Apr - Nov 2026',
+    summary: 'A delivery marketplace in Indore that ran in production until November 2026, built end to end as its founding engineer, with a data and AI layer on top: demand forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
     stack: ['Node.js', 'Express', 'MongoDB', 'Flutter', 'Pusher', 'Razorpay', 'Firebase Cloud Messaging', 'OSRM'],
     links: [
       { label: 'Movigo Driver on Google Play', href: 'https://play.google.com/store/apps/details?id=com.app.movigodriver', kind: 'store' },
@@ -56,7 +56,7 @@ const allProjects: Project[] = [
     id: 'P09', slug: 'hyperlocal-marketplace', name: 'Hyperlocal Marketplace', category: 'systems', maturity: 'working', period: 'Sep 2026',
     summary: 'Customers order from local Indore shops and riders deliver in about 30 minutes. The order state machine survives races, payment webhooks and server restarts.',
     stack: ['Node.js', 'Express', 'PostgreSQL', 'Drizzle', 'Socket.io', 'React', 'Next.js', 'TypeScript'],
-    links: [gh('Hyperlocal-Marketplace')], tests: '52 backend tests, all passing.', caseStudy: true,
+    links: [gh('Hyperlocal-Marketplace')], tests: '56 backend tests, all passing.', caseStudy: true,
   },
 
   // Agents
@@ -72,13 +72,13 @@ const allProjects: Project[] = [
     id: 'P02', slug: 'toolforge', name: 'ToolForge', category: 'agents', maturity: 'working', period: 'Sep-Dec 2026',
     summary: 'Point it at an OpenAPI spec and agents design an MCP server, test it against the live API and audit it for security problems, with a person approving the tool plan.',
     stack: ['Python', 'LangGraph', 'MCP', 'Pydantic', 'Typer', 'pytest'],
-    links: [gh('ToolForge')], tests: '327 passing pytest tests, run on Linux and Windows.', caseStudy: true, featured: true,
+    links: [gh('ToolForge')], tests: '371 passing pytest tests, run on Linux and Windows.', caseStudy: true, featured: true,
   },
   {
     id: 'P03', slug: 'naman', name: 'Naman', category: 'agents', also: ['voice'], maturity: 'working', period: 'Sep-Dec 2026',
     summary: 'A voice agent on my laptop and phone, plus a team of parallel agents that find jobs, score them, apply on 12 job boards and company career pages by itself, send emails and read the replies. A supervisor agent checks every application before it goes out.',
     stack: ['Python', 'LangGraph', 'Groq', 'MCP', 'faster-whisper', 'Telegram', 'SQLite'],
-    links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '1,650 passing pytest tests.',
+    links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '1,796 passing pytest tests.',
     caseStudy: true, featured: true,
   },
   {
@@ -255,7 +255,7 @@ const allProjects: Project[] = [
     id: 'P77', slug: 'molbhav', name: 'MolBhav', category: 'voice', also: ['agents'], maturity: 'deployed', period: 'Dec 2026',
     summary: 'A voice bargaining coach for Indian shoppers in 10 Indian languages, Hinglish and English. Practise against a shopkeeper who bluffs, see afterwards which “final” prices were bluffs, then get help in a real shop. Built on Sarvam AI for the Sarvam Year-End Hackathon.',
     stack: ['Next.js', 'TypeScript', 'Sarvam AI', 'Vercel'],
-    links: [gh('molbhav'), { label: 'Live demo', href: 'https://molbhav-six.vercel.app', kind: 'demo' }, { label: 'Video', href: 'https://youtu.be/sLsf9yYDIbo', kind: 'demo' }],
+    links: [gh('molbhav'), { label: 'Live demo', href: 'https://molbhav-six.vercel.app', kind: 'demo' }, { label: 'Video', href: 'https://youtu.be/sLsf9yYDIbo', kind: 'demo' }], tests: '367 passing tests.',
   },
   {
     id: 'P76', slug: 'ganitguru-exam', name: 'GanitGuru Exam', category: 'llm', maturity: 'working', period: 'Dec 2026',

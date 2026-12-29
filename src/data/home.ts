@@ -61,7 +61,7 @@ export const shelves: Shelf[] = [
   { id: 'aiml', title: 'AI / ML Engineer', tint: '#0d6e63', line: 'Models with honest evaluation and explanations, and LLM systems with measured retrieval.', slugs: caseFirst(inCats(['ml', 'llm'])) },
   { id: 'agentic', title: 'Agentic AI Engineer', tint: '#6a3daf', line: 'Agents that use real tools, with code deciding anything risky and a person approving it; voice agents included.', slugs: caseFirst(inCats(['agents', 'voice'])) },
   { id: 'data', title: 'Data Analyst / Business Analyst', tint: '#4a6b16', line: 'Questions answered with SQL, pandas and Power BI, from job markets and e-commerce to stocks and retail.', slugs: caseFirst(inCats(['data'])) },
-  { id: 'software', title: 'Software engineering behind the AI', tint: '#36495e', line: 'The production side that ships the models: ledgers, state machines, payments and apps live on both stores.', slugs: ['movigo', 'refera', 'routecore', 'hyperlocal-marketplace', 'fieldops-ai', 'dairy-collection-manager', 'seedsphere', 'portfolio'] },
+  { id: 'software', title: 'Software engineering behind the AI', tint: '#36495e', line: 'The production side that ships the models: ledgers, state machines, payments and apps published on both stores.', slugs: ['movigo', 'refera', 'routecore', 'hyperlocal-marketplace', 'fieldops-ai', 'dairy-collection-manager', 'seedsphere', 'portfolio'] },
 ];
 
 /* ---------------------------------------------------------------- Skills in six columns, for the assistant */

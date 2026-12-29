@@ -43,7 +43,7 @@ const fixed: PageMeta[] = [
   {
     path: '/achievements',
     title: `Achievements | ${suffix}`,
-    description: 'Certificates, the degree in progress, Movigo apps on Google Play and the App Store, the PayPal AI Hackathon 2026 entry and Kaggle Playground entries.',
+    description: 'Certificates, the degree in progress, Movigo apps published on Google Play and the App Store, the PayPal AI Hackathon 2026 entry and Kaggle Playground entries.',
   },
   {
     path: '/roles',
