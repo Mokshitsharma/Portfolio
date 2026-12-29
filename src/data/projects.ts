@@ -17,7 +17,7 @@ export const categories: { id: Category; title: string; short: string; blurb: st
 
 // Status vocabulary. "Working" means it runs end to end.
 export const maturityLabel: Record<Maturity, string> = {
-  ended: 'Ran until Nov 2026',
+  shipped: 'Shipped',
   deployed: 'Deployed',
   working: 'Working',
   'in-progress': 'In development',
@@ -27,10 +27,10 @@ export const maturityLabel: Record<Maturity, string> = {
 };
 
 const allProjects: Project[] = [
-  // Ran in production, now shut down
+  // Shipped to production
   {
-    id: 'P06', slug: 'movigo', name: 'Movigo logistics platform', category: 'systems', also: ['ml', 'llm', 'voice'], maturity: 'ended', period: 'Apr - Nov 2026',
-    summary: 'A delivery marketplace in Indore that ran in production until November 2026, built end to end as its founding engineer, with a data and AI layer on top: demand forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
+    id: 'P06', slug: 'movigo', name: 'Movigo logistics platform', category: 'systems', also: ['ml', 'llm', 'voice'], maturity: 'shipped', period: 'Apr - Nov 2026',
+    summary: 'A delivery marketplace in Indore, built end to end as its founding engineer, with a data and AI layer on top: demand forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
     stack: ['Node.js', 'Express', 'MongoDB', 'Flutter', 'Pusher', 'Razorpay', 'Firebase Cloud Messaging', 'OSRM'],
     links: [
       { label: 'Movigo Driver on Google Play', href: 'https://play.google.com/store/apps/details?id=com.app.movigodriver', kind: 'store' },

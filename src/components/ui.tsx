@@ -8,7 +8,7 @@ import type { ExternalLink, Maturity } from '../data/types';
 
 // Quiet text tag. Colour only where it carries meaning: sage for live systems, brass for active work.
 const tagTone: Record<Maturity, string> = {
-  ended: 'border-current/30',
+  shipped: 'border-current/30',
   deployed: 'text-clear border-clear/50',
   working: 'border-current/30',
   'in-progress': 'border-brass text-brass',

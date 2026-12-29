@@ -17,7 +17,7 @@ export default function AboutMe() {
               retailer apps, and the AI that ran on top.
             </p>
             <p>
-              It ran in production until November 2026. The company reported <strong>about 3x order growth</strong>, and cancelled bookings
+              The company reported <strong>about 3x order growth</strong>, and cancelled bookings
               falling from 40% to <strong>12%</strong>. My voice agent took more than 1,200 calls and resolved{' '}
               <strong>81% of them</strong> without a person. Earlier, at Kangaroo Software, I built machine learning models and
               chatbots for more than 12 clients, whose sales rose 18% on average.

@@ -47,7 +47,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'data-engineer',
     title: 'Data Engineer',
-    fit: 'I build the pipelines that models and dashboards stand on. CricXAI keeps 1.36 million deliveries in Parquet, about 15 times smaller than the CSV, and Movigo’s backend ran scheduled jobs and a 15-second dispatch loop in production until November 2026.',
+    fit: 'I build the pipelines that models and dashboards stand on. CricXAI keeps 1.36 million deliveries in Parquet, about 15 times smaller than the CSV, and Movigo’s backend ran scheduled jobs and a 15-second dispatch loop in production.',
     resume: resume('Data_Analyst', 'Data résumé'),
     projects: [
       { slug: 'cricxai' },
@@ -119,7 +119,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'full-stack-developer',
     title: 'Full-Stack Developer',
-    fit: 'I build complete products: the backend, the apps and the console that runs them. At Movigo I was the founding engineer behind a marketplace that ran until November 2026, with driver and retailer apps published on Google Play and the App Store.',
+    fit: 'I build complete products: the backend, the apps and the console that runs them. At Movigo I was the founding engineer behind a delivery marketplace, with driver and retailer apps published on Google Play and the App Store.',
     resume: resume('FullStack_Developer', 'Full-Stack Developer résumé'),
     projects: [{ slug: 'movigo' }, { slug: 'refera' }, { slug: 'hyperlocal-marketplace' }, { slug: 'dairy-collection-manager' }, { slug: 'settleai' }],
     experience: ['E09'],

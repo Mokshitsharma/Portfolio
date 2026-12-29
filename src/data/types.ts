@@ -6,7 +6,7 @@ export type Category = 'ml' | 'agents' | 'llm' | 'voice' | 'data' | 'systems' | 
 
 // How far a project got. Shown on every project so a reader can tell a live system from an exercise.
 export type Maturity =
-  | 'ended' // ran in production for real users, now shut down
+  | 'shipped' // built, released and used by real users
   | 'deployed' // publicly reachable
   | 'working' // runs end to end, not deployed
   | 'in-progress' // actively being built

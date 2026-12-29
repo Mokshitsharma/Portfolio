@@ -14,7 +14,7 @@ const allCaseStudies: CaseStudy[] = [
       'Retailers booked a delivery, nearby drivers got a ringing offer, one driver won it, and the booking was tracked live until a PIN confirmed delivery. The operations team needed to change prices, zones and commission without waiting for an app release, and drivers worked on low-end Android phones that kill background apps.',
     role:
       'Founding Engineer (AI/ML), April to November 2026. I joined as App Developer, became Lead App Developer in May and Founding Engineer in June. I built the backend, the Flutter driver and retailer apps, the admin console, store releases and production support, and later reviewed the work of two junior engineers.',
-    status: 'Ran in production until November 2026; the service is now shut down. Both apps were published on Google Play (1K+ installs each in October 2026) and the retailer app on the App Store. The code is the company’s and private; the AI results here are as reported by Movigo for September and October 2026.',
+    status: 'Shipped to production. Both apps were published on Google Play (1K+ installs each in October 2026) and the retailer app on the App Store. The code is the company’s and private; the AI results here are as reported by Movigo for September and October 2026.',
     map: {
       title: 'System map',
       caption: 'Explanatory diagram drawn from the backend’s route groups and services. Not a screenshot.',
@@ -45,7 +45,7 @@ const allCaseStudies: CaseStudy[] = [
     sections: [
       {
         heading: 'Applied ML in a real marketplace',
-        body: ['Once the platform was stable, the work moved to the data on top of it. The models ran in production until November 2026 and were tracked with MLflow and drift monitoring (reported).'],
+        body: ['Once the platform was stable, the work moved to the data on top of it. The models ran in production and were tracked with MLflow and drift monitoring (reported).'],
         points: ['Demand forecasting', 'Cancellation-risk scoring before a booking is dispatched', 'Smart dispatch ranking of candidate drivers', 'Supply-aware surge pricing, aligned with Porter and Rapido', 'Fraud and churn detection', 'ETA correction'],
       },
       {
