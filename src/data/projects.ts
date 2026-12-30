@@ -203,7 +203,7 @@ const allProjects: Project[] = [
     id: 'P12', slug: 'dairy-collection-manager', name: 'Dairy Collection Manager', category: 'systems', maturity: 'working', period: 'Sep 2026',
     summary: 'Daily milk register for a collection centre: fat-based rate charts, supplier ledgers, advances repaid in instalments and one-transaction settlements.',
     stack: ['React', 'Vite', 'Supabase', 'PostgreSQL', 'Vercel'],
-    links: [gh('Dairy-Collection-Manager')], caseStudy: true,
+    links: [], linkNote: 'Private code.', caseStudy: true,
   },
   {
     id: 'P13', slug: 'community-platform', name: 'Community platform', category: 'systems', maturity: 'prototype', period: 'Mar 2026',
