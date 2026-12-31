@@ -5,7 +5,7 @@ import type { ExternalLink } from './types';
 // everything else come from projects.ts.
 
 const LINES: Record<string, { tag: string; line: string; name?: string }> = {
-  'osvyn': { tag: 'Hotel buying, without the registers.', line: 'Quotes in about 7 days instead of 5 to 7 weeks. My AI reads the brochure, checks the plan and compares suppliers.' },
+  'osvyn': { tag: 'Hotel buying, without the registers.', line: 'Quotes in about 7 days instead of 5 to 7 weeks. My AI reads the brochure, ranks suppliers and answers from the hotel’s own data.' },
   'yasalam': { tag: 'Helps local artists find their people.', line: 'I built its AI from scratch. Nour, the chatbot, cut support calls by about 40%, and artists now get people recommended to them.' },
   naman: { tag: 'Applies for jobs while I sleep.', line: 'A team of AI agents that finds jobs, scores them, applies on 12 job boards and answers the emails.' },
   settleai: { tag: 'Proof first. Payout second.', line: 'Escrow for work that AI agents hire people to do. AI judges the photo, but only code can release the money.' },

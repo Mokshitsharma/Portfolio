@@ -7,7 +7,7 @@ const allCaseStudies: CaseStudy[] = [
   {
     slug: 'osvyn',
     layout: 'production',
-    title: 'OSVYN: hotel procurement with AI that plans, checks and compares',
+    title: 'OSVYN: hotel procurement with AI that reads, ranks and answers',
     lede: 'Hotels used to run their buying from registers, spreadsheets and long email threads. OSVYN, a live platform with about 200 users, takes a hotel from its requirements to an order, and the AI I built removes the slow manual steps on the way. Quotes that took 5 to 7 weeks now arrive in about 7 days.',
     context: 'A hotel opening or refit means thousands of items, many suppliers and quantities that depend on rooms, beds and guests. One wrong count is repeated across every room.',
     role: 'AI/ML Engineer at Astrapse Labs. I rebuilt the brochure parser and built the AI around it from scratch: the plain-words setup, plan checker, quote advisor, supplier ranking and an assistant that answers from the hotel’s own data. I also tightened access control and quantity calculations.',
@@ -30,11 +30,11 @@ const allCaseStudies: CaseStudy[] = [
       { title: 'A ranking that gives its reasons', body: 'Suppliers are ranked on price, location, score and response time, and each place in the list comes with its reasons. An unknown price never helps a supplier.' },
     ],
     sections: [
-      { heading: 'AI features I shipped', points: ['Brochure parser: reads about 50 pages in about 2 seconds, down from 20, and fills in the hotel’s values from them', 'Smart start: a description or a room list becomes a filled-in project', 'Plan checker: points out missing or unusual values and proposes the fix', 'Quote advisor: finds differences and missing items, and drafts the question to each supplier', 'Supplier ranking with reasons', 'Price engine: past prices and live market prices give a benchmark for every requirement', 'Ask: an assistant that answers from the hotel’s own saved data and knows the screen the user is on'] },
+      { heading: 'AI features I built', points: ['Brochure parser: reads about 50 pages in about 2 seconds, down from 20, and fills in the hotel’s values from them', 'Smart start: a description or a room list becomes a filled-in project', 'Plan checker: points out missing or unusual values and proposes the fix', 'Quote advisor: finds differences and missing items, and drafts the question to each supplier', 'Supplier ranking with reasons', 'Price engine: past prices and live market prices give a benchmark for every requirement', 'Ask: an assistant that answers from the hotel’s own saved data and knows the screen the user is on'] },
       { heading: 'What it replaced', body: ['Registers, spreadsheets and email threads. Requirements, checks, quotes and orders now sit in one place, and calculation mistakes are caught before an order goes out.', 'Hotels used to type every value in by hand. Now the AI fills them in from the brochure and the hotel checks them. The company’s team reports that users rate the app very good and easy to use.'] },
     ],
     facts: [
-      { label: 'Time to get quotes', value: '5-7 weeks to about 7 days', source: 'Reported by Astrapse Labs' },
+      { label: 'Time to get quotes', value: '5-7 weeks to about 7 days', source: 'Before and after, December 2026' },
       { label: 'Reading a 50-page brochure', value: '20 s to about 2 s', source: 'Before and after the rebuilt parser' },
       { label: 'Users', value: 'About 200', source: 'Astrapse Labs, December 2026' },
     ],
@@ -70,8 +70,8 @@ const allCaseStudies: CaseStudy[] = [
       { heading: 'Measured, not assumed', body: ['The platform records which suggestions are opened, which lead to a request and which are accepted, so the ranking can be tuned on real results. A fixed set of questions checks the assistant’s answers before a release.'] },
     ],
     facts: [
-      { label: 'Support calls', value: 'About 40% fewer', source: 'Reported by Astrapse Labs' },
-      { label: 'Chat tickets resolved by Nour', value: 'About 80%', source: 'Reported by Astrapse Labs' },
+      { label: 'Support calls', value: 'About 40% fewer', source: 'After Nour, December 2026' },
+      { label: 'Chat tickets resolved by Nour', value: 'About 80%', source: 'Without a person, December 2026' },
       { label: 'Users', value: 'About 200', source: 'Astrapse Labs, December 2026' },
     ],
     related: ['osvyn', 'movigo'],

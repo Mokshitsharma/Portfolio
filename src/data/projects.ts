@@ -39,7 +39,7 @@ const allProjects: Project[] = [
   },
   {
     id: 'P80', slug: 'osvyn', featured: true, name: 'OSVYN', category: 'agents', also: ['llm', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
-    summary: 'A live hotel procurement platform with about 200 users that moves buying out of registers and email. Quotes that took 5 to 7 weeks now arrive in about 7 days. I built and shipped its AI: a brochure parser, a plain-words project setup, a plan checker, supplier ranking, a quote advisor and an assistant that answers from the hotel’s own data.',
+    summary: 'A live hotel procurement platform with about 200 users that moves buying out of registers and email. Quotes that took 5 to 7 weeks now arrive in about 7 days. I built its AI: a brochure parser, a plain-words project setup, a plan checker, supplier ranking, a quote advisor and an assistant that answers from the hotel’s own data.',
     stack: ['Python', 'Flask', 'React', 'TypeScript', 'Groq', 'AWS EC2'],
     links: [{ label: 'Live site', href: 'https://www.osvyn.asia', kind: 'site' }], linkNote: 'Company code, built at Astrapse Labs.',
     caseStudy: true,
