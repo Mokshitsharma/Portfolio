@@ -8,11 +8,11 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
     detail: 'One conditional database write decides which driver wins a booking.',
   },
   'osvyn': {
-    pitch: 'A live hotel procurement platform that moves buying out of registers and email. I built its AI features, from project setup to quote comparison.',
+    pitch: 'A live hotel procurement platform that moves buying out of registers and email. I built its AI from scratch, from reading the brochure to comparing quotes.',
     detail: 'Code works out every quantity and price; the model only reads, words and explains.',
   },
   'yasalam': {
-    pitch: 'A live music platform for local artists in the UAE. I redesigned its whole AI system: assistant, recommendations and search.',
+    pitch: 'A live music platform for local artists in the UAE. I built its AI from scratch: chatbot, recommendations and search.',
     detail: 'Every suggested person comes with the reasons behind the match.',
   },
   settleai: {

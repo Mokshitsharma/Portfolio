@@ -6,7 +6,7 @@ import type { ExternalLink } from './types';
 
 const LINES: Record<string, { tag: string; line: string; name?: string }> = {
   'osvyn': { tag: 'Hotel buying, without the registers.', line: 'Live with about 200 users. My AI features set up the project, check the plan, rank suppliers and compare quotes.' },
-  'yasalam': { tag: 'Helps local artists find their people.', line: 'Live with about 200 users in the UAE. I redesigned its AI: the assistant, the recommendations and the search.' },
+  'yasalam': { tag: 'Helps local artists find their people.', line: 'Live with about 200 users in the UAE. I built its AI from scratch: the chatbot, the recommendations and the search.' },
   naman: { tag: 'Applies for jobs while I sleep.', line: 'A team of AI agents that finds jobs, scores them, applies on 12 job boards and answers the emails.' },
   settleai: { tag: 'Proof first. Payout second.', line: 'Escrow for work that AI agents hire people to do. AI judges the photo, but only code can release the money.' },
   molbhav: { tag: 'Practise the bargain before you pay.', line: 'A voice coach that bluffs like a real shopkeeper, in 10 Indian languages, then shows you every bluff.' },

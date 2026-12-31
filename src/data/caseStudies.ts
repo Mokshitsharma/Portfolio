@@ -10,7 +10,7 @@ const allCaseStudies: CaseStudy[] = [
     title: 'OSVYN: hotel procurement with AI that plans, checks and compares',
     lede: 'Hotels used to run their buying from registers, spreadsheets and long email threads. OSVYN, a live platform with about 200 users, takes a hotel from its requirements to an order, and the AI features I built remove the slow and error-prone steps on the way.',
     context: 'A hotel opening or refit means thousands of items, many suppliers and quantities that depend on rooms, beds and guests. One wrong count is repeated across every room.',
-    role: 'AI/ML Engineer at Astrapse Labs. I built the plain-words setup, plan checker, quote advisor and supplier ranking, extended the assistant to answer from the hotel’s own data, and fixed quote reading and quantity calculations.',
+    role: 'AI/ML Engineer at Astrapse Labs. I built its AI from scratch: the brochure parser, plain-words setup, plan checker, quote advisor, supplier ranking and an assistant that answers from the hotel’s own data. I also tightened access control and quantity calculations.',
     status: 'Live, with about 200 users. The backend runs on AWS EC2. The code is the company’s and private.',
     flow: {
       title: 'From a description to an order',
@@ -30,7 +30,7 @@ const allCaseStudies: CaseStudy[] = [
       { title: 'A ranking that gives its reasons', body: 'Suppliers are ranked on price, location, score and response time, and each place in the list comes with its reasons. An unknown price never helps a supplier.' },
     ],
     sections: [
-      { heading: 'AI features I shipped', points: ['Smart start: a description or a room list becomes a filled-in project', 'Plan checker: points out missing or unusual values and proposes the fix', 'Quote advisor: finds differences and missing items, and drafts the question to each supplier', 'Supplier ranking with reasons', 'Ask: an assistant that answers from the hotel’s own saved data and knows the screen the user is on'] },
+      { heading: 'AI features I shipped', points: ['Brochure parser: a 50-page hotel brochure becomes structured items and quantities', 'Smart start: a description or a room list becomes a filled-in project', 'Plan checker: points out missing or unusual values and proposes the fix', 'Quote advisor: finds differences and missing items, and drafts the question to each supplier', 'Supplier ranking with reasons', 'Ask: an assistant that answers from the hotel’s own saved data and knows the screen the user is on'] },
       { heading: 'What it replaced', body: ['Registers, spreadsheets and email threads. Requirements, checks, quotes and orders now sit in one place, and calculation mistakes are caught before an order goes out.'] },
     ],
     related: ['movigo', 'settleai'],
@@ -40,9 +40,9 @@ const allCaseStudies: CaseStudy[] = [
     slug: 'yasalam',
     layout: 'production',
     title: 'YaSalam: AI that helps local artists find their people',
-    lede: 'YaSalam is a live platform with about 200 users that supports local artists in the UAE. I redesigned its whole AI system: an assistant that learns from support, a recommendation engine and a plain-words search.',
+    lede: 'YaSalam is a live platform with about 200 users that supports local artists in the UAE. I built its AI system from scratch: a chatbot that learns from support, a recommendation engine and a plain-words search.',
     context: 'A singer needs a producer, a producer needs a vocalist, and both want someone nearby who shares their music. A directory makes them search; a good suggestion brings them together.',
-    role: 'AI/ML Engineer at Astrapse Labs, responsible for the whole AI system: the assistant, recommendations and search. I redesigned it and shipped it to production.',
+    role: 'AI/ML Engineer at Astrapse Labs, responsible for the whole AI system: the assistant, recommendations and search. I built it from scratch and shipped it to production.',
     status: 'Live, with about 200 users. The code is the company’s and private.',
     flow: {
       title: 'How a suggestion is made',
