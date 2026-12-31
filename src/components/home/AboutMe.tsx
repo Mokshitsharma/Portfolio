@@ -23,7 +23,7 @@ export default function AboutMe() {
               chatbots for more than 12 clients, whose sales rose 18% on average.
             </p>
             <p>
-              Today I work mostly on AI agents, language models and voice. My second strength is software engineering: Java, data structures,
+              Today I work mostly on AI agents, language models and voice. Behind the AI is software engineering: Java, data structures,
               system design and backends. I’m also in the fourth year of an integrated B.Tech and
               M.Tech in AI and Data Science at Devi Ahilya Vishwavidyalaya, with a {education.grade}.
             </p>

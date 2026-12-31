@@ -58,7 +58,7 @@ export default function ProjectShow() {
         <div className="shell">
           <h2 id="projects-title">Projects</h2>
           <div className="show-intro">
-            <p>Things I built because I wanted them to exist.</p>
+            <p>Production platforms first, then the systems I built on my own.</p>
             <p className="show-more">
               <Link to="/projects">See all {projects.length} projects</Link>
               <a href="https://github.com/Mokshitsharma" target="_blank" rel="noopener noreferrer">View all on GitHub</a>

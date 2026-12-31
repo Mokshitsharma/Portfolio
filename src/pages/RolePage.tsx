@@ -2,7 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowUpRight, Download } from 'lucide-react';
 import { oldRoles, rolePageBySlug, type RoleProject } from '../data/rolePages';
 import { cardFor } from '../data/cards';
-import { currentRole, formatRange, mainRole, roles } from '../data/experience';
+import { currentAreas, currentRole, formatRange, mainRole, roles } from '../data/experience';
 import { maturityLabel, projectBySlug } from '../data/projects';
 import { profile } from '../data/profile';
 import { lineHex } from '../data/visuals';
@@ -73,7 +73,7 @@ export default function RolePage() {
                 <h3 className="headline mt-1 text-[1.5rem]">{currentRole.title}</h3>
                 <p className="ui font-semibold">{currentRole.org}, {currentRole.place}</p>
                 <ul className="mt-2 max-w-xl list-disc space-y-1 pl-5">
-                  {currentRole.work!.map((w) => <li key={w} className="ui text-slate">{w}</li>)}
+                  {currentRole.work!.map((w, n) => <li key={w} className="ui text-slate"><strong className="font-semibold text-charcoal">{currentAreas[n]}. </strong>{w}</li>)}
                 </ul>
               </li>
               <li className="py-5">

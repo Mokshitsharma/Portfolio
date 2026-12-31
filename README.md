@@ -46,9 +46,9 @@ on the page is ordinary HTML.
 | Route | Content |
 |---|---|
 | `/` | The tour: roles, top results, six featured projects, the timeline, certificates, skills and contact |
-| `/projects` | 15 projects in three groups (Agents and Voice, LLM and ML, Software Engineering): search by name or technology, filter by group and status (filters live in the URL) |
-| `/projects/:slug` | Case studies, for example Movigo, SettleAI, ToolForge, Naman, docIQ, RouteCore and CricXAI |
-| `/roles`, `/roles/:slug` | AI Engineer, Agentic AI Engineer and Software Engineer, each with five projects; the older role addresses redirect here |
+| `/projects` | 17 projects in three groups (Agents and Voice, LLM and ML, Software Engineering): search by name or technology, filter by group and status (filters live in the URL) |
+| `/projects/:slug` | Case studies, for example Movigo, OSVYN, YaSalam, SettleAI, ToolForge, Naman, docIQ, RouteCore and CricXAI |
+| `/roles`, `/roles/:slug` | AI Engineer, Agentic AI Engineer, Software Engineer and Forward Deployed Engineer, each with five projects; the older role addresses redirect here |
 | `/experience` | Astrapse, Movigo, Kangaroo and Evoastra; `/internships` redirects here |
 | `/skills` | Skills by domain, each linked to the projects that use it |
 | `/achievements` | Certificates and two hackathon entries |

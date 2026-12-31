@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { currentRole, formatRange, internships, mainRole } from '../../data/experience';
+import { currentAreas, currentRole, formatRange, internships, mainRole } from '../../data/experience';
 import type { ExternalLink } from '../../data/types';
 import { education } from '../../data/profile';
 
@@ -13,7 +13,7 @@ interface Stop { key: string; year: string; when: string; title: string; org: st
 const stops: Stop[] = [
   {
     key: currentRole.id, year: currentRole.start.slice(0, 4), when: formatRange(currentRole.start, currentRole.end),
-    title: currentRole.title, org: `${currentRole.org}, ${currentRole.place}`, points: currentRole.work ?? [], areas: currentRole.workAreas,
+    title: currentRole.title, org: `${currentRole.org}, ${currentRole.place}`, points: currentRole.work ?? [], areas: currentAreas,
   },
   {
     key: mainRole.id, year: mainRole.start.slice(0, 4), when: formatRange(mainRole.start, mainRole.end),

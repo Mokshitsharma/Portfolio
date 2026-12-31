@@ -30,8 +30,13 @@ const allCaseStudies: CaseStudy[] = [
       { title: 'A ranking that gives its reasons', body: 'Suppliers are ranked on price, location, score and response time, and each place in the list comes with its reasons. An unknown price never helps a supplier.' },
     ],
     sections: [
-      { heading: 'AI features I shipped', points: ['Brochure parser: a 50-page hotel brochure becomes structured items and quantities', 'Smart start: a description or a room list becomes a filled-in project', 'Plan checker: points out missing or unusual values and proposes the fix', 'Quote advisor: finds differences and missing items, and drafts the question to each supplier', 'Supplier ranking with reasons', 'Ask: an assistant that answers from the hotel’s own saved data and knows the screen the user is on'] },
+      { heading: 'AI features I shipped', points: ['Brochure parser: a 50-page hotel brochure becomes structured items and quantities', 'Smart start: a description or a room list becomes a filled-in project', 'Plan checker: points out missing or unusual values and proposes the fix', 'Quote advisor: finds differences and missing items, and drafts the question to each supplier', 'Supplier ranking with reasons', 'Price engine: past prices and live market prices give a benchmark for every requirement', 'Ask: an assistant that answers from the hotel’s own saved data and knows the screen the user is on'] },
       { heading: 'What it replaced', body: ['Registers, spreadsheets and email threads. Requirements, checks, quotes and orders now sit in one place, and calculation mistakes are caught before an order goes out.'] },
+    ],
+    facts: [
+      { label: 'Users', value: 'About 200', source: 'Astrapse Labs, December 2026' },
+      { label: 'AI features I shipped', value: '7', source: 'Parser, smart start, plan checker, quote advisor, supplier ranking, price engine and assistant' },
+      { label: 'Runs on', value: 'AWS EC2', source: 'Backend deployment' },
     ],
     related: ['movigo', 'settleai'],
   },
@@ -63,6 +68,11 @@ const allCaseStudies: CaseStudy[] = [
     sections: [
       { heading: 'An assistant that learns from support', body: ['The redesigned assistant remembers the conversation, replies in the user’s language and hands over to a person when one is needed. A solved ticket becomes a drafted answer; once an admin approves it, the assistant uses it from then on.'] },
       { heading: 'Measured, not assumed', body: ['The platform records which suggestions are opened, which lead to a request and which are accepted, so the ranking can be tuned on real results. A fixed set of questions checks the assistant’s answers before a release.'] },
+    ],
+    facts: [
+      { label: 'Users', value: 'About 200', source: 'Astrapse Labs, December 2026' },
+      { label: 'AI systems I shipped', value: '3', source: 'Chatbot with support, recommendation engine and plain-words search' },
+      { label: 'Steps tracked per suggestion', value: '3', source: 'Opened, requested, accepted' },
     ],
     related: ['osvyn', 'movigo'],
   },

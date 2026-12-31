@@ -122,5 +122,10 @@ export function formatRange(start: string, end: string) {
 }
 
 export const currentRole = roles.find((r) => r.id === 'E18')!;
+/** The current role's line labels with their product in front, for places that show the lines without the product headings. */
+export const currentAreas = currentRole.workGroups!.flatMap((g, i, all) => {
+  const from = all.slice(0, i).reduce((sum, x) => sum + x.count, 0);
+  return currentRole.workAreas!.slice(from, from + g.count).map((a) => (g.href ? `${g.title}: ${a}` : a));
+});
 export const mainRole = roles.find((r) => r.id === 'E01')!; // Movigo, the main engineering job
 export const internships = roles.filter((r) => r.type !== 'Employment' && r !== currentRole); // earlier internships
