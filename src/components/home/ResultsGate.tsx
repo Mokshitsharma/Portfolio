@@ -11,7 +11,7 @@ import { clamp01, mix, seg, useReducedMotion, useScrollScene } from '../../hooks
 const RESULTS = [
   { value: 'About 3x', unit: 'order growth', text: 'At Movigo, on the marketplace I built from zero.', to: '/projects/movigo', link: 'See Movigo' },
   { value: '81%', unit: 'of calls resolved', text: 'By my voice agent, without a person. 1,200+ calls at Movigo.', to: '/experience', link: 'See my experience' },
-  { value: 'About 200', unit: 'users on each', text: 'of OSVYN and YaSalam, two live platforms that run AI features I built.', to: '/experience', link: 'See my experience' },
+  { value: '7 days', unit: 'to get quotes', text: 'On OSVYN, down from 5 to 7 weeks. Live, with about 200 users.', to: '/projects/osvyn', link: 'See OSVYN' },
   { value: '18%', unit: 'more sales', text: 'On average, for the 12+ clients I served at Kangaroo Software.', to: '/experience', link: 'See my experience' },
 ];
 
