@@ -48,7 +48,7 @@ const fixed: PageMeta[] = [
   {
     path: '/roles',
     title: `Roles | ${suffix}`,
-    description: 'One page per role: AI Engineer, Agentic AI Engineer and Software Engineer, each with five projects.',
+    description: 'One page per role: AI Engineer, Agentic AI Engineer, Software Engineer and Forward Deployed Engineer, each with five projects.',
   },
   {
     path: '/contact',

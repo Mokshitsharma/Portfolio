@@ -5,6 +5,69 @@ import type { CaseStudy } from './types';
 
 const allCaseStudies: CaseStudy[] = [
   {
+    slug: 'hotel-procurement',
+    layout: 'production',
+    title: 'Hotel procurement: AI that plans, checks and compares',
+    lede: 'Hotels used to run their buying from registers, spreadsheets and long email threads. This live platform, with about 200 users, takes a hotel from its requirements to an order, and the AI features I built remove the slow and error-prone steps on the way.',
+    context: 'A hotel opening or refit means thousands of items, many suppliers and quantities that depend on rooms, beds and guests. One wrong count is repeated across every room.',
+    role: 'AI/ML Engineer at Astrapse Labs. I built the plain-words setup, plan checker, quote advisor and supplier ranking, extended the assistant to answer from the hotel’s own data, and fixed quote reading and quantity calculations.',
+    status: 'Live, with about 200 users. The backend runs on AWS EC2. The code is the company’s and private.',
+    flow: {
+      title: 'From a description to an order',
+      caption: 'The model reads and explains; code owns every number.',
+      stages: [
+        { label: 'Describe the hotel', note: 'plain words or a room list', kind: 'io' },
+        { label: 'Propose the setup', kind: 'model' },
+        { label: 'Check the plan', note: 'missing or unusual values', kind: 'rule' },
+        { label: 'Rank suppliers', kind: 'rule' },
+        { label: 'Compare quotes', kind: 'rule' },
+        { label: 'Hotel decides', kind: 'human' },
+      ],
+    },
+    decisions: [
+      { title: 'Code owns every number', body: 'Quantities, totals and comparisons are worked out in code. A quote’s total is calculated from its line prices, never copied from the page. The model reads text and words the explanation.' },
+      { title: 'Proposals, not silent changes', body: 'Setup values, plan fixes and assistant suggestions are shown as proposals. The hotel accepts them before anything changes.' },
+      { title: 'A ranking that gives its reasons', body: 'Suppliers are ranked on price, location, score and response time, and each place in the list comes with its reasons. An unknown price never helps a supplier.' },
+    ],
+    sections: [
+      { heading: 'AI features I shipped', points: ['Smart start: a description or a room list becomes a filled-in project', 'Plan checker: points out missing or unusual values and proposes the fix', 'Quote advisor: finds differences and missing items, and drafts the question to each supplier', 'Supplier ranking with reasons', 'Ask: an assistant that answers from the hotel’s own saved data and knows the screen the user is on'] },
+      { heading: 'What it replaced', body: ['Registers, spreadsheets and email threads. Requirements, checks, quotes and orders now sit in one place, and calculation mistakes are caught before an order goes out.'] },
+    ],
+    related: ['movigo', 'settleai'],
+  },
+
+  {
+    slug: 'music-platform',
+    layout: 'production',
+    title: 'Live music: AI that helps local artists find their people',
+    lede: 'A live platform with about 200 users that supports local artists in the UAE. I redesigned its whole AI system: an assistant that learns from support, a recommendation engine and a plain-words search.',
+    context: 'A singer needs a producer, a producer needs a vocalist, and both want someone nearby who shares their music. A directory makes them search; a good suggestion brings them together.',
+    role: 'AI/ML Engineer at Astrapse Labs, responsible for the whole AI system: the assistant, recommendations and search. I redesigned it and shipped it to production.',
+    status: 'Live, with about 200 users. The code is the company’s and private.',
+    flow: {
+      title: 'How a suggestion is made',
+      caption: 'Every suggestion can be explained, and its result is tracked.',
+      stages: [
+        { label: 'Read both profiles', kind: 'io' },
+        { label: 'Match needs both ways', kind: 'rule' },
+        { label: 'Weigh place and genres', kind: 'rule' },
+        { label: 'Show the reasons', kind: 'rule' },
+        { label: 'Track the outcome', note: 'opened, requested, accepted', kind: 'io' },
+      ],
+    },
+    decisions: [
+      { title: 'A match works both ways', body: 'The engine asks whether they are what you need and also whether you are what they need, then weighs city, shared genres, roles and activity.' },
+      { title: 'Reasons beside every suggestion', body: 'Each person is shown with why they were suggested. A nearly empty profile can never appear as a perfect match.' },
+      { title: 'Rules first, model second', body: 'Plain-sentence search reads known words with code and calls the language model only for the words it does not know, which keeps it fast and cheap.' },
+    ],
+    sections: [
+      { heading: 'An assistant that learns from support', body: ['The redesigned assistant remembers the conversation, replies in the user’s language and hands over to a person when one is needed. A solved ticket becomes a drafted answer; once an admin approves it, the assistant uses it from then on.'] },
+      { heading: 'Measured, not assumed', body: ['The platform records which suggestions are opened, which lead to a request and which are accepted, so the ranking can be tuned on real results. A fixed set of questions checks the assistant’s answers before a release.'] },
+    ],
+    related: ['hotel-procurement', 'movigo'],
+  },
+
+  {
     slug: 'movigo',
     layout: 'production',
     title: 'Movigo: a delivery marketplace, and the AI layer that ran it',
@@ -427,7 +490,7 @@ const allCaseStudies: CaseStudy[] = [
 
 ];
 
-const CASE_ORDER = ['naman', 'settleai', 'toolforge', 'sensei-ai', 'movigo', 'voicedesk', 'dociq', 'cricxai', 'ai-business-analytics', 'routecore'];
+const CASE_ORDER = ['movigo', 'hotel-procurement', 'music-platform', 'settleai', 'toolforge', 'dociq', 'voicedesk', 'naman', 'sensei-ai', 'cricxai', 'ai-business-analytics', 'routecore'];
 const caseRank = (slug: string) => { const i = CASE_ORDER.indexOf(slug); return i < 0 ? 99 : i; };
 export const caseStudies: CaseStudy[] = [...allCaseStudies].sort((a, b) => caseRank(a.slug) - caseRank(b.slug));
 

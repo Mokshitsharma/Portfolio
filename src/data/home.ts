@@ -19,19 +19,19 @@ export interface AboutRole {
 
 export const aboutRoles: AboutRole[] = [
   {
-    id: 'ai', title: 'AI Engineer',
-    body: 'Builds LLM applications and machine-learning models that are measured before they are trusted: retrieval that cites its passage, validation that keeps a match or company out of its own test, and reasons a non-specialist can read.',
-    projects: ['dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'], region: { x: 0.53, y: 0.08, r: 0.09 }, tint: '#0d6e63',
-  },
-  {
     id: 'agents', title: 'Agentic AI Engineer',
     body: 'Designs tool-using agents, MCP servers and voice agents, where the model proposes, plain code checks the plan, and a person approves the risky step or sets the limits.',
-    projects: ['naman', 'settleai', 'toolforge', 'molbhav', 'voicedesk'], region: { x: 0.86, y: 0.47, r: 0.075 }, tint: '#6a3daf',
+    projects: ['hotel-procurement', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'], region: { x: 0.86, y: 0.47, r: 0.075 }, tint: '#6a3daf',
+  },
+  {
+    id: 'ai', title: 'AI Engineer',
+    body: 'Builds LLM applications and machine-learning models that are measured before they are trusted: retrieval that cites its passage, validation that keeps a match or company out of its own test, and reasons a non-specialist can read.',
+    projects: ['music-platform', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'], region: { x: 0.53, y: 0.08, r: 0.09 }, tint: '#0d6e63',
   },
   {
     id: 'systems', title: 'Software Engineer',
     body: 'Writes backends that handle races, money and restarts, and the data structures underneath: Java, algorithms, system design and APIs, including Movigo’s backend, built from zero as its founding engineer.',
-    projects: ['movigo', 'routecore', 'system-design-atlas', 'settleai'], region: { x: 0.5, y: 0.83, r: 0.17 }, tint: '#36495e',
+    projects: ['movigo', 'hotel-procurement', 'routecore', 'system-design-atlas', 'settleai'], region: { x: 0.5, y: 0.83, r: 0.17 }, tint: '#36495e',
   },
 ];
 
@@ -64,9 +64,9 @@ export const shelves: Shelf[] = [
 export const skillColumns: { title: string; items: string[] }[] = [
   { title: 'AI agents and LLMs', items: ['LangGraph state machines and interrupts', 'Model Context Protocol servers and clients', 'Tool calling with human approval', 'RAG: BM25, vector and hybrid retrieval with citations', 'Retrieval and refusal evaluation', 'Fine-tuning a small model with QLoRA', 'Real-time voice: Whisper, streamed and interruptible speech'] },
   { title: 'Machine learning', items: ['Gradient boosting: LightGBM, XGBoost', 'scikit-learn pipelines, pandas and NumPy', 'Leakage-safe features, grouped cross-validation, calibration', 'SHAP explanations', 'PyTorch sequence models, reinforcement learning'] },
-  { title: 'Software engineering', items: ['Java', 'Data structures and algorithms: hash map, heap, k-d tree, Dijkstra, A*', 'System design', 'Concurrency-safe writes and state machines', 'Payments, webhooks and ledgers'] },
-  { title: 'Languages and backend', items: ['Python, TypeScript, JavaScript, SQL', 'Node.js, Express and FastAPI', 'PostgreSQL, MongoDB, SQLite, Chroma, Redis', 'Pusher, WebSockets, background jobs', 'React and Next.js'] },
-  { title: 'Cloud, delivery and testing', items: ['Docker and GitHub Actions', 'AWS (Movigo’s move from a VPS, reported)', 'Vercel and serverless functions', 'pytest, Vitest, JUnit, Playwright', 'MLflow experiment tracking'] },
+  { title: 'Software engineering', items: ['Java', 'Data structures and algorithms: hash map, heap, k-d tree, Dijkstra, A*', 'System design', 'Databases and operating systems: transactions, indexing, locks and processes', 'Concurrency-safe writes and state machines', 'Payments, webhooks and ledgers'] },
+  { title: 'Languages and backend', items: ['Python, TypeScript, JavaScript, SQL', 'Node.js, Express, FastAPI, Flask and Django', 'PostgreSQL, MongoDB, SQLite, Chroma, Redis', 'Pusher, WebSockets, background jobs', 'React and Next.js'] },
+  { title: 'Cloud, delivery and testing', items: ['Docker and GitHub Actions', 'AWS in production: EC2, S3 and RDS', 'Vercel and serverless functions', 'pytest, Vitest, JUnit, Playwright', 'MLflow experiment tracking'] },
 ];
 
 /* ---------------------------------------------------------------- Want to know more about me? */

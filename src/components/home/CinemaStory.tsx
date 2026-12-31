@@ -46,6 +46,7 @@ export default function CinemaStory() {
         <div className="cine-right">
           <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
           <p className="cine-line">{profile.line}</p>
+          <p className="cine-line">{profile.proof}</p>
         </div>
       </div>
       <div className="cine-me">

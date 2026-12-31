@@ -18,6 +18,8 @@ export const roles: Role[] = [
     start: '2026-12',
     end: 'present',
     type: 'Internship',
+    summary:
+      'I build and ship AI features on two live platforms with about 200 users each: one for hotel procurement and one for live music in the UAE.',
     work: [
       'Took over a basic prototype of a hotel procurement platform and rebuilt it, including the machine learning and the food and beverage section.',
       'An ML pipeline turns a hotel’s 50-page brochure into structured items and quantities in about 1 second.',
@@ -25,10 +27,13 @@ export const roles: Role[] = [
       'A price engine combines past prices with live market prices and gives the hotel a benchmark for every requirement.',
       'A ranking scores suppliers on price, location, quality and response time. A quote advisor compares their offers and drafts the question to ask each one.',
       'A hotel described in plain words, or a room list, becomes a filled-in project. A plan checker then points out missing or unusual values and proposes the fix.',
+      'For the live-music platform: a recommendation engine that suggests people and gives its reasons, and a search that reads plain sentences.',
+      'Its AI assistant, redesigned from the ground up: chat memory, replies in the user’s language, handover to a person, support tickets, and solved tickets that become approved answers.',
       'A separate system of AI agents searches several platforms for potential clients and hands the leads to the sales team.',
       'Cloud work on AWS (EC2 and S3) and Firebase with OTP sign-in, plus a better interface, more accurate calculations and multithreading.',
     ],
-    workAreas: ['Platform rebuild', 'Document ML', 'LLM assistant', 'Price engine', 'Suppliers and quotes', 'Smart start and checks', 'Multi-agent lead generation', 'Cloud and quality'],
+    workAreas: ['Platform rebuild', 'Document ML', 'LLM assistant', 'Price engine', 'Suppliers and quotes', 'Smart start and checks', 'Recommendations and search', 'AI assistant', 'Multi-agent lead generation', 'Cloud and quality'],
+    projects: ['hotel-procurement', 'music-platform'],
   },
   {
     id: 'E01',
@@ -67,12 +72,14 @@ export const roles: Role[] = [
     work: [
       'A sales prediction model that reached 79% accuracy on weekly sales.',
       'Machine-learning models and chatbots for 12+ clients, from data preparation to delivery. On average their sales rose 18%, profit rose 15% and expenses fell 10% (as reported).',
+      'Helped one client cut its expenses by about ₹5 lakh a year.',
       'An AI chatbot designed around ethical AI.',
       'A speech-to-text solution.',
     ],
     workAreas: [
       'Sales prediction',
       'Client work',
+      'Cost savings',
       'Chatbot',
       'Speech',
     ],

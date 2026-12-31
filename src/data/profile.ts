@@ -9,6 +9,7 @@ export const profile = {
   name: 'Mokshit Sharma',
   headline: 'AI Engineer | Agentic AI',
   line: 'I build AI agents that do real work, safely.',
+  proof: 'AI shipped to production on three platforms with real users.',
   location: 'Indore, India',
   availability: 'Available for internships and full-time roles, remote, hybrid or on-site in India',
   email: 'sharman48520@gmail.com',
@@ -17,7 +18,7 @@ export const profile = {
   // The final résumé is still to come (31 Oct 2026); every download link hides itself while this is null.
   resume: null as string | null,
   intro:
-    'I build AI agents that do real work, safely: the model proposes, code checks, and a person approves the risky step or sets the limits. My second strength is software engineering: Java, data structures and algorithms, system design and backends. As founding engineer I built a delivery marketplace in Indore from zero, with the AI layer that ran it.',
+    'I build AI agents that do real work, safely: the model proposes, code checks, and a person approves the risky step or sets the limits. I have shipped AI to production on three platforms with real users: a delivery marketplace I built from zero as founding engineer, a hotel procurement platform and a live-music platform. Behind the AI is full software engineering: system design, databases, operating systems, cloud on AWS, Java, and data structures and algorithms.',
 };
 
 export const education = {

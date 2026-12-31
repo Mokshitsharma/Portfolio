@@ -37,6 +37,20 @@ const allProjects: Project[] = [
     tests: '8 Flutter test files across the driver and retailer apps.',
     caseStudy: true,
   },
+  {
+    id: 'P80', slug: 'hotel-procurement', featured: true, name: 'Hotel procurement platform', category: 'agents', also: ['llm', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
+    summary: 'A live platform with about 200 users that moves hotel buying out of registers and email. I built and shipped its AI features: a plain-words project setup, a plan checker, supplier ranking, a quote advisor and an assistant that answers from the hotel’s own data.',
+    stack: ['Python', 'Flask', 'React', 'TypeScript', 'Groq', 'AWS EC2'],
+    links: [], linkNote: 'Company code, built at Astrapse Labs.',
+    caseStudy: true,
+  },
+  {
+    id: 'P81', slug: 'music-platform', featured: true, name: 'Live-music platform', category: 'llm', also: ['agents', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
+    summary: 'A live platform with about 200 users that supports local artists in the UAE. I redesigned its whole AI system and shipped it: an assistant that hands over to a person and learns from solved tickets, a recommendation engine, and a people search that reads plain sentences.',
+    stack: ['Python', 'Django', 'Next.js', 'TypeScript', 'Groq', 'PostgreSQL'],
+    links: [], linkNote: 'Company code, built at Astrapse Labs.',
+    caseStudy: true,
+  },
   // Agents
   {
     id: 'P01', slug: 'settleai', featured: true, name: 'SettleAI', category: 'agents', maturity: 'deployed', period: 'Oct-Dec 2026',
@@ -53,7 +67,7 @@ const allProjects: Project[] = [
     links: [gh('ToolForge')], tests: '401 tests, run on Linux and Windows.', caseStudy: true,
   },
   {
-    id: 'P03', slug: 'naman', featured: true, name: 'Naman', category: 'agents', maturity: 'working', period: 'Sep-Dec 2026',
+    id: 'P03', slug: 'naman', name: 'Naman', category: 'agents', maturity: 'working', period: 'Sep-Dec 2026',
     summary: 'A voice agent on my laptop and phone, plus a team of parallel agents that find jobs, score them, apply on 12 job boards and company career pages by itself, send emails and read the replies. A supervisor agent checks every application before it goes out.',
     stack: ['Python', 'LangGraph', 'Groq', 'MCP', 'faster-whisper', 'Telegram', 'SQLite'],
     links: [{ label: 'Demo and architecture (code on request)', href: 'https://github.com/Mokshitsharma/Naman', kind: 'repo' }], tests: '1,796 passing pytest tests.',
@@ -79,7 +93,7 @@ const allProjects: Project[] = [
     links: [gh('CricXAI'), { label: 'Live demo', href: 'https://cricxai.streamlit.app', kind: 'demo' }], tests: '79 passing pytest tests.', relation: 'Replaced cricket-strategy-ai, an earlier pipeline that scraped ball-by-ball commentary and extracted shot type and bowling intent with NLP rules.', caseStudy: true,
   },
   {
-    id: 'P18', slug: 'sensei-ai', featured: true, name: 'Sensei AI', category: 'llm', maturity: 'deployed', period: 'Feb-Dec 2026',
+    id: 'P18', slug: 'sensei-ai', name: 'Sensei AI', category: 'llm', maturity: 'deployed', period: 'Feb-Dec 2026',
     summary: 'A calibrated price-target probability and stock-ranking engine for 58 NSE stocks. Every evening a free GitHub Actions run publishes labels, target ladders with probabilities from 1 day to 6 months and SHAP reasons, then scores every matured call automatically. Grew out of a five-model signal platform (LSTM, temporal CNN, PPO, HMM, FinBERT).',
     stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'PyTorch', 'FinBERT', 'GitHub Actions', 'Next.js'],
     links: [gh('Sensei'), { label: 'Live site', href: 'https://sensei-1.vercel.app', kind: 'site' }], tests: '262 pytest tests.', caseStudy: true,
@@ -135,6 +149,6 @@ export const firstSentence = (text: string) => {
   return i === -1 ? text : text.slice(0, i + 1);
 };
 
-// The six featured projects first, then the rest by group.
-const LEAD = ['naman', 'settleai', 'toolforge', 'molbhav', 'sensei-ai', 'movigo', 'voicedesk', 'dociq', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam', 'routecore', 'system-design-atlas'];
+// Production work first, then the strongest agent projects, then the rest by group.
+const LEAD = ['movigo', 'hotel-procurement', 'music-platform', 'settleai', 'molbhav', 'toolforge', 'dociq', 'voicedesk', 'naman', 'routecore', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam', 'system-design-atlas'];
 export const projects: Project[] = [...allProjects].sort((a, b) => LEAD.indexOf(a.slug) - LEAD.indexOf(b.slug));
