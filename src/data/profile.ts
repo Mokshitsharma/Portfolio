@@ -18,7 +18,7 @@ export const profile = {
   // The final résumé is still to come (31 Oct 2026); every download link hides itself while this is null.
   resume: null as string | null,
   intro:
-    'I build AI agents that do real work, safely: the model proposes, code checks, and a person approves the risky step or sets the limits. I have shipped AI to production on three platforms with real users: a delivery marketplace I built from zero as founding engineer, a hotel procurement platform and a live-music platform. Behind the AI is full software engineering: system design, databases, operating systems, cloud on AWS, Java, and data structures and algorithms.',
+    'I build AI agents that do real work, safely: the model proposes, code checks, and a person approves the risky step or sets the limits. I have shipped AI to production on three platforms with real users: a delivery marketplace I built from zero as founding engineer, OSVYN for hotel procurement and YaSalam for live music. Behind the AI is full software engineering: system design, databases, operating systems, cloud on AWS, Java, and data structures and algorithms.',
 };
 
 export const education = {

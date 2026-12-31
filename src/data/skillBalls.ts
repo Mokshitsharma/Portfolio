@@ -59,7 +59,7 @@ export const balls: Ball[] = [
   ball('backend', 'Next.js', /next/i),
   ball('cloud', 'Docker', /docker/i, ['toolforge', 'cricxai', 'dociq']),
   ball('cloud', 'AWS', /aws/i, ['movigo']),
-  ball('ml', 'Recommendations', null, ['music-platform', 'hotel-procurement', 'movigo']),
+  ball('ml', 'Recommendations', null, ['yasalam', 'osvyn', 'movigo']),
   ball('cloud', 'Vercel', /vercel/i),
   ball('cloud', 'GitHub Actions', /github actions/i),
   ball('cloud', 'Playwright', /playwright/i),

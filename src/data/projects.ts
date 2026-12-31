@@ -38,17 +38,17 @@ const allProjects: Project[] = [
     caseStudy: true,
   },
   {
-    id: 'P80', slug: 'hotel-procurement', featured: true, name: 'Hotel procurement platform', category: 'agents', also: ['llm', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
-    summary: 'A live platform with about 200 users that moves hotel buying out of registers and email. I built and shipped its AI features: a plain-words project setup, a plan checker, supplier ranking, a quote advisor and an assistant that answers from the hotel’s own data.',
+    id: 'P80', slug: 'osvyn', featured: true, name: 'OSVYN', category: 'agents', also: ['llm', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
+    summary: 'A live hotel procurement platform with about 200 users that moves buying out of registers and email. I built and shipped its AI features: a plain-words project setup, a plan checker, supplier ranking, a quote advisor and an assistant that answers from the hotel’s own data.',
     stack: ['Python', 'Flask', 'React', 'TypeScript', 'Groq', 'AWS EC2'],
-    links: [], linkNote: 'Company code, built at Astrapse Labs.',
+    links: [{ label: 'Live site', href: 'https://www.osvyn.asia', kind: 'site' }], linkNote: 'Company code, built at Astrapse Labs.',
     caseStudy: true,
   },
   {
-    id: 'P81', slug: 'music-platform', featured: true, name: 'Live-music platform', category: 'llm', also: ['agents', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
-    summary: 'A live platform with about 200 users that supports local artists in the UAE. I redesigned its whole AI system and shipped it: an assistant that hands over to a person and learns from solved tickets, a recommendation engine, and a people search that reads plain sentences.',
+    id: 'P81', slug: 'yasalam', featured: true, name: 'YaSalam', category: 'llm', also: ['agents', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
+    summary: 'A live music platform with about 200 users that supports local artists in the UAE. I redesigned its whole AI system and shipped it: an assistant that hands over to a person and learns from solved tickets, a recommendation engine, and a people search that reads plain sentences.',
     stack: ['Python', 'Django', 'Next.js', 'TypeScript', 'Groq', 'PostgreSQL'],
-    links: [], linkNote: 'Company code, built at Astrapse Labs.',
+    links: [{ label: 'Live site', href: 'https://yasalam.music', kind: 'site' }], linkNote: 'Company code, built at Astrapse Labs.',
     caseStudy: true,
   },
   // Agents
@@ -150,5 +150,5 @@ export const firstSentence = (text: string) => {
 };
 
 // Production work first, then the strongest agent projects, then the rest by group.
-const LEAD = ['movigo', 'hotel-procurement', 'music-platform', 'settleai', 'molbhav', 'toolforge', 'dociq', 'voicedesk', 'naman', 'routecore', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam', 'system-design-atlas'];
+const LEAD = ['movigo', 'osvyn', 'yasalam', 'settleai', 'molbhav', 'toolforge', 'dociq', 'voicedesk', 'naman', 'routecore', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam', 'system-design-atlas'];
 export const projects: Project[] = [...allProjects].sort((a, b) => LEAD.indexOf(a.slug) - LEAD.indexOf(b.slug));

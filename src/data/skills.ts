@@ -15,7 +15,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Retrieval with citations and refusal evaluation', projects: ['dociq'] },
       { name: 'Real-time voice: streaming speech-to-text and text-to-speech', projects: ['voicedesk', 'naman', 'molbhav'] },
       { name: 'Fine-tuning a small language model with QLoRA', projects: ['toolforge'] },
-      { name: 'Assistants that answer from live product data', projects: ['hotel-procurement', 'music-platform'] },
+      { name: 'Assistants that answer from live product data', projects: ['osvyn', 'yasalam'] },
       { name: 'Groq, Gemini and Sarvam AI APIs', projects: ['settleai', 'naman', 'dociq', 'molbhav', 'ai-business-analytics', 'ai-brand-assistant'] },
       { name: 'Mock adapters and offline model stubs', projects: ['settleai', 'toolforge', 'dociq'] },
     ],
@@ -26,7 +26,7 @@ export const skillGroups: SkillGroup[] = [
     intro: 'Models with honest evaluation and explanations a non-specialist can read.',
     skills: [
       { name: 'Gradient boosting: LightGBM and XGBoost', projects: ['sensei-ai', 'cricxai', 'customer-churn-xai'] },
-      { name: 'Recommendation and ranking systems', projects: ['music-platform', 'hotel-procurement', 'movigo'] },
+      { name: 'Recommendation and ranking systems', projects: ['yasalam', 'osvyn', 'movigo'] },
       { name: 'SHAP explanations', projects: ['cricxai', 'sensei-ai', 'ai-business-analytics', 'customer-churn-xai'] },
       { name: 'Leakage-safe features, grouped cross-validation, calibration', projects: ['cricxai', 'sensei-ai'] },
       { name: 'scikit-learn pipelines', projects: ['ai-business-analytics', 'sensei-ai', 'customer-churn-xai'] },
@@ -58,8 +58,8 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: 'Node.js and Express', projects: ['movigo', 'voicedesk', 'dociq'] },
       { name: 'Python and FastAPI', projects: ['cricxai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'] },
-      { name: 'Flask and Django', projects: ['hotel-procurement', 'music-platform'] },
-      { name: 'TypeScript, React and Next.js', projects: ['hotel-procurement', 'music-platform', 'settleai', 'molbhav', 'system-design-atlas', 'dociq'] },
+      { name: 'Flask and Django', projects: ['osvyn', 'yasalam'] },
+      { name: 'TypeScript, React and Next.js', projects: ['osvyn', 'yasalam', 'settleai', 'molbhav', 'system-design-atlas', 'dociq'] },
       { name: 'Pusher and WebSockets', projects: ['movigo', 'voicedesk'] },
       { name: 'Payments and webhooks: Razorpay, PayPal', projects: ['movigo', 'settleai'] },
       { name: 'Scheduled jobs and background queues', projects: ['movigo', 'dociq', 'naman'] },
@@ -70,7 +70,7 @@ export const skillGroups: SkillGroup[] = [
     title: 'Databases',
     intro: '',
     skills: [
-      { name: 'PostgreSQL and SQL', projects: ['music-platform', 'settleai', 'ai-brand-assistant'] },
+      { name: 'PostgreSQL and SQL', projects: ['yasalam', 'settleai', 'ai-brand-assistant'] },
       { name: 'MongoDB with geospatial queries', projects: ['movigo', 'voicedesk', 'dociq'] },
       { name: 'SQLite', projects: ['naman'] },
       { name: 'Chroma and Redis', projects: ['dociq'] },
@@ -81,7 +81,7 @@ export const skillGroups: SkillGroup[] = [
     title: 'Cloud, delivery and testing',
     intro: '',
     skills: [
-      { name: 'AWS in production: EC2, S3 and RDS', projects: ['movigo', 'hotel-procurement'] },
+      { name: 'AWS in production: EC2, S3 and RDS', projects: ['movigo', 'osvyn'] },
       { name: 'Docker and GitHub Actions', projects: ['toolforge', 'cricxai', 'dociq'] },
       { name: 'Vercel and serverless functions', projects: ['molbhav', 'ai-brand-assistant'] },
       { name: 'pytest, Vitest, JUnit, Playwright', projects: ['naman', 'settleai', 'routecore'] },

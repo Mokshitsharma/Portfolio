@@ -5,10 +5,10 @@ import type { CaseStudy } from './types';
 
 const allCaseStudies: CaseStudy[] = [
   {
-    slug: 'hotel-procurement',
+    slug: 'osvyn',
     layout: 'production',
-    title: 'Hotel procurement: AI that plans, checks and compares',
-    lede: 'Hotels used to run their buying from registers, spreadsheets and long email threads. This live platform, with about 200 users, takes a hotel from its requirements to an order, and the AI features I built remove the slow and error-prone steps on the way.',
+    title: 'OSVYN: hotel procurement with AI that plans, checks and compares',
+    lede: 'Hotels used to run their buying from registers, spreadsheets and long email threads. OSVYN, a live platform with about 200 users, takes a hotel from its requirements to an order, and the AI features I built remove the slow and error-prone steps on the way.',
     context: 'A hotel opening or refit means thousands of items, many suppliers and quantities that depend on rooms, beds and guests. One wrong count is repeated across every room.',
     role: 'AI/ML Engineer at Astrapse Labs. I built the plain-words setup, plan checker, quote advisor and supplier ranking, extended the assistant to answer from the hotel’s own data, and fixed quote reading and quantity calculations.',
     status: 'Live, with about 200 users. The backend runs on AWS EC2. The code is the company’s and private.',
@@ -37,10 +37,10 @@ const allCaseStudies: CaseStudy[] = [
   },
 
   {
-    slug: 'music-platform',
+    slug: 'yasalam',
     layout: 'production',
-    title: 'Live music: AI that helps local artists find their people',
-    lede: 'A live platform with about 200 users that supports local artists in the UAE. I redesigned its whole AI system: an assistant that learns from support, a recommendation engine and a plain-words search.',
+    title: 'YaSalam: AI that helps local artists find their people',
+    lede: 'YaSalam is a live platform with about 200 users that supports local artists in the UAE. I redesigned its whole AI system: an assistant that learns from support, a recommendation engine and a plain-words search.',
     context: 'A singer needs a producer, a producer needs a vocalist, and both want someone nearby who shares their music. A directory makes them search; a good suggestion brings them together.',
     role: 'AI/ML Engineer at Astrapse Labs, responsible for the whole AI system: the assistant, recommendations and search. I redesigned it and shipped it to production.',
     status: 'Live, with about 200 users. The code is the company’s and private.',
@@ -64,7 +64,7 @@ const allCaseStudies: CaseStudy[] = [
       { heading: 'An assistant that learns from support', body: ['The redesigned assistant remembers the conversation, replies in the user’s language and hands over to a person when one is needed. A solved ticket becomes a drafted answer; once an admin approves it, the assistant uses it from then on.'] },
       { heading: 'Measured, not assumed', body: ['The platform records which suggestions are opened, which lead to a request and which are accepted, so the ranking can be tuned on real results. A fixed set of questions checks the assistant’s answers before a release.'] },
     ],
-    related: ['hotel-procurement', 'movigo'],
+    related: ['osvyn', 'movigo'],
   },
 
   {
@@ -490,7 +490,7 @@ const allCaseStudies: CaseStudy[] = [
 
 ];
 
-const CASE_ORDER = ['movigo', 'hotel-procurement', 'music-platform', 'settleai', 'toolforge', 'dociq', 'voicedesk', 'naman', 'sensei-ai', 'cricxai', 'ai-business-analytics', 'routecore'];
+const CASE_ORDER = ['movigo', 'osvyn', 'yasalam', 'settleai', 'toolforge', 'dociq', 'voicedesk', 'naman', 'sensei-ai', 'cricxai', 'ai-business-analytics', 'routecore'];
 const caseRank = (slug: string) => { const i = CASE_ORDER.indexOf(slug); return i < 0 ? 99 : i; };
 export const caseStudies: CaseStudy[] = [...allCaseStudies].sort((a, b) => caseRank(a.slug) - caseRank(b.slug));
 

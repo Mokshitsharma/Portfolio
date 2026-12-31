@@ -5,8 +5,8 @@ import type { ExternalLink } from './types';
 // everything else come from projects.ts.
 
 const LINES: Record<string, { tag: string; line: string; name?: string }> = {
-  'hotel-procurement': { tag: 'Hotel buying, without the registers.', line: 'Live with about 200 users. My AI features set up the project, check the plan, rank suppliers and compare quotes.', name: 'Hotel procurement AI' },
-  'music-platform': { tag: 'Helps local artists find their people.', line: 'Live with about 200 users in the UAE. I redesigned its AI: the assistant, the recommendations and the search.', name: 'Live-music AI' },
+  'osvyn': { tag: 'Hotel buying, without the registers.', line: 'Live with about 200 users. My AI features set up the project, check the plan, rank suppliers and compare quotes.' },
+  'yasalam': { tag: 'Helps local artists find their people.', line: 'Live with about 200 users in the UAE. I redesigned its AI: the assistant, the recommendations and the search.' },
   naman: { tag: 'Applies for jobs while I sleep.', line: 'A team of AI agents that finds jobs, scores them, applies on 12 job boards and answers the emails.' },
   settleai: { tag: 'Proof first. Payout second.', line: 'Escrow for work that AI agents hire people to do. AI judges the photo, but only code can release the money.' },
   molbhav: { tag: 'Practise the bargain before you pay.', line: 'A voice coach that bluffs like a real shopkeeper, in 10 Indian languages, then shows you every bluff.' },
@@ -52,10 +52,10 @@ function act(slug: string): Act {
   return { slug, name: name ?? p.name, tag, line, links, page };
 }
 
-export const topActs = ['movigo', 'hotel-procurement', 'music-platform', 'settleai', 'molbhav', 'toolforge'].map(act);
+export const topActs = ['movigo', 'osvyn', 'yasalam', 'settleai', 'molbhav', 'toolforge'].map(act);
 
 export const showcase = [
-  { id: 'agents', title: 'Agents and Voice', note: 'Software that gets the job done, within limits a person sets', acts: ['hotel-procurement', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'] },
-  { id: 'llm', title: 'LLM and ML', note: 'Answers with their sources, predictions with their reasons', acts: ['music-platform', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'] },
+  { id: 'agents', title: 'Agents and Voice', note: 'Software that gets the job done, within limits a person sets', acts: ['osvyn', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'] },
+  { id: 'llm', title: 'LLM and ML', note: 'Answers with their sources, predictions with their reasons', acts: ['yasalam', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'] },
   { id: 'systems', title: 'Software Engineering', note: 'Java, algorithms, system design and backends', acts: ['movigo', 'routecore', 'system-design-atlas'] },
 ].map((c) => ({ ...c, acts: c.acts.map(act) }));

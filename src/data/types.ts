@@ -105,6 +105,7 @@ export interface Role {
   terms?: string; // e.g. "Part-time, remote, unpaid" when a document states it
   summary?: string;
   work?: string[];
+  workGroups?: { title: string; line: string; href?: string; count: number }[]; // products `work` is split into, in order; `count` lines each
   workAreas?: string[]; // a short label for each `work` line, in the same order
   tech?: string[]; // technologies used in the role, where known
   projects?: string[]; // project slugs

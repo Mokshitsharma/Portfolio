@@ -21,17 +21,17 @@ export const aboutRoles: AboutRole[] = [
   {
     id: 'agents', title: 'Agentic AI Engineer',
     body: 'Designs tool-using agents, MCP servers and voice agents, where the model proposes, plain code checks the plan, and a person approves the risky step or sets the limits.',
-    projects: ['hotel-procurement', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'], region: { x: 0.86, y: 0.47, r: 0.075 }, tint: '#6a3daf',
+    projects: ['osvyn', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'], region: { x: 0.86, y: 0.47, r: 0.075 }, tint: '#6a3daf',
   },
   {
     id: 'ai', title: 'AI Engineer',
     body: 'Builds LLM applications and machine-learning models that are measured before they are trusted: retrieval that cites its passage, validation that keeps a match or company out of its own test, and reasons a non-specialist can read.',
-    projects: ['music-platform', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'], region: { x: 0.53, y: 0.08, r: 0.09 }, tint: '#0d6e63',
+    projects: ['yasalam', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'], region: { x: 0.53, y: 0.08, r: 0.09 }, tint: '#0d6e63',
   },
   {
     id: 'systems', title: 'Software Engineer',
     body: 'Writes backends that handle races, money and restarts, and the data structures underneath: Java, algorithms, system design and APIs, including Movigo’s backend, built from zero as its founding engineer.',
-    projects: ['movigo', 'hotel-procurement', 'routecore', 'system-design-atlas', 'settleai'], region: { x: 0.5, y: 0.83, r: 0.17 }, tint: '#36495e',
+    projects: ['movigo', 'osvyn', 'routecore', 'system-design-atlas', 'settleai'], region: { x: 0.5, y: 0.83, r: 0.17 }, tint: '#36495e',
   },
 ];
 

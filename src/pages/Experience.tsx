@@ -64,9 +64,20 @@ export default function Experience() {
           </div>
           <div>
             <h3 className="label text-slate">What I built</h3>
-            <ul className="mt-4 divide-y divide-seam border-y border-seam">
-              {currentRole.work!.map((w, n) => <li key={w} className="ui py-3 text-[1.0625rem] text-charcoal"><strong className="font-semibold">{currentRole.workAreas![n]}. </strong>{w}</li>)}
-            </ul>
+            {currentRole.workGroups!.map((g, i, all) => {
+              const from = all.slice(0, i).reduce((sum, x) => sum + x.count, 0);
+              return (
+                <div key={g.title} className="mt-8 first-of-type:mt-4">
+                  <h4 className="headline text-2xl text-charcoal">
+                    {g.href ? <a href={g.href} target="_blank" rel="noopener noreferrer" className="link">{g.title}<span className="sr-only"> (opens in a new tab)</span></a> : g.title}
+                  </h4>
+                  <p className="ui mt-1 text-slate">{g.line}</p>
+                  <ul className="mt-3 divide-y divide-seam border-y border-seam">
+                    {currentRole.work!.slice(from, from + g.count).map((w, n) => <li key={w} className="ui py-3 text-[1.0625rem] text-charcoal"><strong className="font-semibold">{currentRole.workAreas![from + n]}. </strong>{w}</li>)}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
