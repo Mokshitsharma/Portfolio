@@ -16,7 +16,7 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
     detail: 'Parses all 18 real OpenAPI specs in its benchmark, 1,887 endpoints in total.',
   },
   naman: {
-    pitch: 'A voice agent for my laptop and phone that waits for a yes before changing anything.',
+    pitch: 'A team of AI agents that finds jobs, checks every claim and applies within limits I set.',
     detail: 'A code check, not a model, holds any automatic job email with an unsupported claim.',
   },
   voicedesk: {

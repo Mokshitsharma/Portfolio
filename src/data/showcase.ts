@@ -53,7 +53,7 @@ function act(slug: string): Act {
 export const topActs = ['naman', 'settleai', 'toolforge', 'molbhav', 'sensei-ai', 'movigo'].map(act);
 
 export const showcase = [
-  { id: 'agents', title: 'Agents and Voice', note: 'Software that gets the job done, and asks before the risky step', acts: ['naman', 'settleai', 'toolforge', 'molbhav', 'voicedesk'] },
+  { id: 'agents', title: 'Agents and Voice', note: 'Software that gets the job done, within limits a person sets', acts: ['naman', 'settleai', 'toolforge', 'molbhav', 'voicedesk'] },
   { id: 'llm', title: 'LLM and ML', note: 'Answers with their sources, predictions with their reasons', acts: ['dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'] },
   { id: 'systems', title: 'Software Engineering', note: 'Java, algorithms, system design and backends', acts: ['routecore', 'system-design-atlas', 'movigo'] },
 ].map((c) => ({ ...c, acts: c.acts.map(act) }));

@@ -13,7 +13,7 @@ const allCaseStudies: CaseStudy[] = [
     context:
       'Retailers booked a delivery, nearby drivers got a ringing offer, one driver won it, and the booking was tracked live until a PIN confirmed delivery. The operations team needed to change prices, zones and commission without waiting for an app release, and drivers worked on low-end Android phones that kill background apps.',
     role:
-      'Founding Engineer (AI/ML), April to November 2026. I joined as App Developer, became Lead App Developer in May and Founding Engineer in June. I built the backend, the Flutter driver and retailer apps, the admin console, store releases and production support, and later reviewed the work of two junior engineers.',
+      'Founding Engineer (AI/ML), April to November 2026. I joined as App Developer, became Lead App Developer in May and Founding Engineer in June. I built the backend, the Flutter driver and retailer apps, the admin console, store releases and production support, and later reviewed the work of one junior engineer.',
     status: 'Shipped to production. Both apps were published on Google Play (1K+ installs each in October 2026) and the retailer app on the App Store. The code is the company’s and private; the AI results here are as reported by Movigo for September and October 2026.',
     map: {
       title: 'System map',
@@ -186,18 +186,18 @@ const allCaseStudies: CaseStudy[] = [
   {
     slug: 'naman',
     layout: 'agent',
-    title: 'Naman: a voice agent that asks before it acts',
-    lede: 'A personal assistant for my laptop and phone. Say its wake word and it opens apps, controls Spotify, sets reminders, tracks tasks, searches for jobs with a fit score and can start coding builds. Anything that changes data waits for a yes.',
+    title: 'Naman: AI agents that apply for jobs within limits I set',
+    lede: 'A personal assistant for my laptop and phone. Say its wake word and it opens apps, controls Spotify, sets reminders, tracks tasks, and can start coding builds. A team of agents also finds jobs, checks every claim and sends applications by itself, within limits I set.',
     context: 'Built for my own daily use, and drafted as an academic project. Voice, a terminal and a Telegram bot all reach the same agent.',
     role: 'Designed and built alone.',
     status: 'In daily use on my laptop and phone.',
     flow: {
       title: 'One request',
-      caption: 'Explanatory diagram of the LangGraph agent. Approval is its own graph step.',
+      caption: 'Explanatory diagram of a request I give it by voice or chat. Approval is its own graph step. The job agents run separately and send by themselves within set limits.',
       stages: [
         { label: 'Wake word', note: 'offline Whisper; no audio leaves the laptop until called', kind: 'io' },
         { label: 'Skill router and planner', note: 'one model call picks tools and plans steps', kind: 'model' },
-        { label: 'Approval node', note: 'data-changing tools wait for a yes', kind: 'human' },
+        { label: 'Approval node', note: 'risky commands wait for a yes', kind: 'human' },
         { label: 'Tools run once', kind: 'rule' },
         { label: 'Check each result', note: 'one alternative if a step fails', kind: 'model' },
         { label: 'Spoken reply', kind: 'io' },
@@ -289,12 +289,12 @@ const allCaseStudies: CaseStudy[] = [
     sections: [],
     facts: [
       { label: 'Real contracts, CUAD’s own questions', value: 'Right passage in the top 5 for 97 of 100', source: '20 unseen contracts, CUAD’s 41 clause types only; docs/REAL_DATA_EVAL.md' },
-      { label: 'Real contracts, everyday wording', value: '82 of 100, against 58 for keyword search', source: '20 more unseen contracts; known limits are in the report' },
+      { label: 'Real contracts, everyday wording', value: '180 of 200, against 123 for keyword search', source: '40 more unseen contracts; known limits are in the report' },
       { label: 'Public documents, right passage in the top 5', value: '98.3% with BM25, up from 86.2% with vector search', source: '58 answerable questions on 5 public US government documents, used during development; eval re-run 23 December 2026' },
       { label: 'Injected instructions caught', value: '34 of 34 planted in documents', source: 'The project’s own planted set, with 0 false alarms on 1,088 normal sentences' },
       { label: 'End-to-end checks', value: '16 of 16 pass', source: 'Upload, ingestion, cited answers and the risk scan; run 23 December 2026' },
     ],
-    quality: ['108 backend tests, run in CI with linting and the frontend build.', 'Every workspace has its own search index and a tenant-scoped lookup behind it, so results never cross workspaces.', 'A 16-check end-to-end script covering upload, ingestion, cited answers and the risk scan.'],
+    quality: ['110 backend tests, run in CI with linting and the frontend build.', 'Every workspace has its own search index and a tenant-scoped lookup behind it, so results never cross workspaces.', 'A 16-check end-to-end script covering upload, ingestion, cited answers and the risk scan.'],
     related: ['voicedesk', 'settleai'],
   },
 

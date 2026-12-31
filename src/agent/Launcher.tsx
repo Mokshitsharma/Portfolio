@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from 'react';
 import { useLocation } from 'react-router-dom';
 import { onOpenAssistant, openAssistant } from './bus';
 import { ASSISTANT } from './config';
@@ -44,6 +44,46 @@ function useSection() {
   return section;
 }
 
+const isPhone = () => window.matchMedia('(max-width: 899px)').matches;
+
+/** Does the bubble lie over text, a picture or something to press? */
+function coversContent(bubble: Element, dock: Element) {
+  const b = bubble.getBoundingClientRect();
+  const hit = (r: DOMRect) => r.width > 0 && r.height > 0 && r.left < b.right + 4 && r.right > b.left - 4 && r.top < b.bottom + 4 && r.bottom > b.top - 4;
+  if (b.left < 0 || b.top < 0 || b.right > window.innerWidth) return true;
+  const range = document.createRange();
+  for (const el of document.querySelectorAll('header *, main *, footer *, nav *')) {
+    if (dock.contains(el) || !hit(el.getBoundingClientRect())) continue;
+    if (el.matches('a, button, input, select, textarea, summary, img, video, svg[role="img"]')) return true;
+    for (const n of el.childNodes) {
+      if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) continue;
+      range.selectNodeContents(n);
+      if ([...range.getClientRects()].some(hit)) return true;
+    }
+  }
+  return false;
+}
+
+/** On a phone a remark shows only while it covers nothing, checked again as the page or Naman moves. */
+function useClear(dock: RefObject<HTMLDivElement | null>, remark: Remark | null) {
+  const [clear, setClear] = useState(false);
+  useEffect(() => {
+    setClear(false);
+    if (!remark) return;
+    const check = () => {
+      const d = dock.current;
+      const bubble = d?.querySelector('.pet-says');
+      setClear(!isPhone() || (!!d && !!bubble && !d.hasAttribute('data-moving') && !coversContent(bubble, d)));
+    };
+    const hide = () => { if (isPhone()) setClear(false); };
+    check();
+    const timer = window.setInterval(check, 200);
+    window.addEventListener('scroll', hide, { passive: true });
+    return () => { window.clearInterval(timer); window.removeEventListener('scroll', hide); };
+  }, [dock, remark]);
+  return clear;
+}
+
 const HUSH_KEY = 'naman-hush';
 
 /** What Naman is saying. A place has one or two remarks, and each is said once. */
@@ -64,7 +104,7 @@ function usePet(pathname: string, section: string, present: boolean) {
         said.current.add(x.text);
         setRemark(x);
       }, at));
-      timers.push(window.setTimeout(() => setRemark(null), at + 7500));
+      timers.push(window.setTimeout(() => setRemark(null), at + (isPhone() ? 4000 : 7500)));
     });
     return () => timers.forEach(window.clearTimeout);
   }, [pathname, section, present, hushed]);
@@ -104,6 +144,7 @@ export default function Launcher() {
   const sky = useRef<HTMLCanvasElement>(null);
   const [out, setOut] = useState(false);
   const { remark, hushed, hush, quiet } = usePet(pathname, section, out && !open && !menu);
+  const clear = useClear(dock, remark);
   // While Naman is still the guide on the opening screen, the travelling one stays hidden: one Naman at a time.
   const reduced = useReducedMotion();
   useGaze(!reduced);
@@ -126,7 +167,7 @@ export default function Launcher() {
       <canvas ref={sky} className="orb-sky" aria-hidden />
       <div ref={dock} className="orb-dock" data-away={!out || open || undefined}>
           {remark && !menu && (
-            <div key={remark.text} className="guide-says pet-says">
+            <div key={remark.text} className="guide-says pet-says" data-wait={!clear || undefined}>
               <b>Naman says</b>{remark.text}
               <button type="button" className="pet-hush" onClick={hush} aria-label="Hush: stop Naman’s remarks">Hush</button>
             </div>

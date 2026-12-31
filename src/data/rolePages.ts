@@ -37,7 +37,7 @@ export const rolePages: RolePage[] = [
   {
     slug: 'agentic-ai-engineer',
     title: 'Agentic AI Engineer',
-    fit: 'I build agents that call real tools while code checks their plans and a person approves the risky step. In SettleAI no agent holds a tool that can move money; in Naman approval is its own graph node, so tools run exactly once after a pause.',
+    fit: 'I build agents that call real tools while code checks their plans and a person approves the risky step or sets the limits. In SettleAI no agent holds a tool that can move money; Naman applies for jobs by itself, but only within a daily cap and after a claim check.',
     resume: resume('Agentic_AI_Engineer', 'Agentic AI Engineer résumé'),
     projects: [{ slug: 'naman' }, { slug: 'settleai' }, { slug: 'toolforge' }, { slug: 'molbhav' }, { slug: 'voicedesk' }],
     experience: ['E03', 'E12'],

@@ -530,6 +530,7 @@
   .orb-dock[data-side="left"] .pet-says, .orb-dock[data-side="left"] .orb-menu { right: auto; left: 0; }
   .orb-dock[data-side="middle"] .pet-says { right: auto; left: 50%; translate: -50% 0; border-radius: 0.9rem; }
   .orb-dock[data-moving] .pet-says { opacity: 0; }
+  .orb-dock .pet-says[data-wait] { visibility: hidden; }
   .orb-button stop { transition: stop-color 600ms ease; }
   .orb-dock .pet-says { width: max-content; max-width: min(15rem, calc(100vw - 2rem)); font-size: 0.875rem; transition: opacity 200ms ease; margin: 0; border-radius: 0.9rem 0.9rem 0.2rem 0.9rem; box-shadow: 0 18px 34px -16px rgb(0 0 0 / 0.8); }
   .orb-dock[data-side="left"] .pet-says { border-radius: 0.9rem 0.9rem 0.9rem 0.2rem; }

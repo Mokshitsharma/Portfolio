@@ -45,7 +45,7 @@ export interface Architecture {
 const naman: Architecture = {
   slug: 'naman',
   title: 'How Naman handles one request',
-  caption: 'Drawn from src/naman/agent.py (the LangGraph graph), router.py, tools.py and voice.py. Every node is a real part of the code.',
+  caption: 'Drawn from src/naman/agent.py (the LangGraph graph), router.py, tools.py and voice.py. Every node is a real part of the code. The job agents run separately: they send applications by themselves, within a daily cap, fixed hours and a claim check.',
   size: { d: [1000, 430], m: [360, 600] },
   nodes: [
     {
@@ -71,7 +71,7 @@ const naman: Architecture = {
     },
     {
       id: 'approve', label: 'Approval', sub: 'waits for a yes', kind: 'human', d: [700, 215], m: [95, 410],
-      what: 'Before anything that changes data runs (sending an email, shutting down, data-changing MCP tools), the graph pauses and asks.',
+      what: 'Before a risky tool runs in a conversation (sending an email I asked for, shutting down, data-changing MCP tools), the graph pauses and asks. Scheduled job applications do not wait here: they go out within set limits.',
       io: { in: 'Tool calls from the agent', out: 'A yes or no for each risky call' },
       why: 'Approval is its own graph step. A resumed LangGraph step re-runs from its start, so pausing inside the tool step would run tools that had already run. Collecting answers first means every tool runs exactly once.',
       source: 'the approve node in agent.py (interrupt())',

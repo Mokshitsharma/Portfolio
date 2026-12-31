@@ -17,7 +17,7 @@ export const profile = {
   // The final résumé is still to come (31 Oct 2026); every download link hides itself while this is null.
   resume: null as string | null,
   intro:
-    'I build AI agents that do real work, safely: the model proposes, code checks, and a person approves the risky step. My second strength is software engineering: Java, data structures and algorithms, system design and backends. As founding engineer I built a delivery marketplace in Indore from zero, with the AI layer that ran it.',
+    'I build AI agents that do real work, safely: the model proposes, code checks, and a person approves the risky step or sets the limits. My second strength is software engineering: Java, data structures and algorithms, system design and backends. As founding engineer I built a delivery marketplace in Indore from zero, with the AI layer that ran it.',
 };
 
 export const education = {
@@ -25,7 +25,7 @@ export const education = {
   school: 'School of Data Science and Forecasting, Devi Ahilya Vishwavidyalaya, Indore',
   years: '2023 - 2028 (expected)',
   grade: 'CGPA 8.2',
-  current: 'Year 4 of 5, 8th semester (December 2026)',
+  current: 'Year 4 of 5',
 };
 
 // Only credentials Mokshit has confirmed (31 Oct 2026; HackerRank, Google Data Analyst, Cloud AI Engineer and Edureka on 24 Dec 2026).
@@ -76,8 +76,8 @@ export const principles = [
     where: [{ label: 'SettleAI proof checks', slug: 'settleai' }, { label: 'VoiceDesk price engine', slug: 'voicedesk' }],
   },
   {
-    title: 'A person approves the risky step',
-    body: 'Approval is a step in the agent graph, not a line in a prompt. The run pauses, waits for a yes, and resumes without repeating tools that already ran.',
+    title: 'A person approves the risky step, or sets the limits',
+    body: 'Approval is a step in the agent graph, not a line in a prompt. The run pauses, waits for a yes, and resumes without repeating tools that already ran. Where an agent acts alone, as Naman does with job applications, it stays inside limits I set: a daily cap, fixed hours and a claim check before each email.',
     where: [{ label: 'Naman approval node', slug: 'naman' }, { label: 'ToolForge review', slug: 'toolforge' }],
   },
   {

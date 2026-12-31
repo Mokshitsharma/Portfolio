@@ -37,7 +37,8 @@ export default function About() {
         </aside>
         <div className="measure space-y-6 text-[1.25rem] leading-[1.75] lg:col-start-1">
           <p>
-            Alongside that job I built agent systems, and a person approves the risky steps in every one of them. Before
+            Alongside that job I built agent systems. In each one, code checks what the agent may do, and a person either
+            approves the risky step or sets the limits it works within. Before
             Movigo I did internships in data science and AI at Kangaroo Software and Evoastra Ventures. My second strength is
             software engineering: Java, data structures and algorithms, system design and backends. All of it is on the{' '}
             <Link to="/projects" className="link">projects page</Link>, each project labelled by how far it got.

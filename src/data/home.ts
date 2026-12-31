@@ -25,7 +25,7 @@ export const aboutRoles: AboutRole[] = [
   },
   {
     id: 'agents', title: 'Agentic AI Engineer',
-    body: 'Designs tool-using agents, MCP servers and voice agents, where the model proposes, plain code checks the plan, and a person approves the risky step.',
+    body: 'Designs tool-using agents, MCP servers and voice agents, where the model proposes, plain code checks the plan, and a person approves the risky step or sets the limits.',
     projects: ['naman', 'settleai', 'toolforge', 'molbhav', 'voicedesk'], region: { x: 0.86, y: 0.47, r: 0.075 }, tint: '#6a3daf',
   },
   {

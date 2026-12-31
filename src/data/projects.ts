@@ -69,7 +69,7 @@ const allProjects: Project[] = [
     id: 'P05', slug: 'dociq', name: 'docIQ', category: 'llm', maturity: 'deployed', period: 'Sep-Dec 2026',
     summary: 'Ask questions of contracts and invoices and get answers that cite the passage. A risk scan flags clauses; with no API key it quotes passages instead of failing.',
     stack: ['Node.js', 'Express', 'MongoDB', 'Chroma', 'BullMQ', 'Next.js', 'Gemini', 'Groq'],
-    links: [gh('docIQ'), { label: 'Live demo', href: 'https://doc-iq-rose.vercel.app', kind: 'demo' }], tests: '108 backend tests and a 16-check end-to-end script.', caseStudy: true,
+    links: [gh('docIQ'), { label: 'Live demo', href: 'https://doc-iq-rose.vercel.app', kind: 'demo' }], tests: '110 backend tests and a 16-check end-to-end script.', caseStudy: true,
   },
   // Applied ML
   {

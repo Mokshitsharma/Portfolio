@@ -44,7 +44,7 @@ export const roles: Role[] = [
     end: '2026-11',
     type: 'Employment',
     summary:
-      'I built the product from zero and launched it, then added the data and AI layer that ran it: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification. Later I also reviewed the work of two junior engineers.',
+      'I built the product from zero and launched it, then added the data and AI layer that ran it: forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification. Later I also reviewed the work of one junior engineer.',
     work: [
       'Shipped to production: demand forecasting, cancellation-risk scoring, smart dispatch ranking, supply-aware surge pricing, fraud and churn detection and ETA correction, tracked with MLflow and drift monitoring (reported).',
       'Cancellations fell from 40% to 12% with about 3x order growth in September and October 2026. Price-match accuracy rose from 65% to 92% (reported by Movigo).',

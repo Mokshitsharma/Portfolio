@@ -11,7 +11,7 @@ import { clamp01, mix, seg, useReducedMotion, useScrollScene } from '../../hooks
 const RESULTS = [
   { value: 'About 3x', unit: 'order growth', text: 'At Movigo, on the marketplace I built from zero.', to: '/projects/movigo', link: 'See Movigo' },
   { value: '81%', unit: 'of calls resolved', text: 'By my voice agent, without a person. 1,200+ calls at Movigo.', to: '/experience', link: 'See my experience' },
-  { value: '83.3%', unit: 'accuracy', text: 'Sensei’s next-day price targets, baseline 63.8%. 58 NSE stocks, cross-validated.', to: '/projects/sensei-ai', link: 'See Sensei' },
+  { value: '83.3%', unit: 'accuracy', text: 'on whether a stock touches its next-day price target, against a 63.8% baseline.', to: '/projects/sensei-ai', link: 'See Sensei' },
   { value: '18%', unit: 'more sales', text: 'On average, for the 12+ clients I served at Kangaroo Software.', to: '/experience', link: 'See my experience' },
 ];
 
