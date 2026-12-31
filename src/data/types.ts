@@ -2,7 +2,7 @@
 // except interface labels.
 
 // Areas of work. A project has one home area and may also be listed under others (`also`).
-export type Category = 'ml' | 'agents' | 'llm' | 'voice' | 'data' | 'systems' | 'learning';
+export type Category = 'agents' | 'llm' | 'systems';
 
 // How far a project got. Shown on every project so a reader can tell a live system from an exercise.
 export type Maturity =

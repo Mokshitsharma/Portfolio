@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, BrainCircuit, Layers, MessagesSquare, Mic } from 'lucide-react';
+import { Bot, BrainCircuit, Layers } from 'lucide-react';
 import { projects } from '../../data/projects';
 import { showcase, topActs, type Act } from '../../data/showcase';
 import Spotlight from './Spotlight';
 
-// The projects part of the home page: five top projects under the spotlights, then one screen with every project
-// name, in five groups. Pointing at a name (or reaching it with the keyboard) shows a preview of the project beside
+// The projects part of the home page: six top projects under the spotlights, then one screen with every project
+// name, in three groups. Pointing at a name (or reaching it with the keyboard) shows a preview of the project beside
 // it. Phones have no pointer to hover with, so there each name has its picture next to it.
 
-const ICONS = { agents: Bot, voice: Mic, llm: MessagesSquare, ml: BrainCircuit, systems: Layers } as const;
+const ICONS = { agents: Bot, llm: BrainCircuit, systems: Layers } as const;
 const WIDE = 384; // the preview's width in pixels
 
 interface Peek { act: Act; el: HTMLElement; x: number; y: number }

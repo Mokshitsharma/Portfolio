@@ -10,8 +10,8 @@ import { posterFor } from '../data/showcase';
 import { Framed, StatusMark } from '../components/ui';
 import ProjectCardImage from '../components/ProjectCardImage';
 
-// The Projects room. Case studies come first as a stack of large cards that settle on top of one another as you
-// scroll, each with its picture in a metal frame. Below them, the rest of the archive as a searchable index. The
+// The Projects room, in three groups. Case studies come first as a stack of large cards that settle on top of one another as you
+// scroll, each with its picture in a metal frame. Below them, the other projects as a searchable index. The
 // area, shelf, status and search filters live in the URL and apply to both.
 
 const maturities = Object.keys(maturityLabel) as Maturity[];
@@ -122,10 +122,10 @@ export default function Projects() {
         <h1 className="stage-title">Projects</h1>
         <p className="mt-5 max-w-[40rem] text-[1.125rem] leading-[1.6] text-charcoal/75">
           {projects.length} projects, each labelled by how far it got. The {caseCount} with a full case study come first, with
-          their architecture drawn out; the rest of the archive is listed below them.
+          their architecture drawn out; the others are listed below them.
         </p>
         <nav aria-label="Areas" className="mt-8 flex flex-wrap gap-2">
-          {[{ id: '', title: 'Every area' }, ...categories].map((c) => (
+          {[{ id: '', title: 'All projects' }, ...categories].map((c) => (
             <button key={c.id || 'all'} type="button" aria-pressed={!shelf && cat === c.id} className="room-chip" onClick={() => pickArea(c.id)}>
               {c.title}
             </button>
@@ -146,9 +146,9 @@ export default function Projects() {
       <section aria-labelledby="archive-title" className="shell pb-28 pt-20">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-seam pb-6">
           <div>
-            <h2 id="archive-title" className="cine-h2 !text-[clamp(1.8rem,3.4vw,2.8rem)]">The rest of the archive</h2>
+            <h2 id="archive-title" className="cine-h2 !text-[clamp(1.8rem,3.4vw,2.8rem)]">More projects</h2>
             <p className="ui mt-2 text-charcoal/70" aria-live="polite">
-              {filtering ? `${results.length} of ${projects.length} projects match.` : `${rest.length} more projects: notebooks, prototypes, coursework and tools.`}
+              {filtering ? `${results.length} of ${projects.length} projects match.` : `${rest.length} more projects, with their code and live links.`}
               {filtering && <> <button type="button" onClick={clear} className="link font-semibold text-charcoal">Clear filters</button></>}
             </p>
           </div>
@@ -158,7 +158,7 @@ export default function Projects() {
             <label className="sr-only" htmlFor="status">Status</label>
             <select id="status" value={status} onChange={(e) => update('status', e.target.value)} className="field-input h-11 w-auto">
               <option value="">Any status</option>
-              {maturities.map((m) => <option key={m} value={m}>{maturityLabel[m]}</option>)}
+              {maturities.filter((m) => projects.some((p) => p.maturity === m)).map((m) => <option key={m} value={m}>{maturityLabel[m]}</option>)}
             </select>
           </form>
         </div>

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { projectHref } from '../ui';
 
 // Project cards, laid out like video cards (a wide thumbnail with the title under it), that travel along an arc
 // behind the photo without stopping. Hovering holds them still. Screen readers and the keyboard use the projects
@@ -24,7 +25,7 @@ export default function CardArc() {
     <ul className="arc" aria-hidden style={{ '--n': CARDS.length } as CSSProperties}>
       {CARDS.map((c, i) => (
         <li key={i} style={{ '--i': i } as CSSProperties}>
-          <Link to={`/projects/${c.slug}`} tabIndex={-1} className="arc-card">
+          <Link to={projectHref(c.slug)} tabIndex={-1} className="arc-card">
             <img src={`/images/thumbs/${c.slug}.webp`} alt="" width={640} height={360} />
             <span className="arc-title">{c.title}</span>
           </Link>

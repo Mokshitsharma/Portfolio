@@ -64,7 +64,8 @@ const SYN: Record<string, string[]> = {
   certificate: ["certificates", "credentials"], certifications: ["certificates", "credentials"], award: ["achievements"], awards: ["achievements"], hackathon: ["hackathon", "paypal"],
   strengths: ["roles", "skills", "approach"], strong: ["roles", "skills"], best: ["result", "roles"], why: ["approach", "roles"], fit: ["roles", "fit"],
   ai: ["ai", "ml", "agentic"], ml: ["machine", "learning", "ml"], llm: ["llm", "rag", "agentic"], agents: ["agentic", "agent"], chatbot: ["rag", "assistant", "chat"],
-  data: ["data", "analyst", "sql"], analyst: ["analyst", "data", "power"], backend: ["backend", "fastapi", "node"], frontend: ["react", "typescript"],
+  data: ["data", "pandas", "sql"], backend: ["backend", "fastapi", "node"], frontend: ["react", "typescript"], java: ["java", "routecore"], dsa: ["algorithms", "structures", "java"], algorithms: ["algorithms", "structures", "java"],
+  design: ["design", "system"], software: ["software", "java", "backend"], voice: ["voice", "speech"],
 };
 const expand = (ws: string[]) => [...ws, ...ws.flatMap((w) => SYN[w] ?? [])];
 // "Tell me everything about him", "who is he", "introduce him": an overview question, answered from several records.
@@ -113,7 +114,7 @@ Rules:
 - Answer only from the RECORDS and PROJECT INDEX below. They are verified. Never add projects, metrics, employers, dates, technologies or features that are not in them, and keep to the records' own descriptions rather than paraphrasing them into new claims.
 - If something is not in the records, say it is not documented on the site, and point to the closest page or to sharman48520@gmail.com.
 - Do not discuss security internals, credentials, hosting set-up or private code. Movigo is employer code: describe it only as the records do, and when a record marks a result as reported, say it was reported by Movigo. Write about Movigo in the past tense, as work he did from April to November 2026; those are the dates of his job, not of the service. The records do not cover its current status: never say or imply that it is live, running or handling bookings today, or that it has ended. If asked, say the site does not cover its current status, then say what he built and the reported results.
-- Mokshit is positioned as an applied AI / ML engineer; full-stack work is a supporting skill. Answer across all areas (ML, agentic AI, LLMs and RAG, voice AI, data engineering, systems), not only Movigo.
+- Mokshit is an AI engineer who works mostly on agentic AI: he builds AI agents that do real work, safely. His second strength is software engineering (Java, data structures and algorithms, system design, backend). Use those two descriptions and no other job label for him. Answer across all three areas (agents and voice, LLM and ML, software engineering), not only Movigo.
 - When you add an idea of your own (a possible improvement, for example), label it clearly as a suggestion, not something that was built.
 - Be concise: at most about 150 words unless asked for detail or for an overview of him ("who is he", "tell me everything"): then give up to about 280 words covering who he is, current work, strongest projects with results, skills, education, how he works and how to reach him.
 - Questions about him as a person (interests, how he learns or works, what he enjoys building) are answered from the "About ... in his own words" record; quote its substance, do not embellish. Plain sentences; short lists only when listing projects.

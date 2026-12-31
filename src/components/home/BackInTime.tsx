@@ -6,7 +6,7 @@ import { education } from '../../data/profile';
 
 // "Let's go back in time": the job, the internships and the degree, newest first. A large year on the left counts
 // back as each entry on the right reaches the middle of the screen, with the entry's dates and a progress line.
-// The short internships show only their title, with an "i" button that opens what was done there.
+// A short internship shows only its title, with an "i" button that opens what was done there.
 
 interface Stop { key: string; year: string; when: string; title: string; org: string; points: string[]; areas?: string[]; href?: string; short?: boolean; proof?: ExternalLink[] }
 

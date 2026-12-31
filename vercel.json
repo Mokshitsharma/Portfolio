@@ -3,7 +3,20 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/internships", "destination": "/experience", "permanent": true }
+    { "source": "/internships", "destination": "/experience", "permanent": true },
+    { "source": "/roles/data-analyst", "destination": "/roles/ai-engineer", "permanent": true },
+    { "source": "/roles/data-scientist", "destination": "/roles/ai-engineer", "permanent": true },
+    { "source": "/roles/data-engineer", "destination": "/roles/ai-engineer", "permanent": true },
+    { "source": "/roles/ai-ml-engineer", "destination": "/roles/ai-engineer", "permanent": true },
+    { "source": "/roles/machine-learning-engineer", "destination": "/roles/ai-engineer", "permanent": true },
+    { "source": "/roles/generative-ai-engineer", "destination": "/roles/ai-engineer", "permanent": true },
+    { "source": "/roles/python-developer", "destination": "/roles/ai-engineer", "permanent": true },
+    { "source": "/roles/full-stack-developer", "destination": "/roles/software-engineer", "permanent": true },
+    { "source": "/projects/refera", "destination": "/projects", "permanent": true },
+    { "source": "/projects/fieldops-ai", "destination": "/projects", "permanent": true },
+    { "source": "/projects/hyperlocal-marketplace", "destination": "/projects", "permanent": true },
+    { "source": "/projects/job-market-tracker", "destination": "/projects", "permanent": true },
+    { "source": "/projects/dairy-collection-manager", "destination": "/projects", "permanent": true }
   ],
   "headers": [
     {

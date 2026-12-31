@@ -2,13 +2,13 @@ import { rolePages } from '../data/rolePages';
 import { PageHeader } from '../components/ui';
 import { RoleBoard } from '../components/records';
 
-// The wall of role displays: one board per role, each opening its own page with five projects and a résumé.
+// The wall of role displays: one board per role, each opening its own page with five projects.
 
 export default function Roles() {
   return (
     <>
       <PageHeader title="Roles">
-        <p>One page for each kind of role I apply for: the fit in two sentences, five projects and the relevant experience.</p>
+        <p>The three roles I apply for. Each page has the fit in two sentences, five projects and the relevant experience.</p>
       </PageHeader>
       <div className="shell py-16 md:py-20">
         <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">

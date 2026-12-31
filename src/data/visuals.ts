@@ -6,25 +6,13 @@ import type { Category } from './types';
 export type Line = 'route' | 'signal' | 'field' | 'ink';
 
 // Which line colour a project carries (older components use these four).
-export const lineFor: Record<Category, Line> = {
-  ml: 'field',
-  agents: 'signal',
-  llm: 'signal',
-  voice: 'route',
-  data: 'field',
-  systems: 'ink',
-  learning: 'ink',
-};
+export const lineFor: Record<Category, Line> = { agents: 'signal', llm: 'field', systems: 'route' };
 
 // One colour per area of work, used by the map, the scenes and project pages. Each passes 4.5:1 on the page.
 export const areaHex: Record<Category, string> = {
-  ml: '#7fc8b8', // sea green
   agents: '#b8a0e8', // lavender
-  llm: '#e89ab4', // rose
-  voice: '#e3a072', // amber
-  data: '#b5cf7c', // olive
-  systems: '#a9bdd2', // steel
-  learning: '#a9b0a6', // stone
+  llm: '#7fc8b8', // sea green
+  systems: '#e3a072', // amber
 };
 
 // The colour of each area of work.

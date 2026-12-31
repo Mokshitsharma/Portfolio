@@ -19,24 +19,19 @@ export interface AboutRole {
 
 export const aboutRoles: AboutRole[] = [
   {
-    id: 'ml', title: 'Applied AI / ML Engineer',
-    body: 'Builds and evaluates machine-learning systems, predictive models and AI-powered applications: leakage-safe features, validation grouped so no match or company leaks into its own test, calibration, and SHAP explanations a non-specialist can read.',
-    projects: ['cricxai', 'sensei-ai', 'customer-churn-xai', 'ai-business-analytics'], region: { x: 0.53, y: 0.08, r: 0.09 }, tint: '#0d6e63',
+    id: 'ai', title: 'AI Engineer',
+    body: 'Builds LLM applications and machine-learning models that are measured before they are trusted: retrieval that cites its passage, validation that keeps a match or company out of its own test, and reasons a non-specialist can read.',
+    projects: ['dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'], region: { x: 0.53, y: 0.08, r: 0.09 }, tint: '#0d6e63',
   },
   {
     id: 'agents', title: 'Agentic AI Engineer',
-    body: 'Designs tool-using agents, MCP integrations, RAG workflows, voice agents and human-in-the-loop systems, where the model proposes, plain code checks the plan, and a person approves the risky step.',
-    projects: ['settleai', 'toolforge', 'naman', 'dociq', 'voicedesk', 'voicedesk-bargain', 'ai-brand-assistant'], region: { x: 0.86, y: 0.47, r: 0.075 }, tint: '#6a3daf',
+    body: 'Designs tool-using agents, MCP servers and voice agents, where the model proposes, plain code checks the plan, and a person approves the risky step.',
+    projects: ['naman', 'settleai', 'toolforge', 'molbhav', 'voicedesk'], region: { x: 0.86, y: 0.47, r: 0.075 }, tint: '#6a3daf',
   },
   {
-    id: 'data', title: 'Data & ML Engineer',
-    body: 'Works with data pipelines, feature engineering, analytics, model evaluation and production ML workflows: daily ingestion into DuckDB and dbt, tested data, and intervals that respect how the data clusters.',
-    projects: ['job-market-tracker', 'olist-analytics', 'cricxai', 'paytm-dashboard'], region: { x: 0.24, y: 0.46, r: 0.075 }, tint: '#4a6b16',
-  },
-  {
-    id: 'systems', title: 'ML Systems Engineer',
-    body: 'Puts models into production: APIs, scheduled pipelines, evaluation and monitoring, and the backend behind intelligent products, including Movigo’s, built from zero as its founding engineer.',
-    projects: ['movigo', 'sensei-ai', 'cricxai', 'refera'], region: { x: 0.5, y: 0.83, r: 0.17 }, tint: '#36495e',
+    id: 'systems', title: 'Software Engineer',
+    body: 'Writes backends that handle races, money and restarts, and the data structures underneath: Java, algorithms, system design and APIs, including Movigo’s backend, built from zero as its founding engineer.',
+    projects: ['movigo', 'routecore', 'system-design-atlas', 'settleai'], region: { x: 0.5, y: 0.83, r: 0.17 }, tint: '#36495e',
   },
 ];
 
@@ -56,24 +51,22 @@ const caseFirst = (slugs: string[]) => {
   return [...slugs].sort((a, b) => Number(!!by(b).caseStudy) - Number(!!by(a).caseStudy));
 };
 
-// Five ways to read the same body of work. Categories of a portfolio, not five job titles.
+// Three ways to read the same body of work, matching the three project groups.
 export const shelves: Shelf[] = [
-  { id: 'aiml', title: 'AI / ML Engineer', tint: '#0d6e63', line: 'Models with honest evaluation and explanations, and LLM systems with measured retrieval.', slugs: caseFirst(inCats(['ml', 'llm'])) },
-  { id: 'agentic', title: 'Agentic AI Engineer', tint: '#6a3daf', line: 'Agents that use real tools, with code deciding anything risky and a person approving it; voice agents included.', slugs: caseFirst(inCats(['agents', 'voice'])) },
-  { id: 'data', title: 'Data Analyst / Business Analyst', tint: '#4a6b16', line: 'Questions answered with SQL, pandas and Power BI, from job markets and e-commerce to stocks and retail.', slugs: caseFirst(inCats(['data'])) },
-  { id: 'software', title: 'Software engineering behind the AI', tint: '#36495e', line: 'The production side that ships the models: ledgers, state machines, payments and apps published on both stores.', slugs: ['movigo', 'refera', 'routecore', 'hyperlocal-marketplace', 'fieldops-ai', 'dairy-collection-manager', 'seedsphere', 'portfolio'] },
+  { id: 'agentic', title: 'Agents and Voice', tint: '#6a3daf', line: 'Agents that use real tools, with code deciding anything risky and a person approving it; voice agents included.', slugs: caseFirst(inCats(['agents'])) },
+  { id: 'aiml', title: 'LLM and ML', tint: '#0d6e63', line: 'LLM systems with measured retrieval, and models with honest evaluation and explanations.', slugs: caseFirst(inCats(['llm'])) },
+  { id: 'software', title: 'Software Engineering', tint: '#36495e', line: 'Java, algorithms, system design and production backends: ledgers, state machines and payments.', slugs: caseFirst(inCats(['systems'])) },
 ];
 
 /* ---------------------------------------------------------------- Skills in six columns, for the assistant */
 
 // Each entry is a skill backed by the named projects or role (skills.ts holds the full evidence).
 export const skillColumns: { title: string; items: string[] }[] = [
-  { title: 'Machine learning', items: ['Gradient boosting: LightGBM, XGBoost, CatBoost', 'scikit-learn pipelines', 'Leakage-safe features, grouped cross-validation, calibration', 'SHAP explanations', 'PyTorch sequence models, reinforcement learning', 'NLP: FinBERT, TF-IDF; OpenCV'] },
-  { title: 'Agentic AI and LLM engineering', items: ['LangGraph state machines and interrupts', 'Model Context Protocol servers and clients', 'Tool calling with human approval', 'RAG: BM25, vector and hybrid retrieval with citations', 'Retrieval and refusal evaluation', 'Real-time voice: Whisper, streamed and interruptible speech'] },
-  { title: 'Programming and data', items: ['Python', 'TypeScript and JavaScript', 'SQL: joins, CTEs, window functions', 'Java', 'R with tidyverse', 'pandas and NumPy'] },
-  { title: 'Analytics and visualisation', items: ['Power BI', 'DuckDB and dbt', 'Streamlit dashboards', 'Bootstrap intervals, Kaplan-Meier', 'KPI trees and cohort retention', 'Excel'] },
-  { title: 'MLOps, cloud and testing', items: ['Docker and GitHub Actions', 'Vercel and serverless functions', 'AWS (Movigo’s move from a VPS, reported)', 'Codemagic, Play Store and App Store releases', 'pytest, Vitest, JUnit, Playwright', 'MLflow experiment tracking'] },
-  { title: 'Backend and systems', items: ['Node.js, Express and FastAPI', 'PostgreSQL, MongoDB, SQLite, Chroma, Redis', 'Concurrency-safe writes and state machines', 'Payments, webhooks and ledgers', 'Pusher, WebSockets, background jobs', 'Hand-built data structures and graph search'] },
+  { title: 'AI agents and LLMs', items: ['LangGraph state machines and interrupts', 'Model Context Protocol servers and clients', 'Tool calling with human approval', 'RAG: BM25, vector and hybrid retrieval with citations', 'Retrieval and refusal evaluation', 'Fine-tuning a small model with QLoRA', 'Real-time voice: Whisper, streamed and interruptible speech'] },
+  { title: 'Machine learning', items: ['Gradient boosting: LightGBM, XGBoost', 'scikit-learn pipelines, pandas and NumPy', 'Leakage-safe features, grouped cross-validation, calibration', 'SHAP explanations', 'PyTorch sequence models, reinforcement learning'] },
+  { title: 'Software engineering', items: ['Java', 'Data structures and algorithms: hash map, heap, k-d tree, Dijkstra, A*', 'System design', 'Concurrency-safe writes and state machines', 'Payments, webhooks and ledgers'] },
+  { title: 'Languages and backend', items: ['Python, TypeScript, JavaScript, SQL', 'Node.js, Express and FastAPI', 'PostgreSQL, MongoDB, SQLite, Chroma, Redis', 'Pusher, WebSockets, background jobs', 'React and Next.js'] },
+  { title: 'Cloud, delivery and testing', items: ['Docker and GitHub Actions', 'AWS (Movigo’s move from a VPS, reported)', 'Vercel and serverless functions', 'pytest, Vitest, JUnit, Playwright', 'MLflow experiment tracking'] },
 ];
 
 /* ---------------------------------------------------------------- Want to know more about me? */

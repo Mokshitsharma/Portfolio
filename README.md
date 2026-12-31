@@ -17,41 +17,41 @@
 
 ## Problem statement
 
-Recruiters spend under a minute on a portfolio. A plain list of 60+ repositories hides the strongest work, and
+Recruiters spend under a minute on a portfolio. A plain list of repositories hides the strongest work, and
 questions like "has he used LangGraph?" have no quick answer.
 
 ## Solution
 
-A fast, prerendered site that walks visitors through my work like a tour (doors, a timeline and case studies),
-with role pages that each show five matching projects, and Moksh AI, a chat assistant that answers only from
+A fast, prerendered site that walks visitors through my work like a tour (six featured projects on a stage, a
+timeline and case studies), with three role pages that each show five matching projects, and Moksh AI, a chat assistant that answers only from
 the site's own records.
 
 ## ✨ Highlights
 
-- Seven painted doors, each opening a part of my work, and a "back in time" timeline of my journey
+- Six featured projects under stage lights, three project groups and a "back in time" timeline
 - Prerendered pages for projects, case studies and roles
 - Live at [mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app/)
 
 <!-- body -->
-Personal site of Mokshit Sharma, AI/ML engineer and former Founding Engineer (AI/ML) at Movigo, working across applied AI, machine
-learning and full-stack software. Live at **[mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app)**.
+Personal site of Mokshit Sharma, AI engineer working on agentic AI: "I build AI agents that do real work, safely." Second strength:
+software engineering in Java, algorithms, system design and backends. Live at **[mokshitsharma27.vercel.app](https://mokshitsharma27.vercel.app)**.
 
-The home page is a dark, cinematic tour: a hero with flip-card roles and an annotated portrait, seven painted
-panelled doors you walk into, a "let's go back in time" year timeline, a projects room of stacked case-study cards,
-certificates as framed papers, and a "Got a project?" card. Moksh AI, an assistant in the corner of every page,
-answers questions from the site's own records. Every fact on the page is ordinary HTML.
+The home page is a dark, cinematic tour: an opening with flip-card roles, my top results behind a gate, six featured
+projects under stage lights, a "let's go back in time" timeline, certificates, and skills as balls that bounce as you
+scroll. Moksh AI, an assistant in the corner of every page, answers questions from the site's own records. Every fact
+on the page is ordinary HTML.
 
 ## Pages
 
 | Route | Content |
 |---|---|
-| `/` | The tour: roles, the doors, the timeline, selected projects, certificates and contact |
-| `/projects` | Every published project: search by name, technology or idea, filter by area and status, or show case studies only (filters live in the URL) |
+| `/` | The tour: roles, top results, six featured projects, the timeline, certificates, skills and contact |
+| `/projects` | 15 projects in three groups (Agents and Voice, LLM and ML, Software Engineering): search by name or technology, filter by group and status (filters live in the URL) |
 | `/projects/:slug` | Case studies, for example Movigo, SettleAI, ToolForge, Naman, docIQ, RouteCore and CricXAI |
-| `/roles`, `/roles/:slug` | One page per role (data analyst, ML engineer, agentic AI engineer, full-stack developer and more), each with five projects and the matching résumé |
-| `/experience` | Current role and internships; `/internships` redirects here |
+| `/roles`, `/roles/:slug` | AI Engineer, Agentic AI Engineer and Software Engineer, each with five projects; the older role addresses redirect here |
+| `/experience` | Astrapse, Movigo, Kangaroo and Evoastra; `/internships` redirects here |
 | `/skills` | Skills by domain, each linked to the projects that use it |
-| `/achievements` | Certificates and the PayPal AI Hackathon 2026 entry |
+| `/achievements` | Certificates and two hackathon entries |
 | `/about`, `/contact` | Background and education; contact form |
 
 ## How it is built
@@ -78,7 +78,7 @@ Content lives in `src/data/`, separate from the pages:
 | `profile.ts` | Name, role, links, education, certificates |
 | `projects.ts` | The project archive and the projects on the home page (`featured`, `caseStudy`, `archiveOnly`) |
 | `caseStudies.ts` | Case-study pages; every figure traces to code, tests or a public listing |
-| `rolePages.ts` | The role pages and which résumé each links |
+| `rolePages.ts` | The three role pages, their résumés and the older role addresses |
 | `experience.ts`, `skills.ts`, `achievements.ts` | The matching pages and home-page sections |
 | `types.ts` | The content model |
 
@@ -101,7 +101,7 @@ and run `npx tsx server.ts`.
 
 ## Deployment
 
-Pushing to `main` deploys to Vercel. `vercel.json` sets clean URLs, the `/internships` redirect and cache headers.
+Pushing to `main` deploys to Vercel. `vercel.json` sets clean URLs, the redirects from older addresses and cache headers.
 Set `GROQ_API_KEY` (for Moksh AI), `CONTACT_EMAIL_USER`, `CONTACT_EMAIL_PASS` and optionally `CONTACT_EMAIL_TO` in the Vercel project's environment
 variables. The contact function needs Node.js 20 or newer.
 

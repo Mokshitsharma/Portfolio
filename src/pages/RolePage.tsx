@@ -1,6 +1,6 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowUpRight, Download } from 'lucide-react';
-import { rolePageBySlug, type RoleProject } from '../data/rolePages';
+import { oldRoles, rolePageBySlug, type RoleProject } from '../data/rolePages';
 import { cardFor } from '../data/cards';
 import { currentRole, formatRange, mainRole, roles } from '../data/experience';
 import { maturityLabel, projectBySlug } from '../data/projects';
@@ -28,7 +28,7 @@ function ProjectBoard({ entry, tint }: { entry: RoleProject; tint: string }) {
       </ul>
       <div className="mt-5 flex flex-col gap-2">
         <Link to={to} className="ui inline-flex items-center gap-1.5 font-semibold text-charcoal">
-          <span className="link">{p.caseStudy ? 'Case study' : 'In the archive'}</span><ArrowUpRight size={15} aria-hidden />
+          <span className="link">{p.caseStudy ? 'Case study' : 'On the projects page'}</span><ArrowUpRight size={15} aria-hidden />
         </Link>
         {!others.length && <Links links={p.links} className="flex-col !gap-2 text-charcoal" />}
       </div>
@@ -39,7 +39,7 @@ function ProjectBoard({ entry, tint }: { entry: RoleProject; tint: string }) {
 export default function RolePage() {
   const { slug = '' } = useParams();
   const r = rolePageBySlug(slug);
-  if (!r) return <NotFound />;
+  if (!r) return oldRoles[slug] ? <Navigate to={`/roles/${oldRoles[slug]}`} replace /> : <NotFound />;
   const tint = lineHex[r.area];
   const experience = r.experience.map((id) => roles.find((x) => x.id === id)!).filter(Boolean);
   return (

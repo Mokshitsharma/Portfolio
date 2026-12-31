@@ -7,7 +7,8 @@ export const site = {
 
 export const profile = {
   name: 'Mokshit Sharma',
-  headline: 'Applied AI / ML Engineer',
+  headline: 'AI Engineer | Agentic AI',
+  line: 'I build AI agents that do real work, safely.',
   location: 'Indore, India',
   availability: 'Available for internships and full-time roles, remote, hybrid or on-site in India',
   email: 'sharman48520@gmail.com',
@@ -16,7 +17,7 @@ export const profile = {
   // The final résumé is still to come (31 Oct 2026); every download link hides itself while this is null.
   resume: null as string | null,
   intro:
-    'I build intelligent systems, agentic workflows and data-driven products, and I measure them on held-out data before I trust them. I built a delivery marketplace in Indore from zero as its founding engineer, with the AI and data layer that ran it.',
+    'I build AI agents that do real work, safely: the model proposes, code checks, and a person approves the risky step. My second strength is software engineering: Java, data structures and algorithms, system design and backends. As founding engineer I built a delivery marketplace in Indore from zero, with the AI layer that ran it.',
 };
 
 export const education = {
@@ -46,11 +47,6 @@ export const credentials: Credential[] = [
     title: 'Data Science Internship', issuer: 'Kangaroo Software Pvt. Ltd.', date: 'Oct 2025 to Jan 2026',
     image: { src: '/images/certificates/kangaroo-data-science.webp', width: 1060, height: 1500 },
     about: 'Completed the data science internship, from 10 October 2025 to 15 January 2026, working on live project modules.',
-  },
-  {
-    title: 'AI/ML Internship', issuer: 'CodeXintern', date: 'Aug 2025',
-    image: { src: '/images/certificates/codexintern-aiml.webp', width: 1500, height: 1061 },
-    about: 'Completed the virtual internship program in AI and machine learning, from 1 to 31 August 2025.',
   },
   {
     title: 'Excel', issuer: 'Infosys Springboard', date: 'Nov 2024', href: 'https://drive.google.com/file/d/1C0E6VwPqfuZyaZkvkLYWOFl5JvfWJ48R/view?usp=sharing',

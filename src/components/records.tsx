@@ -157,7 +157,7 @@ export function ProjectDetailBody({ p }: { p: Project }) {
       {notes.length > 0 && <ul className="ui mt-5 space-y-1 text-slate">{notes.map((n) => <li key={n}>{n}</li>)}</ul>}
       {p.links.length > 0 && <Links links={p.links} className="mt-5 flex-col !gap-2 text-charcoal" />}
       <Actions>
-        <Link to={projectHref(p)} className="btn btn-brass">{p.caseStudy ? 'Read the full case study' : 'Open in the archive'}</Link>
+        <Link to={projectHref(p)} className="btn btn-brass">{p.caseStudy ? 'Read the full case study' : 'Open on the projects page'}</Link>
       </Actions>
     </>
   );

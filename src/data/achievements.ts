@@ -56,14 +56,4 @@ export const plaques: Plaque[] = [
     internal: [{ label: 'Read the Movigo case study', to: '/projects/movigo' }],
     external: projectBySlug('movigo')!.links,
   },
-  {
-    id: 'kaggle-playground',
-    title: 'Kaggle Playground entries',
-    context: 'Kaggle Playground Series',
-    when: 'January 2026',
-    body: [
-      'Two competition entries: diabetes classification over 26 health features with a blended CatBoost and LightGBM model (AUC 0.728), and student-score regression with K-fold validation and a stacked ensemble under a ridge meta-model.',
-    ],
-    internal: [{ label: 'See both in the archive', to: '/projects?q=Kaggle' }],
-  },
 ];

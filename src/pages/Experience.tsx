@@ -51,7 +51,7 @@ export default function Experience() {
     <>
       <PageHeader title="Experience">
         <p>
-          AI/ML Engineer at Astrapse Labs since December 2026. Before that, eight months as Founding Engineer at Movigo, after two years of internships in data science, analytics, AI and software development. Dates for earlier roles follow each offer letter or certificate.
+          AI/ML Engineer at Astrapse Labs since December 2026. Before that, eight months as Founding Engineer at Movigo, and internships in data science and AI. Dates for earlier roles follow each offer letter or certificate.
         </p>
       </PageHeader>
 
@@ -111,7 +111,7 @@ export default function Experience() {
       <section aria-labelledby="internships">
         <div className="shell py-16 md:py-24">
           <h2 id="internships" className="headline text-[clamp(2rem,4vw,3rem)]">Internships</h2>
-          <p className="lede mt-3 max-w-2xl text-slate">Mostly short programmes, several of them virtual. Linked documents are the copies the organisations issued.</p>
+          <p className="lede mt-3 max-w-2xl text-slate">Linked documents are the copies the organisations issued.</p>
           {[...byYear.entries()].map(([year, list]) => (
             <div key={year} className="mt-14 grid gap-6 lg:grid-cols-[10rem_minmax(0,1fr)]">
               <h3 className="display text-6xl text-slate/60 lg:sticky lg:top-16 lg:self-start">{year}</h3>

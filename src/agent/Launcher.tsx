@@ -16,8 +16,8 @@ import { useRoam } from './useRoam';
 const Assistant = lazy(() => import('./Assistant'));
 
 const SUGGEST: Record<string, string[]> = {
-  about: ['What kind of engineer is Mokshit?', 'What are his main technical interests?', 'Which AI/ML projects best show his work?'],
-  projects: ['Which projects demonstrate agentic AI?', 'What AI/ML projects has he built?', 'Which projects demonstrate data engineering?'],
+  about: ['What kind of engineer is Mokshit?', 'What are his main technical interests?', 'Which projects best show his work?'],
+  projects: ['Which projects demonstrate agentic AI?', 'What AI and ML projects has he built?', 'Which projects show his software engineering?'],
   experience: ['What did he build at Movigo?', 'What were his responsibilities at Movigo?', 'What did he do in his internships?'],
   certifications: ['Which certifications has he completed?', 'What is his education?'],
   skills: ['What is his experience with RAG?', 'Which projects use LangGraph or MCP?', 'What experience does he have with voice AI?'],

@@ -27,10 +27,6 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
     pitch: 'Ask questions of contracts and invoices and get answers that cite the passage they came from.',
     detail: 'Each cited sentence is checked against its passage, and an uncited answer is labelled as one.',
   },
-  refera: {
-    pitch: 'Referral commissions for loans and cards, paid into a ledger that cannot be edited.',
-    detail: 'A database trigger rejects every update or delete on ledger entries.',
-  },
   routecore: {
     pitch: 'A routing and scheduling engine in plain Java, with every data structure written by hand.',
     detail: 'Its k-d tree answers nearest-neighbour queries over 100,000 points 408 times faster than brute force.',
@@ -39,21 +35,9 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
     pitch: 'Recommends what to bowl next in a one-day international, with the reasons behind each number.',
     detail: 'Trained on 1.36 million real deliveries, with SHAP reasons for each prediction.',
   },
-  'fieldops-ai': {
-    pitch: 'Attendance, onboarding and performance tracking for a field team of about twenty.',
-    detail: 'GPS points go up in one batch a minute instead of one request per point.',
-  },
-  'hyperlocal-marketplace': {
-    pitch: 'Orders from local shops, delivered by riders, on a state machine built to survive races and restarts.',
-    detail: 'Every status change is a compare-and-set update; in-flight orders are reconciled on boot.',
-  },
   'sensei-ai': {
     pitch: 'Calibrated probabilities that a stock touches each price target, published every evening and scored automatically.',
     detail: 'Only calls published before the market opens count towards its live score.',
-  },
-  'voicedesk-bargain': {
-    pitch: 'The first Python prototype of the price-negotiating voice agent, speaking English, Hindi and Hinglish.',
-    detail: 'A price guard checks every spoken sentence, Hindi number words included, before it reaches speech.',
   },
   'ai-brand-assistant': {
     pitch: 'An AI brand strategist that remembers each brand separately and refines its name, tagline and audience.',
@@ -62,10 +46,6 @@ export const cardCopy: Record<string, { pitch: string; detail: string }> = {
   'ai-business-analytics': {
     pitch: 'Upload a CSV and get cleaned data, trained models, SHAP explanations and a written PDF report.',
     detail: 'If the language model is unavailable, the report still ships with a structured summary.',
-  },
-  'dairy-collection-manager': {
-    pitch: 'A milk-collection register that prices milk by fat content and settles supplier accounts.',
-    detail: 'Settlement runs in one database transaction, repaying the oldest advance first.',
   },
 };
 

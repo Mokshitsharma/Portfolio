@@ -203,42 +203,6 @@ export const sheets: SheetSpec[] = [
   },
 
   {
-    slug: 'refera',
-    title: 'From a referral to a withdrawal',
-    caption: 'Drawn from services/api/src/modules and the Prisma migrations. Money moves only through the ledger.',
-    main: [
-      { id: 'app', label: 'Affiliate app', sub: 'Expo, React Native', kind: 'io', what: 'Affiliates refer people for loans, credit cards and insurance, and track their earnings.', source: 'apps/mobile' },
-      { id: 'leads', label: 'Leads pipeline', kind: 'rule', what: 'Referred leads move through a pipeline until they convert.', source: 'modules/referrals, modules/leads' },
-      { id: 'commission', label: 'Commission engine', sub: 'two tiers', kind: 'rule', what: 'A converted lead pays commission: tier 1 to the referrer, tier 2 to the person who invited them.', why: 'Amounts are in paise and rates in basis points, per product and per tier.', source: 'modules/commissions' },
-      { id: 'ledger', label: 'Append-only ledger', sub: 'PostgreSQL', kind: 'store', what: 'Every credit and debit is a new ledger row.', why: 'A database trigger rejects UPDATE and DELETE and a CHECK constraint keeps balances at zero or above. A failed payout is reversed with a new credit, never by editing the old row.', source: 'modules/ledger, prisma/migrations' },
-      { id: 'payout', label: 'Withdrawal', sub: 'after KYC', kind: 'rule', what: 'Affiliates who pass KYC withdraw their earnings.', why: 'Withdrawals and credits lock the user’s row, so two simultaneous requests cannot both spend the same balance.', source: 'modules/payouts' },
-    ],
-    side: [
-      { of: 'commission', dir: 'in', node: { id: 'admin', label: 'Admin panel', sub: 'approvals, audit log', kind: 'human', what: 'Admins run the lead pipeline, review KYC, approve commissions and payouts, with confirmation before every consequential action and an append-only audit log.', source: 'services/admin-dashboard' } },
-      { of: 'payout', dir: 'in', above: true, node: { id: 'kyc', label: 'KYC', sub: 'masked identifiers only', kind: 'human', what: 'Identity checks before a withdrawal.', why: 'Aadhaar numbers are never stored, and only masked identifiers ever leave the API.', source: 'modules/kyc' } },
-    ],
-    walkthroughs: [
-      {
-        id: 'earn', title: '“My referral got their loan”', steps: [
-          { node: 'app', say: 'An affiliate refers a friend for a loan.' },
-          { node: 'leads', say: 'The lead moves through the pipeline and converts.' },
-          { node: 'commission', say: 'Commission is computed in paise for both tiers.' },
-          { node: 'admin', say: 'An admin approves it.' },
-          { node: 'commission', say: 'The approval is recorded.' },
-          { node: 'ledger', say: 'Two credits are appended to the ledger.' },
-        ],
-      },
-      {
-        id: 'withdraw', title: '“Withdraw my earnings”', steps: [
-          { node: 'kyc', say: 'The affiliate has passed KYC.' },
-          { node: 'payout', say: 'The withdrawal locks their row so no second request can spend the same balance.' },
-          { node: 'ledger', say: 'A debit is appended; the balance cannot go below zero.' },
-        ],
-      },
-    ],
-  },
-
-  {
     slug: 'routecore',
     title: 'Inside RouteCore',
     caption: 'Drawn from src/main/java/routecore. Plain Java, no runtime dependencies; every structure is hand-written.',
@@ -311,71 +275,6 @@ export const sheets: SheetSpec[] = [
   },
 
   {
-    slug: 'fieldops-ai',
-    title: 'The FieldOps platform',
-    caption: 'Drawn from the repository: mobile-app (Flutter), backend (TypeScript) and admin-dashboard (Next.js).',
-    main: [
-      { id: 'app', label: 'Staff app', sub: 'Flutter', kind: 'io', what: 'GPS attendance, driver and retailer onboarding, call logs, payments, leaderboard and notices.', why: 'An Android foreground service batches GPS points locally and retries failed uploads, so attendance holds up on patchy connections and aggressive battery savers.', source: 'mobile-app' },
-      { id: 'api', label: 'API', sub: 'TypeScript', kind: 'rule', what: 'Attendance, onboarding, reports and notices for the field team.', why: 'GPS points arrive in one batch a minute instead of one request per point.', source: 'backend/src/modules' },
-      { id: 'points', label: 'Points engine', sub: '20 scorable actions', kind: 'rule', what: 'Scores actions such as an on-time check-in, a driver onboarded or a payment collected.', why: 'Weights live in the database and reset monthly on a schedule, so managers change the rules without a deploy.', source: 'backend/src/modules (leaderboard)' },
-      { id: 'dash', label: 'Manager dashboard', sub: 'Next.js', kind: 'io', what: 'Attendance and a live map, expenses, salary and targets, and app configuration.', source: 'admin-dashboard' },
-    ],
-    side: [
-      { of: 'api', dir: 'out', node: { id: 'db', label: 'MariaDB', sub: '27 entities, Sequelize', kind: 'store', what: 'A 27-entity schema.', source: 'backend/src/models' } },
-      { of: 'dash', dir: 'in', above: true, node: { id: 'socket', label: 'Socket.io', sub: 'live updates', kind: 'external', what: 'Pushes updates to the dashboard as they happen.' } },
-    ],
-    walkthroughs: [
-      {
-        id: 'checkin', title: '“A field officer checks in”', steps: [
-          { node: 'app', say: 'The officer checks in; GPS points are batched on the phone.' },
-          { node: 'api', say: 'The batch arrives, one upload a minute.' },
-          { node: 'db', say: 'Attendance is recorded.' },
-          { node: 'api', say: 'The check-in counts for points.' },
-          { node: 'points', say: 'An on-time check-in scores with the current weights.' },
-          { node: 'dash', say: 'The manager sees it on the attendance board and live map.' },
-        ],
-      },
-    ],
-  },
-
-  {
-    slug: 'hyperlocal-marketplace',
-    title: 'An order, from checkout to doorstep',
-    caption: 'Drawn from backend/src: the order state machine, checkout, payments, dispatch and recovery services.',
-    main: [
-      { id: 'customer', label: 'Customer web app', kind: 'io', what: 'Customers order from local shops for delivery in about thirty minutes.', source: 'customer-app' },
-      { id: 'checkout', label: 'Checkout', sub: 'stock reserved atomically', kind: 'rule', what: 'Reserves stock and creates the order.', why: 'Abandoned checkouts release their stock after fifteen minutes.', source: 'services/checkout.ts' },
-      { id: 'pay', label: 'Razorpay', sub: 'paid before visible', kind: 'external', what: 'UPI and card payments.', why: 'Orders become real only after the payment is captured, so shops never see unpaid orders.', source: 'services/payments.ts' },
-      { id: 'store', label: 'Store confirms', sub: 'auto-cancel after 2 min', kind: 'human', what: 'The shop accepts the order from its dashboard.', source: 'store-dashboard' },
-      { id: 'dispatch', label: 'Rider dispatch', sub: 'retry 180 s, escalate after 3', kind: 'rule', what: 'Assigns a rider, retries after 180 seconds and escalates after three tries.', source: 'services/dispatch' },
-      { id: 'rider', label: 'Delivered', sub: 'picked up, on the way', kind: 'io', what: 'The rider picks up and delivers; the customer follows each state.', source: 'services/realtime.ts' },
-    ],
-    side: [
-      { of: 'checkout', dir: 'out', node: { id: 'pg', label: 'PostgreSQL', sub: 'compare-and-set states', kind: 'store', what: 'Orders and stock.', why: 'Every state change is an UPDATE ... WHERE status = expected, and each transition checks who may make it, so a payment webhook racing a store click cannot apply twice.', source: 'domain/orderStateMachine.ts, db/' } },
-      { of: 'dispatch', dir: 'in', above: true, node: { id: 'recovery', label: 'Recovery', sub: 'on boot and every minute', kind: 'rule', what: 'Reconciles every in-flight order at startup: flags stale ones, re-dispatches unassigned ones and re-attaches active rides. A watchdog repeats it every minute.', source: 'services/recovery.ts' } },
-    ],
-    walkthroughs: [
-      {
-        id: 'order', title: '“Groceries by UPI”', steps: [
-          { node: 'customer', say: 'The customer checks out.' },
-          { node: 'checkout', say: 'Stock is reserved atomically.' },
-          { node: 'pay', say: 'The UPI payment is captured; only now does the order become real.' },
-          { node: 'store', say: 'The shop confirms within two minutes.' },
-          { node: 'dispatch', say: 'A rider is assigned.' },
-          { node: 'rider', say: 'Picked up, on the way, delivered: each a conditional update.' },
-        ],
-      },
-      {
-        id: 'restart', title: 'The server restarts mid-delivery', steps: [
-          { node: 'recovery', say: 'On boot, every in-flight order is reconciled.' },
-          { node: 'dispatch', say: 'Unassigned orders are re-dispatched and active rides re-attached.' },
-          { node: 'rider', say: 'The delivery carries on.' },
-        ],
-      },
-    ],
-  },
-
-  {
     slug: 'sensei-ai',
     title: 'From the closing bell to a scored call',
     caption: 'Drawn from src/forecast, src/acc, scripts/evening.py, .github/workflows/sensei.yml and frontend/.',
@@ -434,65 +333,4 @@ export const sheets: SheetSpec[] = [
     ],
   },
 
-  {
-    slug: 'job-market-tracker',
-    title: 'One day of collection, from job boards to findings',
-    caption: 'Drawn from the jmt package, the dbt project and the README. Raw data stays private; only suppressed aggregates are published.',
-    main: [
-      { id: 'apis', label: 'Public job APIs', sub: 'Greenhouse, Lever, Ashby', kind: 'external', what: 'The public job-board APIs of the companies on a hand-picked list.', source: 'companies.csv, jmt/fetchers' },
-      { id: 'fetch', label: 'Polite fetchers', sub: 'one request per company', kind: 'rule', what: 'Collects today’s open postings, one request per company.', why: 'The APIs show only what is open today, so history starts on the first collection day; each day is kept as its own snapshot.', source: 'jmt/ingest.py, jmt/http.py' },
-      { id: 'bronze', label: 'Bronze Parquet', sub: 'raw daily snapshots', kind: 'store', what: 'The raw snapshot of each day, kept private.', why: 'Email addresses and phone numbers are removed before anything is stored.', source: 'jmt/bronze.py' },
-      { id: 'dbt', label: 'DuckDB and dbt', sub: 'staging, silver', kind: 'rule', what: 'Models snapshots into facts and dimensions: posting snapshots and each posting’s lifecycle.', why: 'Loads are idempotent and incremental, and every run is logged.', source: 'dbt/models/staging, dbt/models/silver, jmt/runlog.py' },
-      { id: 'enrich', label: 'Enrichment', sub: 'role, seniority, skills', kind: 'rule', what: 'Assigns role, seniority, entry-level, skills and location with documented rules.', source: 'jmt/enrich, docs/enrichment.md' },
-      { id: 'gold', label: 'dbt gold', sub: 'tested marts', kind: 'store', what: 'The analysis-ready tables, checked by dbt tests for uniqueness, not-null, freshness and row-count anomalies.', source: 'dbt/models/gold, dbt/tests' },
-      { id: 'stats', label: 'Statistics', sub: 'cluster bootstrap, Kaplan-Meier', kind: 'rule', what: 'Skill shares with company-cluster bootstrap intervals, time to close with Kaplan-Meier, and a same-company weekly panel.', why: 'Postings from one company are not independent, so intervals resample companies, and small cells are suppressed.', source: 'jmt/analysis' },
-      { id: 'out', label: 'Streamlit and Power BI', kind: 'io', what: 'A Streamlit app over the published aggregates, and a star-schema export for Power BI.', source: 'app/streamlit_app.py, jmt/export.py' },
-    ],
-    side: [
-      { of: 'enrich', dir: 'in', node: { id: 'labels', label: 'Hand labels', sub: 'sample for accuracy', kind: 'human', what: 'A hand-labelling sample to measure the rules’ precision and recall.', source: 'labelling/, jmt/labelling.py' } },
-    ],
-    walkthroughs: [
-      {
-        id: 'day', title: 'one day’s collection', steps: [
-          { node: 'apis', say: 'Each company’s public job board is read.' },
-          { node: 'fetch', say: 'One polite request per company collects today’s open postings.' },
-          { node: 'bronze', say: 'The raw snapshot is stored privately, with contact details stripped.' },
-          { node: 'dbt', say: 'DuckDB and dbt turn it into posting snapshots and lifecycles.' },
-          { node: 'enrich', say: 'Rules assign role, seniority and skills.' },
-          { node: 'gold', say: 'Gold tables are built and tested.' },
-          { node: 'stats', say: 'Skill shares get company-cluster bootstrap intervals: Python appears in 72.8% of data-role postings.' },
-          { node: 'out', say: 'Suppressed aggregates reach the Streamlit app and the Power BI export.' },
-        ],
-      },
-    ],
-  },
-
-  {
-    slug: 'dairy-collection-manager',
-    title: 'From a day’s milk to a settlement',
-    caption: 'Drawn from src/ and supabase/schema.sql. Amounts are computed in SQL; settling is one database function.',
-    main: [
-      { id: 'app', label: 'Collection register', sub: 'React', kind: 'io', what: 'The centre records each supplier’s milk every day.', why: 'Rates come from the supplier’s fat-based chart; a fat percentage between two rows is interpolated.', source: 'src/pages, src/lib/rates.js' },
-      { id: 'entries', label: 'Entries', sub: 'litres plus millilitres', kind: 'store', what: 'One row per collection. Quantity and amount are computed in SQL and rounded to paise.', source: 'supabase/schema.sql (entries)' },
-      { id: 'settle', label: 'create_settlement()', sub: 'one transaction', kind: 'rule', what: 'Settles a supplier’s period in a single database transaction that can be reversed.', why: 'It deducts instalments from the oldest open advance first, capped by the milk amount and the amount still owed, records the net payout and locks the settled entries.', source: 'supabase/schema.sql' },
-      { id: 'payout', label: 'Net payout', kind: 'io', what: 'What the supplier is paid for the period, with settled entries locked.', source: 'supabase/schema.sql (settlements)' },
-    ],
-    side: [
-      { of: 'settle', dir: 'in', node: { id: 'advances', label: 'Advances', sub: 'repaid in instalments', kind: 'store', what: 'Money advanced to suppliers, repaid from their milk amount.', source: 'supabase/schema.sql (advances)' } },
-      { of: 'app', dir: 'in', above: true, node: { id: 'chart', label: 'Rate chart', sub: 'per supplier, by fat %', kind: 'store', what: 'Each supplier’s rate per litre for each fat percentage.', source: 'supabase/schema.sql (suppliers.rate_chart)' } },
-    ],
-    walkthroughs: [
-      {
-        id: 'settle', title: '“Settle a supplier’s fortnight”', steps: [
-          { node: 'chart', say: 'Each day’s rate comes from the supplier’s fat chart.' },
-          { node: 'app', say: 'The day’s milk is recorded.' },
-          { node: 'entries', say: 'Quantity and amount are computed in SQL.' },
-          { node: 'settle', say: 'Settling the period runs as one transaction.' },
-          { node: 'advances', say: 'Instalments come off the oldest open advance first.' },
-          { node: 'settle', say: 'The deduction is capped by the milk amount and what is still owed.' },
-          { node: 'payout', say: 'The net payout is recorded and the entries are locked.' },
-        ],
-      },
-    ],
-  },
 ];

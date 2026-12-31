@@ -16,39 +16,39 @@ const suffix = `${profile.name}`;
 const fixed: PageMeta[] = [
   {
     path: '/',
-    title: `${profile.name} | AI/ML Engineer`,
-    description: 'Applied AI and ML engineer: machine learning, agentic AI with MCP and LangGraph, RAG with measured retrieval, voice AI and data engineering. Interactive case studies with their architecture.',
+    title: `${profile.name} | AI Engineer | Agentic AI`,
+    description: 'I build AI agents that do real work, safely. AI engineer in agentic AI, voice agents, RAG and machine learning, with software engineering in Java, system design and backends.',
     type: 'profile',
   },
   {
     path: '/projects',
     title: `Projects | ${suffix}`,
-    description: 'Every published project, from a live logistics platform and agent systems to machine learning notebooks, with status, stack and code links.',
+    description: 'Agents and voice, LLM and ML, and software engineering: every project with its status, stack, tests and code links.',
   },
   {
     path: '/experience',
     title: `Experience | ${suffix}`,
-    description: `AI/ML Engineer at Astrapse Labs since December 2026, Founding Engineer (AI/ML) at Movigo Innovations from April to November 2026, and internships in data science, AI and software development from 2024.`,
+    description: `AI/ML Engineer at Astrapse Labs since December 2026, Founding Engineer (AI/ML) at Movigo Innovations from April to November 2026, and internships in data science and AI.`,
   },
   {
     path: '/skills',
     title: `Skills | ${suffix}`,
-    description: 'Skills grouped by engineering domain, each linked to the projects that use it.',
+    description: 'AI agents, machine learning, Java, algorithms, system design and backends, each skill linked to the projects that use it.',
   },
   {
     path: '/about',
     title: `About | ${suffix}`,
-    description: 'How I work across production software and AI systems, with education and credentials.',
+    description: 'How I build AI agents that do real work safely, with education and credentials.',
   },
   {
     path: '/achievements',
     title: `Achievements | ${suffix}`,
-    description: 'Certificates, the degree in progress, Movigo apps published on Google Play and the App Store, the PayPal AI Hackathon 2026 entry and Kaggle Playground entries.',
+    description: 'Certificates, the degree in progress, Movigo apps published on Google Play and the App Store, and entries to the PayPal AI Hackathon 2026 and the Sarvam Year-End Hackathon.',
   },
   {
     path: '/roles',
     title: `Roles | ${suffix}`,
-    description: 'One page per role: data analyst, data scientist, data engineer, AI/ML, machine learning, agentic and generative AI, Python, full-stack and software engineering.',
+    description: 'One page per role: AI Engineer, Agentic AI Engineer and Software Engineer, each with five projects.',
   },
   {
     path: '/contact',
@@ -93,7 +93,9 @@ export function personJsonLd() {
         '@type': 'Person',
         '@id': `${site.url}/#person`,
         name: profile.name,
-        jobTitle: profile.headline,
+        jobTitle: 'AI Engineer',
+        description: profile.line,
+        knowsAbout: ['AI agents', 'Agentic AI', 'Voice agents', 'Retrieval-augmented generation', 'Machine learning', 'Software engineering', 'Java', 'System design'],
         address: { '@type': 'PostalAddress', addressLocality: 'Indore', addressCountry: 'IN' },
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'Devi Ahilya Vishwavidyalaya' },
         url: site.url,

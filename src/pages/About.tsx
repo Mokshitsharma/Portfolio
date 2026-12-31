@@ -7,14 +7,14 @@ export default function About() {
   return (
     <>
       <PageHeader title="About">
-        <p>{profile.headline}, in the fourth year of an integrated degree in AI and data science, based in Indore.</p>
+        <p>{profile.line} I am in the fourth year of an integrated degree in AI and data science, based in Indore.</p>
       </PageHeader>
 
       <div className="shell grid gap-16 py-16 md:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="measure space-y-6 text-[1.25rem] leading-[1.75]">
           <p>
             From April to November 2026 I was the founding engineer at Movigo, a delivery marketplace in Indore. I built the product
-            from zero: the Node.js backend, the Flutter apps for drivers and retailers, the operations console and the hosting. I started as an app
+            from zero: the Node.js backend, the apps for drivers and retailers, the operations console and the hosting. I started as an app
             developer and became Founding Engineer (AI/ML) in June.
           </p>
           <p>
@@ -38,10 +38,9 @@ export default function About() {
         <div className="measure space-y-6 text-[1.25rem] leading-[1.75] lg:col-start-1">
           <p>
             Alongside that job I built agent systems, and a person approves the risky steps in every one of them. Before
-            Movigo I did internships in data science, analytics, AI and software development, mostly short programmes, and a
-            long list of machine learning, BI and tooling projects. They are all in the{' '}
-            <Link to="/projects" className="link">project archive</Link>, labelled by how far each one got. Coursework
-            from the degree, such as the semester VII machine learning notebooks and Python exercises, is not listed there.
+            Movigo I did internships in data science and AI at Kangaroo Software and Evoastra Ventures. My second strength is
+            software engineering: Java, data structures and algorithms, system design and backends. All of it is on the{' '}
+            <Link to="/projects" className="link">projects page</Link>, each project labelled by how far it got.
           </p>
         </div>
       </div>

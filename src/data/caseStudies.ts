@@ -89,7 +89,7 @@ const allCaseStudies: CaseStudy[] = [
       'The driver and retailer apps have tests for the fare calculator, the booking card, image upload and the battery-settings guide.',
       'Bookings, payments and wallet changes rely on atomic writes and idempotency flags, and admin actions are recorded in an audit log.',
     ],
-    related: ['fieldops-ai', 'hyperlocal-marketplace'],
+    related: ['routecore', 'settleai'],
   },
 
   {
@@ -129,7 +129,7 @@ const allCaseStudies: CaseStudy[] = [
       { heading: 'Agents', points: ['Scoping agent: turns a plain-language job into milestones with machine-checkable criteria; never invents amounts.', 'Verification agent: judges photo and text criteria that rules cannot settle.', 'Arbiter agent: proposes a dispute split and fault class; code enforces that release plus refund equals the disputed amount.', 'Every output is schema-validated, retried once with the error, then handed to a person.'] },
     ],
     quality: [
-      '551 unit and integration tests and 13 browser tests, including double-submit tests for every money action, property tests for the ledger and a 50-way concurrency test that never overspends.',
+      '555 unit and integration tests and 13 browser tests, including double-submit tests for every money action, property tests for the ledger and a 50-way concurrency test that never overspends.',
       'Evaluation on scripted scenarios with stand-ins for PayPal and the model: 30 of 30 scenarios passed; 0 of 10 out-of-mandate agent requests allowed; 50 of 50 single-field changes to a receipt caught.',
       'An evaluation harness with scripted scenarios and an accessibility pass with axe-core.',
     ],
@@ -137,6 +137,10 @@ const allCaseStudies: CaseStudy[] = [
       { src: '/images/settleai-held-duplicate.jpg', alt: 'SettleAI job page showing a milestone held because the proof photo was already used on another job, with the risk score breakdown.', caption: 'A reused photo is caught and held; no money moves. Demo with seeded data.', width: 1280, height: 1080 },
       { src: '/images/settleai-receipt-verified.jpg', alt: 'SettleAI receipt page listing nine verified checks, including signatures, mandate lineage and settlement conditions.', caption: 'A receipt verified in the browser. Demo with seeded data.', width: 1280, height: 910 },
       { src: '/images/settleai-admin.jpg', alt: 'SettleAI admin overview with escrow totals and a chart of money placed in escrow per day.', caption: 'Admin overview, shown with seeded demo data.', width: 1280, height: 850 },
+    ],
+    facts: [
+      { label: 'Reused photos caught', value: '294 of 300 (98%)', source: '100 real, openly licensed photos with simulated cheating, scored once; docs/REAL_DATA_EVAL.md' },
+      { label: 'Genuine photos held by mistake', value: '0 of 50', source: 'Same test; 95% interval 0 to 7.1%' },
     ],
     related: ['toolforge', 'naman'],
   },
@@ -170,11 +174,12 @@ const allCaseStudies: CaseStudy[] = [
     ],
     sections: [],
     facts: [
+      { label: '100 real API specs, unseen', value: '99 of 100 generated servers start and list their tools', source: 'docs/REAL_DATA_EVAL.md; built without an LLM. Live-call results and limits are in the report' },
       { label: 'PokeAPI', value: '8 tools, 8 of 8 live calls passed, security 97/100', source: 'Live calls: examples/pokeapi/scorecard.json. Security: re-audited 23 December 2026' },
       { label: 'Swagger Petstore', value: 'The tester sent design bugs back to the designer, which fixed them on the second round', source: 'examples/petstore/scorecard.json' },
       { label: 'xkcd', value: '2 tools, 2 of 2 live calls passed', source: 'examples/xkcd/scorecard.json' },
     ],
-    quality: ['All 18 real OpenAPI specs in the benchmark parse and produce a valid server, Stripe included: 1,887 endpoints in total.', 'The security auditor folds constants, decodes base64 and hex, and follows aliases without ever running the code.', '371 passing pytest tests on Linux and Windows, with linting and type checks in CI.', 'Every build writes a scorecard, the full call log and per-step timings.', 'A 102-endpoint spec fits a 16,000-character prompt budget, so builds run on free-tier models.'],
+    quality: ['All 18 real OpenAPI specs in the benchmark parse and produce a valid server, Stripe included: 1,887 endpoints in total.', 'The security auditor folds constants, decodes base64 and hex, and follows aliases without ever running the code.', '401 tests on Linux and Windows, with linting and type checks in CI.', 'Every build writes a scorecard, the full call log and per-step timings.', 'A 102-endpoint spec fits a 16,000-character prompt budget, so builds run on free-tier models.'],
     related: ['settleai', 'naman'],
   },
 
@@ -283,33 +288,14 @@ const allCaseStudies: CaseStudy[] = [
     ],
     sections: [],
     facts: [
-      { label: 'Right passage in the top 5', value: '98.3% with BM25, up from 86.2% with vector search', source: '58 answerable questions on 5 public US government documents, used during development; eval re-run 23 December 2026' },
+      { label: 'Real contracts, CUAD’s own questions', value: 'Right passage in the top 5 for 97 of 100', source: '20 unseen contracts, CUAD’s 41 clause types only; docs/REAL_DATA_EVAL.md' },
+      { label: 'Real contracts, everyday wording', value: '82 of 100, against 58 for keyword search', source: '20 more unseen contracts; known limits are in the report' },
+      { label: 'Public documents, right passage in the top 5', value: '98.3% with BM25, up from 86.2% with vector search', source: '58 answerable questions on 5 public US government documents, used during development; eval re-run 23 December 2026' },
       { label: 'Injected instructions caught', value: '34 of 34 planted in documents', source: 'The project’s own planted set, with 0 false alarms on 1,088 normal sentences' },
       { label: 'End-to-end checks', value: '16 of 16 pass', source: 'Upload, ingestion, cited answers and the risk scan; run 23 December 2026' },
     ],
-    quality: ['90 backend tests, run in CI with linting and the frontend build.', 'Every workspace has its own search index and a tenant-scoped lookup behind it, so results never cross workspaces.', 'A 16-check end-to-end script covering upload, ingestion, cited answers and the risk scan.'],
+    quality: ['108 backend tests, run in CI with linting and the frontend build.', 'Every workspace has its own search index and a tenant-scoped lookup behind it, so results never cross workspaces.', 'A 16-check end-to-end script covering upload, ingestion, cited answers and the risk scan.'],
     related: ['voicedesk', 'settleai'],
-  },
-
-  {
-    slug: 'refera',
-    layout: 'engineering',
-    title: 'Refera: referral commissions on an append-only ledger',
-    lede: 'Affiliates refer people for loans, credit cards and insurance. Converted leads pay multi-level commissions, and affiliates who pass KYC withdraw their earnings. The interesting part is making the money impossible to quietly change.',
-    context: 'A fintech referral product with an affiliate mobile app and an admin panel for the lead pipeline, KYC review, commission approval and payouts.',
-    role: 'Designed and built alone: API, mobile app, admin panel and shared type contracts in one monorepo.',
-    status: 'Works end to end: the affiliate app, the admin panel and the API.',
-    decisions: [
-      { title: 'The database refuses to rewrite history', body: 'Ledger entries are append-only: a database trigger rejects UPDATE and DELETE, and a CHECK constraint keeps balances at zero or above. A failed payout is reversed with a new credit, never by editing the old row.' },
-      { title: 'Integer money', body: 'Amounts are stored in paise and commission rates in basis points, per product and per tier: tier 1 pays the referrer, tier 2 the person who invited them.' },
-      { title: 'Concurrency on the user row', body: 'Withdrawals and commission credits lock the user’s row, so two simultaneous requests cannot both spend the same balance.' },
-      { title: 'KYC data minimisation', body: 'Aadhaar numbers are never stored, and only masked identifiers ever leave the API.' },
-    ],
-    sections: [
-      { heading: 'Admin panel', points: ['Lead pipeline, KYC review, commission approval and payouts in one place', 'An append-only audit log of admin actions', 'Confirmation before every consequential action'] },
-    ],
-    quality: ['50 API tests covering the commission engine, the referral flow and environment checks.'],
-    related: ['hyperlocal-marketplace', 'settleai'],
   },
 
   {
@@ -326,11 +312,12 @@ const allCaseStudies: CaseStudy[] = [
     ],
     sections: [],
     facts: [
+      { label: '200 real Amazon delivery routes', value: 'Travel time equal to or shorter than the driver’s order on all 200, median 10.5% less', source: 'docs/REAL_DATA_EVAL.md. Parking, time windows and building access were not modelled' },
       { label: 'Nearest neighbour at N = 100,000', value: 'k-d tree 3.92 ms vs brute force 1,601.66 ms (408x), answers match', source: 'Benchmark table in the README' },
       { label: 'Shortest paths', value: 'A* expands up to 200 times fewer nodes than Dijkstra', source: 'RouteCore benchmark' },
-      { label: 'Tests', value: '47 JUnit tests in 8 suites', source: 'src/test/java' },
+      { label: 'Tests', value: '62 JUnit tests', source: 'src/test/java' },
     ],
-    quality: ['47 JUnit tests: hash map, min-heap, k-d tree, Dijkstra, A*, JSON loading, route optimiser and scheduler.'],
+    quality: ['62 JUnit tests: hash map, min-heap, k-d tree, Dijkstra, A*, JSON loading, route optimiser and scheduler.'],
     related: ['movigo', 'cricxai'],
   },
 
@@ -367,62 +354,6 @@ const allCaseStudies: CaseStudy[] = [
     ],
     quality: ['79 passing pytest tests, including leakage checks.', 'CI on GitHub Actions trains on a mock dataset with the same schema in about a minute.'],
     related: ['sensei-ai', 'routecore'],
-  },
-
-  {
-    slug: 'fieldops-ai',
-    layout: 'production',
-    title: 'FieldOps: attendance and performance for a field team',
-    lede: 'A three-part workforce platform for a field team of about twenty: a Flutter app for staff, a Next.js dashboard for managers and a TypeScript API behind both.',
-    context: 'My own project: a platform for field staff who onboard drivers and retailers, log calls and collect payments across the city.',
-    role: 'Designed and built alone.',
-    status: 'Pilot build: GPS attendance, background location and onboarding work end to end.',
-    map: {
-      title: 'Platform map',
-      caption: 'Explanatory diagram drawn from the repository.',
-      groups: [
-        { title: 'Staff app (Flutter)', items: [{ name: 'GPS attendance' }, { name: 'Driver and retailer onboarding' }, { name: 'Call logs and payments' }, { name: 'Leaderboard and notices' }] },
-        { title: 'API (TypeScript)', items: [{ name: '27-entity schema', note: 'Sequelize on MariaDB' }, { name: 'Socket.io updates' }, { name: 'Points engine' }] },
-        { title: 'Manager dashboard (Next.js)', items: [{ name: 'Attendance and live map' }, { name: 'Expenses, salary and targets' }, { name: 'App configuration' }] },
-      ],
-    },
-    decisions: [
-      { title: 'Location that survives Android', body: 'An Android foreground service batches GPS points locally and retries uploads that fail, so attendance holds up on patchy connections and aggressive battery savers.' },
-      { title: 'A points engine managers can tune', body: 'Twenty scorable actions (on-time check-in, driver onboarded, payment collected and so on) with weights stored in the database and monthly resets on a schedule, so the rules change without a deploy.' },
-    ],
-    sections: [],
-    quality: ['GPS points are uploaded in one batch a minute instead of one request per point.'],
-    related: ['movigo'],
-  },
-
-  {
-    slug: 'hyperlocal-marketplace',
-    layout: 'engineering',
-    title: 'Hyperlocal Marketplace: an order that survives a server restart',
-    lede: 'Customers order from local shops and riders deliver in about thirty minutes. Most of the work is in what happens when things go wrong: a shop ignores an order, a rider goes offline, a webhook races a button press, the server restarts mid-delivery.',
-    context: 'A customer web app, a store dashboard and an operations API for a delivery marketplace in Indore, with payments and rider dispatch integrated.',
-    role: 'Designed and built alone.',
-    status: 'Working build; all 56 backend tests pass.',
-    flow: {
-      title: 'Order lifecycle',
-      caption: 'Explanatory diagram of the order state machine. Each arrow is a conditional update that only applies if the order is still in the expected state.',
-      stages: [
-        { label: 'Placed', note: 'stock reserved atomically', kind: 'rule' },
-        { label: 'Store confirmed', note: 'auto-cancel after 2 minutes', kind: 'human' },
-        { label: 'Rider dispatched', note: 'retry after 180 s, escalate after 3', kind: 'rule' },
-        { label: 'Picked up', kind: 'io' },
-        { label: 'On the way', kind: 'io' },
-        { label: 'Delivered', kind: 'io' },
-      ],
-    },
-    decisions: [
-      { title: 'Transitions are compare-and-set', body: 'Every state change is an UPDATE ... WHERE status = expected, and each transition checks who is allowed to make it. A payment webhook racing a store click cannot apply twice.' },
-      { title: 'Paid before visible', body: 'UPI and card orders only become real orders after the payment is captured, so shops never see unpaid orders; abandoned checkouts release their stock after fifteen minutes.' },
-      { title: 'Recovery on boot', body: 'At startup every in-flight order is reconciled: stale ones are flagged for review, unassigned ones are re-dispatched and active rides re-attached. A watchdog repeats the check every minute, and the health endpoint reports it.' },
-    ],
-    sections: [],
-    quality: ['56 backend tests, all passing when re-run on 29 December 2026, covering the production settings check, the state machine, checkout and payments, dispatch retry and escalation, restart recovery and webhooks.', 'Stock is reserved atomically and every state change is a conditional update.'],
-    related: ['movigo', 'refera'],
   },
 
   {
@@ -484,6 +415,9 @@ const allCaseStudies: CaseStudy[] = [
       { title: 'One pipeline, three front doors', body: 'The command line, the API with background jobs the client polls, and Streamlit all call the same pipeline module.' },
     ],
     sections: [],
+    facts: [
+      { label: 'Weekly sales forecast on real shop data', value: 'Error 24.3% lower than repeating last week’s sales', source: '12 unseen weeks of UCI Online Retail II; against a 4-week average the 8.4% gain is not conclusive. docs/REAL_DATA_EVAL.md' },
+    ],
     quality: ['SHAP cost is bounded by explaining a 100-row sample, and analyses run as background jobs, so an upload never blocks a request.'],
     figures: [
       { src: '/images/ai-business-analytics-upload.jpg', alt: 'AI Business Analytics upload screen with a file drop zone and a list of what the report includes.', caption: 'The upload screen, running locally.', width: 1920, height: 640 },
@@ -491,61 +425,9 @@ const allCaseStudies: CaseStudy[] = [
     related: ['sensei-ai', 'cricxai'],
   },
 
-  {
-    slug: 'job-market-tracker',
-    layout: 'model',
-    title: 'job-market-tracker: what entry-level AI and data roles actually ask for',
-    lede: 'A daily pipeline from the public job APIs of Greenhouse, Lever and Ashby into Parquet, DuckDB and dbt, answering which skills, tools and roles entry-level AI/ML, data science and data engineering postings ask for, with intervals that respect how postings cluster by company.',
-    context: 'For anyone deciding what to learn next, me included, who wants numbers rather than impressions. The sample is the companies on a hand-picked list that post through these three systems.',
-    role: 'Designed and built alone.',
-    status: 'Working: the first live snapshot is collected, modelled and analysed; collection runs daily.',
-    flow: {
-      title: 'From job boards to findings',
-      caption: 'Explanatory diagram drawn from the README and docs/architecture.md.',
-      stages: [
-        { label: 'Public job APIs', note: 'Greenhouse, Lever, Ashby', kind: 'io' },
-        { label: 'Polite fetchers', note: 'one request per company', kind: 'rule' },
-        { label: 'Bronze Parquet', note: 'raw snapshots, private', kind: 'io' },
-        { label: 'DuckDB and dbt', note: 'staging, silver, gold, tests', kind: 'rule' },
-        { label: 'Enrichment', note: 'role, seniority, skills, location', kind: 'rule' },
-        { label: 'Statistics', note: 'cluster bootstrap, Kaplan-Meier', kind: 'rule' },
-        { label: 'Streamlit and Power BI', kind: 'io' },
-      ],
-    },
-    decisions: [
-      { title: 'Intervals that respect companies', body: 'Postings from one company are not independent, so every share is reported with a company-cluster bootstrap interval, and cells with fewer than 5 postings or 3 companies are suppressed.' },
-      { title: 'Snapshots, not a scrape of history', body: 'The APIs show only what is open today, so each day is stored as an immutable snapshot. Loads are idempotent and incremental, every run is logged, and time to close comes from Kaplan-Meier once postings start disappearing.' },
-      { title: 'Rules you can audit', body: 'Role, seniority, skill and location come from documented rules, with a hand-labelling sample set up to measure their precision and recall.' },
-      { title: 'Privacy by construction', body: 'Raw descriptions never enter the repository, email addresses and phone numbers are stripped before storage, and only suppressed aggregates are published.' },
-    ],
-    sections: [],
-    facts: [
-      { label: 'First snapshot', value: '10,876 postings from 52 companies', source: 'Run 20261028T032809Z, 27 October 2026' },
-      { label: 'Data roles', value: '522', source: 'Same run; rule-based role labels' },
-      { label: 'Most-asked skill in data roles', value: 'Python, in 72.8% of postings', source: '95% company-cluster bootstrap interval 68.0% to 77.4%; SQL 46.6%, LLMs 41.4%' },
-    ],
-    quality: ['41 pytest tests, and dbt tests for uniqueness, not-null, freshness and row-count anomalies.', 'An offline reproduce check runs the whole pipeline on synthetic and recorded fixtures with no network.'],
-    related: ['olist-analytics', 'ai-business-analytics'],
-  },
-
-  {
-    slug: 'dairy-collection-manager',
-    layout: 'engineering',
-    title: 'Dairy Collection Manager: settlements in one transaction',
-    lede: 'A daily milk register for a collection centre. Each supplier’s milk is priced from a fat-based rate chart, advances are repaid in instalments, and settling a period happens in a single database transaction.',
-    context: 'Milk collection centres still run on paper registers. This replaces the register for one owner.',
-    role: 'Designed and built alone.',
-    status: 'Working build on React, Supabase and Vercel; the source is on GitHub.',
-    decisions: [
-      { title: 'Arithmetic in the database', body: 'Quantity is litres plus millilitres, amounts are computed in SQL and rounded to paise, and a fat percentage between two rate-chart rows is interpolated.' },
-      { title: 'Settlement as one function', body: 'Settling deducts instalments from the oldest open advance first, capped by the milk amount and the amount still owed, records the net payout and locks the settled entries, all in one transaction that can be reversed.' },
-    ],
-    sections: [],
-    related: ['refera'],
-  },
 ];
 
-const CASE_ORDER = ['sensei-ai', 'cricxai', 'naman', 'toolforge', 'settleai', 'dociq', 'voicedesk', 'ai-business-analytics', 'job-market-tracker', 'movigo', 'refera', 'routecore', 'hyperlocal-marketplace', 'fieldops-ai', 'dairy-collection-manager'];
+const CASE_ORDER = ['naman', 'settleai', 'toolforge', 'sensei-ai', 'movigo', 'voicedesk', 'dociq', 'cricxai', 'ai-business-analytics', 'routecore'];
 const caseRank = (slug: string) => { const i = CASE_ORDER.indexOf(slug); return i < 0 ? 99 : i; };
 export const caseStudies: CaseStudy[] = [...allCaseStudies].sort((a, b) => caseRank(a.slug) - caseRank(b.slug));
 

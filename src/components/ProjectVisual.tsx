@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { miniFlows } from '../data/visuals';
-import { BenchmarkChart, CalibrationChart, LedgerDiagram, MiniFlow } from './viz';
+import { BenchmarkChart, CalibrationChart, MiniFlow } from './viz';
 
 // One visual per case-study project, chosen in this order: a real screenshot, real evaluation or benchmark
 // data, a diagram drawn from the code, or a typographic treatment. Each says which of these it is.
@@ -35,26 +35,6 @@ function Shot({ src, alt, width, height, phone }: { src: string; alt: string; wi
   );
 }
 
-// Hyperlocal Marketplace: the order state machine and its failure exits.
-function OrderStates() {
-  const states = ['Placed', 'Store confirmed', 'Rider dispatched', 'Picked up', 'On the way', 'Delivered'];
-  const exits: Record<string, string> = { Placed: 'auto-cancel after 2 min', 'Rider dispatched': 'retry after 180 s, escalate after 3' };
-  return (
-    <ol className="space-y-0">
-      {states.map((s, i) => (
-        <li key={s} className="relative grid grid-cols-[1.25rem_1fr] gap-3 pb-3 last:pb-0">
-          {i < states.length - 1 && <span className="absolute left-[0.5rem] top-4 bottom-0 w-[3px] bg-route" aria-hidden />}
-          <span className={`relative z-10 mt-1 inline-block h-4 w-4 border-[3px] border-route ${i === states.length - 1 ? 'bg-route' : 'rounded-full bg-night-2'}`} aria-hidden />
-          <span className="ui text-paper">
-            {s}
-            {exits[s] && <span className="fine ml-2 border-l border-held-light/60 pl-2 text-held-light">{exits[s]}</span>}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 // Sensei AI: the scoring rule in the decision engine.
 function VoteRule() {
   const voters = ['Random forest', 'LSTM', 'Temporal CNN', 'PPO agent', 'Market regime (HMM)', 'News sentiment'];
@@ -79,40 +59,6 @@ function VoteRule() {
   );
 }
 
-// FieldOps: the attendance path from phone to points.
-function FieldPath() {
-  return (
-    <MiniFlow
-      vertical
-      stages={[
-        { label: 'GPS fix on the phone', kind: 'io' },
-        { label: 'Batched locally', kind: 'rule' },
-        { label: 'Retried until uploaded', kind: 'rule' },
-        { label: 'Attendance record', kind: 'io' },
-        { label: 'Points from weights in the database', kind: 'rule' },
-      ]}
-    />
-  );
-}
-
-// Dairy Collection Manager: the arithmetic the database performs.
-function DairyFormula() {
-  return (
-    <div className="font-sans text-ink">
-      <p className="headline text-[clamp(1.2rem,1.9vw,1.5rem)] leading-tight">
-        amount = (litres + ml / 1000) <span className="text-slate">×</span> rate(fat %)
-      </p>
-      <p className="ui mt-3 text-slate">Rate interpolated between chart rows, rounded to paise.</p>
-      <ol className="ui mt-5 space-y-1.5 border-l-[3px] border-ink pl-4">
-        <li>Deduct instalments, oldest advance first</li>
-        <li>Record the net payout</li>
-        <li>Lock the settled entries</li>
-      </ol>
-      <p className="fine mt-3 text-slate">All in one transaction.</p>
-    </div>
-  );
-}
-
 export default function ProjectVisual({ slug, variant = 'card' }: { slug: string; variant?: 'card' | 'hero' }) {
   switch (slug) {
     case 'movigo':
@@ -129,16 +75,8 @@ export default function ProjectVisual({ slug, variant = 'card' }: { slug: string
       return <Frame kind="Evaluation data" tone="light"><CalibrationChart /></Frame>;
     case 'routecore':
       return <Frame kind="Benchmark data" tone="light"><BenchmarkChart /></Frame>;
-    case 'refera':
-      return <Frame kind="Diagram from the code" tone="light"><LedgerDiagram /></Frame>;
-    case 'hyperlocal-marketplace':
-      return <Frame kind="Diagram from the code"><OrderStates /></Frame>;
     case 'sensei-ai':
       return <Frame kind="Formula from the code" tone="light"><VoteRule /></Frame>;
-    case 'fieldops-ai':
-      return <Frame kind="Diagram from the code"><FieldPath /></Frame>;
-    case 'dairy-collection-manager':
-      return <Frame kind="Formula from the code" tone="light"><DairyFormula /></Frame>;
     case 'toolforge':
     case 'naman':
     case 'voicedesk':

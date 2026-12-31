@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { heroPhoto } from '../../data/profile';
+import { heroPhoto, profile } from '../../data/profile';
 import { aboutRoles } from '../../data/home';
 import { useReducedMotion } from '../../hooks/useScrollScene';
 import CardArc from './CardArc';
@@ -45,6 +45,7 @@ export default function CinemaStory() {
         </div>
         <div className="cine-right">
           <p className="cine-iam">I am <FlipRoles still={reduced} /></p>
+          <p className="cine-line">{profile.line}</p>
         </div>
       </div>
       <div className="cine-me">

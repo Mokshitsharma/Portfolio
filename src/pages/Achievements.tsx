@@ -12,14 +12,14 @@ export default function Achievements() {
     <>
       <PageHeader title="Achievements">
         <p>
-          Certificates, the degree in progress, and work that reached the public: apps on two stores, two hackathon entries
-          and Kaggle Playground entries. Select any of them for its record.
+          Certificates, the degree in progress, and work that reached the public: apps on two stores and two hackathon
+          entries. Select any of them for its record.
         </p>
       </PageHeader>
 
       <section aria-labelledby="plaques" className="shell py-16 md:py-20">
         <h2 id="plaques" className="headline text-[clamp(2rem,4vw,3rem)]">Milestones</h2>
-        <p className="lede mt-3 max-w-2xl text-slate">Two AI hackathons, two app stores and Kaggle.</p>
+        <p className="lede mt-3 max-w-2xl text-slate">Two AI hackathons and two app stores.</p>
         <div className="mt-10"><PlaqueWall items={plaques} /></div>
       </section>
 
@@ -35,7 +35,7 @@ export default function Achievements() {
 
       <section className="shell py-16">
         <p className="ui text-slate">
-          The work behind these is in the <Link to="/projects" className="link text-charcoal">project archive</Link> and
+          The work behind these is in the <Link to="/projects" className="link text-charcoal">projects page</Link> and
           the <Link to="/experience" className="link text-charcoal">experience timeline</Link>.
         </p>
       </section>

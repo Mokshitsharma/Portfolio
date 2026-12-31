@@ -5,7 +5,7 @@ import { lineHex, type Line } from '../data/visuals';
 import { PageHeader } from '../components/ui';
 
 const groupLine: Record<string, Line> = {
-  agents: 'signal', ml: 'field', backend: 'route', 'data-stores': 'route', clients: 'route', delivery: 'route', foundations: 'ink',
+  agents: 'signal', ml: 'field', foundations: 'route', backend: 'route', 'data-stores': 'ink', delivery: 'ink',
 };
 
 export default function Skills() {
@@ -21,7 +21,7 @@ export default function Skills() {
           </dl>
         }
       >
-        <p>Grouped by engineering domain. Each skill links to the projects where it is used. No ratings: the projects are the evidence.</p>
+        <p>Grouped by area, AI agents first. Each skill links to the projects where it is used. No ratings: the projects are the evidence.</p>
       </PageHeader>
 
       <nav aria-label="Skill groups" className="sticky top-0 z-20 border-b border-seam bg-ivory/95 backdrop-blur-sm">
