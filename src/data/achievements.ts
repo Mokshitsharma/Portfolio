@@ -53,7 +53,7 @@ export const plaques: Plaque[] = [
     body: [
       'I built and released the Movigo driver and retailer apps. Both were published on Google Play, with 1K+ installs each in October 2026, and the retailer app was also published on the App Store.',
     ],
-    internal: [{ label: 'Read the Movigo case study', to: '/projects/movigo' }],
-    external: projectBySlug('movigo')!.links,
+    internal: [{ label: 'Read the Movigo case study', to: '/projects/logistics-marketplace' }],
+    external: projectBySlug('logistics-marketplace')!.links,
   },
 ];

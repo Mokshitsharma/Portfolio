@@ -6,7 +6,7 @@ import type { SheetSpec } from './architecture';
 
 export const sheets: SheetSpec[] = [
   {
-    slug: 'movigo',
+    slug: 'logistics-marketplace',
     title: 'How a Movigo booking moves',
     caption: 'Drawn from the backend’s routes, cron jobs and services. Company code: components only, no internals.',
     main: [

@@ -5,7 +5,7 @@ import type { CaseStudy } from './types';
 
 const allCaseStudies: CaseStudy[] = [
   {
-    slug: 'osvyn',
+    slug: 'hotel-procurement',
     layout: 'production',
     title: 'OSVYN: hotel procurement with AI that reads, ranks and answers',
     lede: 'Hotels used to run their buying from registers, spreadsheets and long email threads. OSVYN, a live platform with about 200 users, takes a hotel from its requirements to an order, and the AI I built removes the slow manual steps on the way. Quotes that took 5 to 7 weeks now arrive in about 7 days.',
@@ -38,11 +38,11 @@ const allCaseStudies: CaseStudy[] = [
       { label: 'Reading a 50-page brochure', value: '20 s to about 2 s', source: 'Before and after the rebuilt parser' },
       { label: 'Users', value: 'About 200', source: 'Astrapse Labs, December 2026' },
     ],
-    related: ['movigo', 'settleai'],
+    related: ['logistics-marketplace', 'settleai'],
   },
 
   {
-    slug: 'yasalam',
+    slug: 'live-music-platform',
     layout: 'production',
     title: 'YaSalam: AI that helps local artists find their people',
     lede: 'YaSalam is a live platform with about 200 users that supports local artists in the UAE. I built its AI system from scratch: Nour, a chatbot that cut support calls by about 40%, a recommendation engine and a plain-words search.',
@@ -74,11 +74,11 @@ const allCaseStudies: CaseStudy[] = [
       { label: 'Chat tickets resolved by Nour', value: 'About 80%', source: 'Without a person, December 2026' },
       { label: 'Users', value: 'About 200', source: 'Astrapse Labs, December 2026' },
     ],
-    related: ['osvyn', 'movigo'],
+    related: ['hotel-procurement', 'logistics-marketplace'],
   },
 
   {
-    slug: 'movigo',
+    slug: 'logistics-marketplace',
     layout: 'production',
     title: 'Movigo: a delivery marketplace, and the AI layer that ran it',
     lede:
@@ -391,7 +391,7 @@ const allCaseStudies: CaseStudy[] = [
       { label: 'Tests', value: '62 JUnit tests', source: 'src/test/java' },
     ],
     quality: ['62 JUnit tests: hash map, min-heap, k-d tree, Dijkstra, A*, JSON loading, route optimiser and scheduler.'],
-    related: ['movigo', 'cricxai'],
+    related: ['logistics-marketplace', 'cricxai'],
   },
 
   {
@@ -500,7 +500,7 @@ const allCaseStudies: CaseStudy[] = [
 
 ];
 
-const CASE_ORDER = ['movigo', 'osvyn', 'yasalam', 'settleai', 'toolforge', 'dociq', 'voicedesk', 'naman', 'sensei-ai', 'cricxai', 'ai-business-analytics', 'routecore'];
+const CASE_ORDER = ['logistics-marketplace', 'hotel-procurement', 'live-music-platform', 'settleai', 'toolforge', 'dociq', 'voicedesk', 'naman', 'sensei-ai', 'cricxai', 'ai-business-analytics', 'routecore'];
 const caseRank = (slug: string) => { const i = CASE_ORDER.indexOf(slug); return i < 0 ? 99 : i; };
 export const caseStudies: CaseStudy[] = [...allCaseStudies].sort((a, b) => caseRank(a.slug) - caseRank(b.slug));
 

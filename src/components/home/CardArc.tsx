@@ -9,12 +9,12 @@ import { projectHref } from '../ui';
 // Light and dark thumbnails alternate, so neighbours never read as one card.
 const CARDS = [
   { slug: 'settleai', title: 'SettleAI: escrow for work AI agents hire people to do' },
-  { slug: 'osvyn', title: 'OSVYN: hotel buying with AI that reads the brochure and ranks suppliers' },
+  { slug: 'hotel-procurement', title: 'OSVYN: hotel buying with AI that reads the brochure and ranks suppliers' },
   { slug: 'voicedesk', title: 'VoiceDesk: a voice agent that bargains like a shopkeeper' },
   { slug: 'naman', title: 'Naman: my AI agent team that finds jobs and applies' },
   { slug: 'dociq', title: 'docIQ: ask your documents and see the page it came from' },
-  { slug: 'yasalam', title: 'YaSalam: AI that helps artists find their people' },
-  { slug: 'movigo', title: 'Movigo: a delivery marketplace, built from zero' },
+  { slug: 'live-music-platform', title: 'YaSalam: AI that helps artists find their people' },
+  { slug: 'logistics-marketplace', title: 'Movigo: a delivery marketplace, built from zero' },
   { slug: 'toolforge', title: 'ToolForge: turns an API spec into tools AI agents can use' },
   { slug: 'system-design-atlas', title: 'System Design Atlas: how Uber, Netflix and IRCTC work' },
   { slug: 'customer-churn-xai', title: 'Churn XAI: who will leave, why, and what to do about it' },

@@ -18,7 +18,7 @@ export const domains: Domain[] = [
     title: 'Agents and Voice',
     line: 'Agents that call real tools, with code checking every plan and a person approving the risky step.',
     evidence: 'On 100 real photos with simulated cheating, SettleAI caught 294 of 300 reused copies and held 0 of 50 genuine ones.',
-    projects: ['osvyn', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'],
+    projects: ['hotel-procurement', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'],
     skills: ['LangGraph state machines, interrupts and checkpoints', 'Model Context Protocol servers and clients', 'Tool calling and multi-step planning', 'Human approval inside the agent loop', 'Structured output with Zod and Pydantic', 'Real-time voice: streaming speech-to-text and text-to-speech'],
   },
   {
@@ -26,7 +26,7 @@ export const domains: Domain[] = [
     title: 'LLM and ML',
     line: 'Answers that cite their source, and models evaluated on held-out data with reasons a non-specialist can read.',
     evidence: 'On 20 unseen real contracts, docIQ found the right passage in its top 5 for 97 of 100 of CUAD’s own questions.',
-    projects: ['yasalam', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'],
+    projects: ['live-music-platform', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'],
     skills: ['Retrieval with citations and refusal evaluation', 'Gradient boosting: LightGBM and XGBoost', 'SHAP explanations', 'Leakage-safe features, grouped cross-validation, calibration', 'PyTorch sequence models (LSTM, temporal CNN)'],
   },
   {
@@ -34,7 +34,7 @@ export const domains: Domain[] = [
     title: 'Software Engineering',
     line: 'Java, data structures, system design and backends that handle money, races and restarts in code.',
     evidence: 'On 200 real Amazon delivery routes, RouteCore’s travel time was equal to or shorter than the driver’s order every time, with a median of 10.5% less.',
-    projects: ['movigo', 'osvyn', 'routecore', 'system-design-atlas', 'settleai'],
+    projects: ['logistics-marketplace', 'hotel-procurement', 'routecore', 'system-design-atlas', 'settleai'],
     skills: ['Java', 'Hand-built hash map, heap and k-d tree', 'Graph search: Dijkstra, A*, 2-opt', 'System design: workflows, failure views and capacity', 'Concurrency-safe writes and state machines', 'Payments and webhooks: Razorpay, PayPal'],
   },
 ];

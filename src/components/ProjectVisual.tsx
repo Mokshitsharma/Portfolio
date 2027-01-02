@@ -61,7 +61,7 @@ function VoteRule() {
 
 export default function ProjectVisual({ slug, variant = 'card' }: { slug: string; variant?: 'card' | 'hero' }) {
   switch (slug) {
-    case 'movigo':
+    case 'logistics-marketplace':
       return variant === 'hero' ? (
         <Shot src="/images/movigo-retailer-coins.jpg" alt="Movigo retailer app coins wallet screen showing available coins, a weekly milestone and how coins are redeemed." width={540} height={1005} phone />
       ) : (

@@ -17,7 +17,7 @@ const stops: Stop[] = [
   },
   {
     key: mainRole.id, year: mainRole.start.slice(0, 4), when: formatRange(mainRole.start, mainRole.end),
-    title: mainRole.title, org: `${mainRole.org}, ${mainRole.place}`, points: mainRole.work ?? [], areas: mainRole.workAreas, href: '/projects/movigo',
+    title: mainRole.title, org: `${mainRole.org}, ${mainRole.place}`, points: mainRole.work ?? [], areas: mainRole.workAreas, href: '/projects/logistics-marketplace',
   },
   ...internships
     .filter((r) => r.summary || r.terms || r.proof)

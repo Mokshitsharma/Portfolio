@@ -21,7 +21,7 @@ export default function About() {
             That job is where most of my engineering judgement comes from. Two drivers accept the same booking at the same
             moment; a payment callback arrives twice; a cheap phone kills the app that is supposed to ring.
             Each of those is now a specific piece of code, described in the{' '}
-            <Link to="/projects/movigo" className="link">Movigo case study</Link>.
+            <Link to="/projects/logistics-marketplace" className="link">Movigo case study</Link>.
           </p>
         </div>
         <aside className="self-start border border-seam border-t-[3px] border-t-brass bg-limestone p-8 text-charcoal lg:mt-2">

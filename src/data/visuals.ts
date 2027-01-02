@@ -28,7 +28,7 @@ export const transit = {
   production: {
     name: 'Production line',
     project: 'Movigo',
-    slug: 'movigo',
+    slug: 'logistics-marketplace',
     before: ['Retailer books a delivery', 'Dispatch loop finds drivers'],
     after: ['Razorpay signature check', 'Live tracking over Pusher', 'Driver completes with PIN'],
   },

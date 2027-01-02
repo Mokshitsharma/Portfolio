@@ -25,7 +25,7 @@ export const maturityLabel: Record<Maturity, string> = {
 const allProjects: Project[] = [
   // Shipped to production
   {
-    id: 'P06', slug: 'movigo', featured: true, name: 'Movigo logistics platform', category: 'systems', also: ['agents', 'llm'], maturity: 'shipped', period: 'Apr - Nov 2026',
+    id: 'P06', slug: 'logistics-marketplace', featured: true, name: 'Movigo logistics platform', category: 'systems', also: ['agents', 'llm'], maturity: 'shipped', period: 'Apr - Nov 2026',
     summary: 'A delivery marketplace in Indore, built end to end as its founding engineer, with a data and AI layer on top: demand forecasting, cancellation-risk scoring, dispatch ranking and pricing, a voice calling agent, a support copilot and document verification.',
     stack: ['Node.js', 'Express', 'MongoDB', 'Flutter', 'Pusher', 'Razorpay', 'Firebase Cloud Messaging', 'OSRM'],
     links: [
@@ -38,14 +38,14 @@ const allProjects: Project[] = [
     caseStudy: true,
   },
   {
-    id: 'P80', slug: 'osvyn', featured: true, name: 'OSVYN', category: 'agents', also: ['llm', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
+    id: 'P80', slug: 'hotel-procurement', featured: true, name: 'OSVYN', category: 'agents', also: ['llm', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
     summary: 'A live hotel procurement platform with about 200 users that moves buying out of registers and email. Quotes that took 5 to 7 weeks now arrive in about 7 days. I built its AI: a brochure parser, a plain-words project setup, a plan checker, supplier ranking, a quote advisor and an assistant that answers from the hotel’s own data.',
     stack: ['Python', 'Flask', 'React', 'TypeScript', 'Groq', 'AWS EC2'],
     links: [{ label: 'Live site', href: 'https://www.osvyn.asia', kind: 'site' }], linkNote: 'Company code, built at Astrapse Labs.',
     caseStudy: true,
   },
   {
-    id: 'P81', slug: 'yasalam', featured: true, name: 'YaSalam', category: 'llm', also: ['agents', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
+    id: 'P81', slug: 'live-music-platform', featured: true, name: 'YaSalam', category: 'llm', also: ['agents', 'systems'], maturity: 'shipped', period: 'Dec 2026 - Present',
     summary: 'A live music platform with about 200 users that supports local artists in the UAE. I built its AI system from scratch and shipped it: Nour, a chatbot that cut support calls by about 40%, hands over to a person and learns from solved tickets, a recommendation engine, and a people search that reads plain sentences.',
     stack: ['Python', 'Django', 'Next.js', 'TypeScript', 'Groq', 'PostgreSQL'],
     links: [{ label: 'Live site', href: 'https://yasalam.music', kind: 'site' }], linkNote: 'Company code, built at Astrapse Labs.',
@@ -150,5 +150,5 @@ export const firstSentence = (text: string) => {
 };
 
 // Production work first, then the strongest agent projects, then the rest by group.
-const LEAD = ['movigo', 'osvyn', 'yasalam', 'settleai', 'molbhav', 'toolforge', 'dociq', 'voicedesk', 'naman', 'routecore', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam', 'system-design-atlas'];
+const LEAD = ['logistics-marketplace', 'hotel-procurement', 'live-music-platform', 'settleai', 'molbhav', 'toolforge', 'dociq', 'voicedesk', 'naman', 'routecore', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam', 'system-design-atlas'];
 export const projects: Project[] = [...allProjects].sort((a, b) => LEAD.indexOf(a.slug) - LEAD.indexOf(b.slug));
