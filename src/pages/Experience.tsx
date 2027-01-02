@@ -51,7 +51,7 @@ export default function Experience() {
     <>
       <PageHeader title="Experience">
         <p>
-          AI/ML Engineer at Astrapse Labs since December 2026. Before that, eight months as Founding Engineer at Movigo, and internships in data science and AI. Dates for earlier roles follow each offer letter or certificate.
+          AI/ML Engineer at an AI startup since December 2026. Before that, eight months as Founding Engineer at Movigo, and internships in data science and AI. Dates for earlier roles follow each offer letter or certificate.
         </p>
       </PageHeader>
 

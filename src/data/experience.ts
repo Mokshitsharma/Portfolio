@@ -12,7 +12,7 @@ const drive = (id: string, label = 'Internship document'): { label: string; href
 export const roles: Role[] = [
   {
     id: 'E18',
-    org: 'Astrapse Labs LLP',
+    org: 'AI Startup (Confidential)',
     place: 'Remote Internship',
     title: 'AI/ML Engineer',
     start: '2026-12',

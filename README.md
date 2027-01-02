@@ -49,7 +49,7 @@ on the page is ordinary HTML.
 | `/projects` | 17 projects in three groups (Agents and Voice, LLM and ML, Software Engineering): search by name or technology, filter by group and status (filters live in the URL) |
 | `/projects/:slug` | Case studies, for example Movigo, OSVYN, YaSalam, SettleAI, ToolForge, Naman, docIQ, RouteCore and CricXAI |
 | `/roles`, `/roles/:slug` | AI Engineer, Agentic AI Engineer, Software Engineer and Forward Deployed Engineer, each with five projects; the older role addresses redirect here |
-| `/experience` | Astrapse, Movigo, Kangaroo and Evoastra; `/internships` redirects here |
+| `/experience` | an AI startup, Movigo, Kangaroo and Evoastra; `/internships` redirects here |
 | `/skills` | Skills by domain, each linked to the projects that use it |
 | `/achievements` | Certificates and two hackathon entries |
 | `/about`, `/contact` | Background and education; contact form |

@@ -10,7 +10,7 @@ const allCaseStudies: CaseStudy[] = [
     title: 'OSVYN: hotel procurement with AI that reads, ranks and answers',
     lede: 'Hotels used to run their buying from registers, spreadsheets and long email threads. OSVYN, a live platform with about 200 users, takes a hotel from its requirements to an order, and the AI I built removes the slow manual steps on the way. Quotes that took 5 to 7 weeks now arrive in about 7 days.',
     context: 'A hotel opening or refit means thousands of items, many suppliers and quantities that depend on rooms, beds and guests. One wrong count is repeated across every room.',
-    role: 'AI/ML Engineer at Astrapse Labs. I rebuilt the brochure parser and built the AI around it from scratch: the plain-words setup, plan checker, quote advisor, supplier ranking and an assistant that answers from the hotel’s own data. I also tightened access control and quantity calculations.',
+    role: 'AI/ML Engineer at an AI startup. I rebuilt the brochure parser and built the AI around it from scratch: the plain-words setup, plan checker, quote advisor, supplier ranking and an assistant that answers from the hotel’s own data. I also tightened access control and quantity calculations.',
     status: 'Live, with about 200 users. The backend runs on AWS EC2. The code is the company’s and private.',
     flow: {
       title: 'From a description to an order',
@@ -36,7 +36,7 @@ const allCaseStudies: CaseStudy[] = [
     facts: [
       { label: 'Time to get quotes', value: '5-7 weeks to about 7 days', source: 'Before and after, December 2026' },
       { label: 'Reading a 50-page brochure', value: '20 s to about 2 s', source: 'Before and after the rebuilt parser' },
-      { label: 'Users', value: 'About 200', source: 'Astrapse Labs, December 2026' },
+      { label: 'Users', value: 'About 200', source: 'AI Startup (Confidential), December 2026' },
     ],
     related: ['movigo', 'settleai'],
   },
@@ -47,7 +47,7 @@ const allCaseStudies: CaseStudy[] = [
     title: 'YaSalam: AI that helps local artists find their people',
     lede: 'YaSalam is a live platform with about 200 users that supports local artists in the UAE. I built its AI system from scratch: Nour, a chatbot that cut support calls by about 40%, a recommendation engine and a plain-words search.',
     context: 'A singer needs a producer, a producer needs a vocalist, and both want someone nearby who shares their music. A directory makes them search; a good suggestion brings them together.',
-    role: 'AI/ML Engineer at Astrapse Labs, responsible for the whole AI system: the assistant, recommendations and search. I built it from scratch and shipped it to production.',
+    role: 'AI/ML Engineer at an AI startup, responsible for the whole AI system: the assistant, recommendations and search. I built it from scratch and shipped it to production.',
     status: 'Live, with about 200 users. The code is the company’s and private.',
     flow: {
       title: 'How a suggestion is made',
@@ -72,7 +72,7 @@ const allCaseStudies: CaseStudy[] = [
     facts: [
       { label: 'Support calls', value: 'About 40% fewer', source: 'After Nour, December 2026' },
       { label: 'Chat tickets resolved by Nour', value: 'About 80%', source: 'Without a person, December 2026' },
-      { label: 'Users', value: 'About 200', source: 'Astrapse Labs, December 2026' },
+      { label: 'Users', value: 'About 200', source: 'AI Startup (Confidential), December 2026' },
     ],
     related: ['osvyn', 'movigo'],
   },

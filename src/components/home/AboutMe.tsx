@@ -12,7 +12,7 @@ export default function AboutMe() {
           <p className="about-lead">“I build AI agents that do real work, safely.”</p>
           <div className="mt-8 space-y-6 text-[1.125rem] leading-[1.75] text-charcoal/80 md:text-[1.25rem]">
             <p>
-              I’m <strong>Mokshit Sharma</strong>, an <strong>AI engineer</strong> from Indore, now at Astrapse Labs. Before that I was
+              I’m <strong>Mokshit Sharma</strong>, an <strong>AI engineer</strong> from Indore, now at an AI startup. Before that I was
               the founding engineer at Movigo, where I built a delivery marketplace from zero: the backend, the driver and
               retailer apps, and the AI that ran on top.
             </p>
