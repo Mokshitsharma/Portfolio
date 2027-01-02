@@ -3,15 +3,15 @@
 import { firstSentence, projectBySlug } from './projects';
 
 export const cardCopy: Record<string, { pitch: string; detail: string }> = {
-  'logistics-marketplace': {
+  movigo: {
     pitch: 'A delivery marketplace in Indore with driver and retailer apps published on Google Play and the App Store. I built it as its founding engineer.',
     detail: 'One conditional database write decides which driver wins a booking.',
   },
-  'hotel-procurement': {
+  'osvyn': {
     pitch: 'A live hotel procurement platform that moves buying out of registers and email. With the AI I built, quotes arrive in about 7 days instead of 5 to 7 weeks.',
     detail: 'Code works out every quantity and price; the model only reads, words and explains.',
   },
-  'live-music-platform': {
+  'yasalam': {
     pitch: 'A live music platform for local artists in the UAE. I built its AI from scratch. The chatbot, Nour, cut support calls by about 40%.',
     detail: 'Every suggested person comes with the reasons behind the match.',
   },

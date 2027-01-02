@@ -8,7 +8,7 @@ import { BOX, route } from './ArchitectureExplorer';
 // plate listing what it is built with.
 
 const SHOTS: Record<string, { src: string; alt: string }> = {
-  'logistics-marketplace': { src: '/images/movigo-retailer-vehicles.jpg', alt: 'Movigo retailer app: choosing a vehicle for a delivery.' },
+  movigo: { src: '/images/movigo-retailer-vehicles.jpg', alt: 'Movigo retailer app: choosing a vehicle for a delivery.' },
   settleai: { src: '/images/settleai-admin.jpg', alt: 'SettleAI admin overview with escrow totals, shown with seeded demo data.' },
   'ai-business-analytics': { src: '/images/ai-business-analytics-upload.jpg', alt: 'AI Business Analytics upload screen.' },
 };

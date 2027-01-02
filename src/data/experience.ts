@@ -41,7 +41,7 @@ export const roles: Role[] = [
       'A system of AI agents searches several platforms for potential clients and hands the leads to the sales team.',
     ],
     workAreas: ['Smart start and checks', 'Suppliers and quotes', 'LLM assistant', 'Document ML', 'Price engine', 'Platform and cloud', 'Security', 'AI assistant', 'Support that learns', 'Recommendation engine', 'Plain-words search', 'Measured results', 'Multi-agent lead generation'],
-    projects: ['hotel-procurement', 'live-music-platform'],
+    projects: ['osvyn', 'yasalam'],
   },
   {
     id: 'E01',
@@ -70,7 +70,7 @@ export const roles: Role[] = [
     ],
     tech: ['Node.js', 'Express', 'MongoDB', 'Flutter', 'Pusher', 'Razorpay', 'Firebase Cloud Messaging', 'OSRM', 'Codemagic'],
     workAreas: ['Applied ML', 'Results', 'Voice AI and RAG', 'Document verification', 'Platform', 'Operations and cloud', 'Speed and cost', 'Analysis and product'],
-    projects: ['logistics-marketplace'],
+    projects: ['movigo'],
   },
   {
     id: 'E03', org: 'Kangaroo Software Pvt. Ltd.', place: 'Indore', title: 'Data Science Intern',

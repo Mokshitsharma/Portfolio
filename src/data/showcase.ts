@@ -5,13 +5,13 @@ import type { ExternalLink } from './types';
 // everything else come from projects.ts.
 
 const LINES: Record<string, { tag: string; line: string; name?: string }> = {
-  'hotel-procurement': { tag: 'Hotel buying, without the registers.', line: 'Quotes in about 7 days instead of 5 to 7 weeks. My AI reads the brochure, ranks suppliers and answers from the hotel’s own data.' },
-  'live-music-platform': { tag: 'Helps local artists find their people.', line: 'I built its AI from scratch. Nour, the chatbot, cut support calls by about 40%, and artists now get people recommended to them.' },
+  'osvyn': { tag: 'Hotel buying, without the registers.', line: 'Quotes in about 7 days instead of 5 to 7 weeks. My AI reads the brochure, ranks suppliers and answers from the hotel’s own data.' },
+  'yasalam': { tag: 'Helps local artists find their people.', line: 'I built its AI from scratch. Nour, the chatbot, cut support calls by about 40%, and artists now get people recommended to them.' },
   naman: { tag: 'Applies for jobs while I sleep.', line: 'A team of AI agents that finds jobs, scores them, applies on 12 job boards and answers the emails.' },
   settleai: { tag: 'Proof first. Payout second.', line: 'Escrow for work that AI agents hire people to do. AI judges the photo, but only code can release the money.' },
   molbhav: { tag: 'Practise the bargain before you pay.', line: 'A voice coach that bluffs like a real shopkeeper, in 10 Indian languages, then shows you every bluff.' },
   'sensei-ai': { tag: 'Every stock call gets marked.', line: 'Price targets with honest probabilities for 58 NSE stocks, scored in public every trading day.' },
-  'logistics-marketplace': { tag: 'A city’s deliveries, built from zero.', line: 'A marketplace in Indore: the backend, two mobile apps and the AI on top.', name: 'Movigo' },
+  movigo: { tag: 'A city’s deliveries, built from zero.', line: 'A marketplace in Indore: the backend, two mobile apps and the AI on top.', name: 'Movigo' },
   toolforge: { tag: 'API spec in. Agent tools out.', line: 'Agents read an API, build a tool server for it, test it live and check it for security holes.' },
   voicedesk: { tag: 'Haggle all you like. It knows its floor.', line: 'Call a shop from your browser and bargain out loud. The price is set by code, never by the AI’s mood.' },
   dociq: { tag: 'Every answer shows its page.', line: 'Ask questions of contracts and invoices, and see the exact passage each answer came from.' },
@@ -52,10 +52,10 @@ function act(slug: string): Act {
   return { slug, name: name ?? p.name, tag, line, links, page };
 }
 
-export const topActs = ['logistics-marketplace', 'hotel-procurement', 'live-music-platform', 'settleai', 'molbhav', 'toolforge'].map(act);
+export const topActs = ['movigo', 'osvyn', 'yasalam', 'settleai', 'molbhav', 'toolforge'].map(act);
 
 export const showcase = [
-  { id: 'agents', title: 'Agents and Voice', note: 'Software that gets the job done, within limits a person sets', acts: ['hotel-procurement', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'] },
-  { id: 'llm', title: 'LLM and ML', note: 'Answers with their sources, predictions with their reasons', acts: ['live-music-platform', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'] },
-  { id: 'systems', title: 'Software Engineering', note: 'Java, algorithms, system design and backends', acts: ['logistics-marketplace', 'routecore', 'system-design-atlas'] },
+  { id: 'agents', title: 'Agents and Voice', note: 'Software that gets the job done, within limits a person sets', acts: ['osvyn', 'settleai', 'molbhav', 'toolforge', 'voicedesk', 'naman'] },
+  { id: 'llm', title: 'LLM and ML', note: 'Answers with their sources, predictions with their reasons', acts: ['yasalam', 'dociq', 'sensei-ai', 'cricxai', 'customer-churn-xai', 'ai-business-analytics', 'ai-brand-assistant', 'ganitguru-exam'] },
+  { id: 'systems', title: 'Software Engineering', note: 'Java, algorithms, system design and backends', acts: ['movigo', 'routecore', 'system-design-atlas'] },
 ].map((c) => ({ ...c, acts: c.acts.map(act) }));

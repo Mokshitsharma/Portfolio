@@ -39,7 +39,7 @@ export const PROJECT_SAYS: Record<string, Remark[]> = {
   dociq: [say('thinking', 'It reads contracts so you don’t have to. Hero.'), say('happy', 'Finally, someone who reads the terms and conditions.')],
   cricxai: [say('happy', 'Howzat! Sorry, I get excited.'), say('thinking', 'Yorker or bouncer? I always duck.')],
   toolforge: [say('working', 'It builds tools for robots. My cousins love it.')],
-  'logistics-marketplace': [say('working', 'Beep beep! Delivery coming through.'), say('happy', 'I asked for a ride. They said I’m not a parcel.')],
+  movigo: [say('working', 'Beep beep! Delivery coming through.'), say('happy', 'I asked for a ride. They said I’m not a parcel.')],
 };
 
 const ANY_PROJECT = [say('speaking', 'Too much to read? Tap me, I’ll tell you the short version.')];
